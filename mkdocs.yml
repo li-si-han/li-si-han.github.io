@@ -1,4 +1,5 @@
-site_name: li-li-han's website
-site_author: Li-Si-Han
+site_name: SIHAN OS
+site_author: Li Sihan
+docs_dir: public
 theme:
   name: material
