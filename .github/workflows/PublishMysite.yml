@@ -1,18 +1,46 @@
-name: publish site
-on: # 在什么时候触发工作流
-  push: # 在从本地main分支被push到GitHub仓库时
-    branches:
-      - main
-  pull_request: # 在main分支合并别人提的pr时
-    branches:
-      - main
-jobs: # 工作流的具体内容
-  deploy:
-    runs-on: ubuntu-latest # 创建一个新的云端虚拟机 使用最新Ubuntu系统
+name: Check portfolio
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# GitHub Pages publishes the root of main. This job only validates it.
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2 # 先checkout到main分支
-      - uses: actions/setup-python@v2 # 再安装Python3和相关环境
+      - uses: actions/checkout@v4
         with:
-          python-version: 3.x
-      - run: pip install mkdocs-material # 使用pip包管理工具安装mkdocs-material
-      - run: mkdocs gh-deploy --force # 使用mkdocs-material部署gh-pages分支
+          persist-credentials: false
+      - name: Check navigation and article links
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids, self.links = set(), []
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if "id" in attrs:
+                      self.ids.add(attrs["id"])
+                  if tag == "a" and "href" in attrs:
+                      self.links.append(attrs["href"])
+
+          page = Links()
+          page.feed(Path("index.html").read_text(encoding="utf-8"))
+          for link in page.links:
+              if link.startswith("#"):
+                  assert link[1:] in page.ids, link
+              if urlsplit(link).hostname == "sihanli.blog.csdn.net" and "/article/" in link:
+                  assert urlsplit(link).path.removeprefix("/article/details/").isdigit(), link
+          print(f"Checked {len(page.links)} links")
+          PY
