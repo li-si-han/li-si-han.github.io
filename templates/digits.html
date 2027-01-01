@@ -1,0 +1,45 @@
+<div class="wrap digit-detail">
+ <a class="crumb" href="projects.html">← 项目与竞赛</a>
+ <div class="digit-head">
+  <div><div class="overline">CNN / MNIST</div><h1>手写数字实验室</h1>
+   <p>在左侧写一个数字，看输入怎样变成特征图和十个类别的概率。试着给 3 补两笔，把它改成 8，再看结果怎么变。</p></div>
+  <a class="outline" href="https://github.com/li-si-han/li-si-han.github.io/tree/main/lab" target="_blank" rel="noopener">{{git}} 查看源码 {{out}}</a>
+ </div>
+ <div id="lab">{{bench}}</div>
+ <p class="digit-guide">笔迹只在浏览器里处理。输出是十个数字之间的相对概率，随手涂鸦也可能得到很高的分数。<a href="#results">查看测试结果 ↓</a></p>
+ <section class="forensics" id="results">
+  <div>
+   <div class="overline">01 / ERROR ANALYSIS</div>
+   <h2>模型把哪些数字认错了？</h2>
+   <div class="proof"><div><b>{{accuracy}}%</b><small>MNIST 测试准确率</small></div><div><b>{{wrong}}</b><small>识别错误 / {{test}} 张</small></div></div>
+   <p>最常见的单向错误是把 {{truth}} 识别成 {{guess}}，在测试集中出现了 {{mistakes}} 次。点开一个错例，看模型把概率分给了哪几个数字。</p>
+   <button id="classic-error" data-sample="{{sample}}" class="solid">试试把 {{truth}} 认成 {{guess}} 的错例 {{arrow}}</button>
+   <small>蓝色表示正确，橙色表示错误。点任意非零格子，都会加载这组里按测试集顺序出现的第一张图。</small>
+  </div>
+  <figure>
+   <table id="matrix"><caption>混淆矩阵　行是标注，列是预测，单位为张</caption>{{matrix}}</table>
+   <figcaption id="case-caption" aria-live="polite">点击格子，用网页模型重新推理。</figcaption>
+  </figure>
+ </section>
+ <a class="follow" href="adapt.html"><span>下一步实验</span><b>拿六张错例做微调，看看模型会忘记什么。</b><strong>开始训练 {{arrow}}</strong></a>
+ <section class="methods" id="training">
+  <div>
+   <div class="overline">02 / TRAINING LOG</div>
+   <h2>{{params}} 个参数，怎么训练？</h2>
+   {{plot}}
+   <small>训练集平均交叉熵，按轮次记录。损失下降代表对训练数据拟合得更好，泛化表现要看独立测试集。</small>
+  </div>
+  <div>
+   <ol>
+    <li><strong>输入</strong>　用 {{training}} 张 MNIST 训练图像，随机平移最多两个像素。手写输入按比例缩放到 20 × 20 的范围，再按重心居中，补齐成 28 × 28。</li>
+    <li><strong>两层卷积</strong>　第一层用 8 个 3 × 3 卷积核，第二层用 16 个 4 × 4 卷积核。每次卷积后接 ReLU 和 2 × 2 最大池化，最后把 400 个特征映射到十个类别。</li>
+    <li><strong>发布</strong>　用 NumPy 实现反向传播和 Adam。训练 {{epochs}} 轮后分层量化权重，偏置保留浮点数。浏览器载入 {{size}} 字节的模型文件，解码后用浮点运算推理。</li>
+   </ol>
+   <p>上面的准确率来自量化后的模型，测试时使用未经平移的原始测试图。鼠标或触屏的笔迹与数据集分布不同，不能直接套用这个数字。</p>
+   <p><a href="lab/net.json" download>下载权重</a>　<a href="lab/report.json" download>测试数据摘要</a>　<a href="https://github.com/li-si-han/li-si-han.github.io/blob/main/lab/train.py" target="_blank" rel="noopener">训练代码 ↗</a></p>
+   <small>样本出自 Y. LeCun、C. Cortes 与 C. J. C. Burges 的 <a href="https://keras.io/api/datasets/mnist/" target="_blank" rel="noopener">MNIST 数据集 ↗</a>。页面只收录 {{count}} 张代表性测试样本。</small>
+  </div>
+ </section>
+ <section class="explain-links"><div class="overline">03 / READING</div><h2>延伸阅读</h2><div class="case-links">{{reading}}</div></section>
+ <div class="next-route"><a href="projects.html">← 全部项目</a><a href="weibo.html">微博舆情监测 {{arrow}}</a></div>
+</div>

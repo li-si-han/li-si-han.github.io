@@ -9,7 +9,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 DOMAIN = "https://li-si-han.github.io/"
-VERSION = "s2"
+VERSION = "r10"
 PAGES = {"index":"主页", "blog":"博客", "projects":"项目", "movies":"电影", "games":"游戏"}
 OUT = {}
 
@@ -56,6 +56,12 @@ def page(key, title, description, body, *, active=None, script="", image="assets
         here = ' aria-current="page"' if slug==(active or key) else ''
         nav.append(f'<a href="{link}"{here}>{label}</a>')
     head = f'<script src="{script}?v={VERSION}" defer></script>' if script else ''
+    if key=='adapt':
+        head+=f'<link rel="stylesheet" href="lab/run.css?v={VERSION}"><script type="module" src="lab/run.mjs?v={VERSION}"></script>'
+    if key in ('index','digits'):
+        head+=f'<link rel="stylesheet" href="lab/lab.css?v={VERSION}"><script type="module" src="lab/pad.mjs?v={VERSION}"></script>'
+    if key=='index':
+        head+=f'<link rel="stylesheet" href="assets/press.css?v={VERSION}"><script defer src="assets/press.js?v={VERSION}"></script>'
     html = template("base",title=esc(title),description=esc(description),page=key,nav=''.join(nav),
                     canonical=DOMAIN+('' if key=='index' else key+'.html'),body=body,image=image,
                     version=VERSION,css="archive.css" if key in ('movies','games') else 'writing.css',script=head)
@@ -78,12 +84,15 @@ def article(n, compact=False):
     a=ART[n]
     url='https://sihanli.blog.csdn.net/article/details/'+a['id']
     attrs=f'href="{url}" rel="noopener noreferrer" target="_blank"'
+    if a.get('local'):
+        attrs=f'href="{a["id"]}.html"'
+    link_icon=icon('arrow' if a.get('local') else 'out')
     if compact:
-        return f'''<a class="pick" {attrs}><span><small>{esc(a["tag"])}　/　{a["date"].replace("-",".")}</small><b>{esc(a["headline"])}</b></span>{icon("out")}</a>'''
+        return f'''<a class="pick" {attrs}><span><small>{esc(a["tag"])}　/　{a["date"].replace("-",".")}</small><b>{esc(a["headline"])}</b></span>{link_icon}</a>'''
     archive_title = esc(a["title"])
     return f'''<a class="story" {attrs} data-id="{n}" data-topic="{esc(a['tag'])}" title="{archive_title}">
-<img class="cover" src="covers/{n}.svg" width="720" height="400" alt="" loading="lazy">
-<div><small>{esc(a["series"])}<time>{a["date"]}</time></small><h3>{esc(a["headline"])} {icon("out")}</h3><p>{esc(a["intro"])}</p></div></a>'''
+<img class="cover" src="covers/{a.get('art',n)}.svg" width="720" height="400" alt="" loading="lazy">
+<div><small>{esc(a["series"])}<time>{a["date"]}</time></small><h3>{esc(a["headline"])} {link_icon}</h3><p>{esc(a["intro"])}</p></div></a>'''
 
 
 def figure(w):
@@ -91,7 +100,53 @@ def figure(w):
     return f'<img class="diagram" src="covers/{w["id"]}.svg" alt="{alt}" width="720" height="400">'
 
 
+def digit_page():
+    report=json.loads(read('lab/report.json'))
+    samples=json.loads(read('lab/samples.json'))
+    lookup={(s["label"],s["pred"]):s for s in samples}
+    mat=report['matrix']
+    assert sum(map(sum,mat)) == report['test']
+    assert sum(row[i] for i,row in enumerate(mat)) == report['correct']
+    assert {(i,j) for i,row in enumerate(mat) for j,n in enumerate(row) if n}==set(lookup)
+    peak,truth,guess=max((v,i,j) for i,row in enumerate(mat) for j,v in enumerate(row) if i!=j)
+    table='<thead><tr><td></td>'+''.join(f'<th scope="col">{i}</th>' for i in range(10))+'</tr></thead><tbody>'
+    for i,row in enumerate(mat):
+        table+=f'<tr><th scope="row">{i}</th>'
+        for j,v in enumerate(row):
+            if not v:
+                table+='<td>0</td>'
+                continue
+            css='hit' if i==j else 'peak' if v==peak else 'miss'
+            label=f'标注 {i} 预测 {j}，{v} 张，查看样本'
+            table+=f'<td class="{css}"><button data-sample="{lookup[i,j]["id"]}" aria-label="{label}" title="{label}">{v}</button></td>'
+        table+='</tr>'
+    table+='</tbody>'
+    loss=report['loss']
+    dx=398/(len(loss)-1)
+    high=max(loss)*1.06
+    plot='<svg class="loss-graph" viewBox="0 0 476 225" role="img" aria-label="训练损失从 %.4f 降到 %.4f">' % (loss[0],loss[-1])
+    pts=[]
+    for i,n in enumerate(loss):
+        x,y=41+i*dx,184-155*n/high
+        pts.append(f'{x:.2f},{y:.2f}')
+        plot+=f'<path d="M{x:.2f} 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="{x:.2f}" cy="{y:.2f}" r="3.2" fill="currentColor"/><text x="{x:.2f}" y="210" text-anchor="middle">{i+1}</text>'
+        if i in (0,len(loss)-1):
+            plot+=f'<text x="{x:.2f}" y="{y-14:.2f}" text-anchor="middle">{n:.4f}</text>'
+    plot+='<polyline points="'+' '.join(pts)+'" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>'
+    accuracy=f'{100*report["correct"]/report["test"]:.2f}'
+    body=template("digits",bench=template("bench"),test=f'{report["test"]:,}',training=f'{report["training"]:,}',
+                  params=f'{report["parameters"]:,}',wrong=report['test']-report['correct'],accuracy=accuracy,
+                  matrix=table,plot=plot,truth=truth,guess=guess,mistakes=peak,sample=lookup[truth,guess]['id'],
+                  epochs=len(loss),size=f'{(ROOT/"lab/net.json").stat().st_size:,}',count=len(samples),
+                  reading=article(9,True)+article(12,True))
+    page('digits','手写数字实验室 · 李思涵','浏览器里的卷积神经网络。写一个数字，检查特征图、遮挡效果和独立测试集的错例。',
+         body,active='projects')
+    return accuracy
+
+
 def workpages():
+    accuracy=digit_page()
+    page('adapt','LoRA 微调实验 · 李思涵','在浏览器微调分类头，比较错例和对照集，查看训练过程与遗忘现象。',template('adapt'),active='projects')
     previews=[]
     cases=[]
     for i,w in enumerate(WORK):
@@ -112,12 +167,22 @@ def workpages():
                       case_body=template(name),reading=''.join(article(n,True) for n in w["articles"]),
                       other=other['short'],other_id=other['id'])
         page(name,w['title']+' · 李思涵',w['intro'],desc,active='projects',script='assets/labs.js')
-    page('projects','项目与竞赛 · 李思涵','从微博舆情分析到大模型推理微调，查看项目过程、设计取舍和交互示例。',template('projects',cards=''.join(cases)))
+    page('projects','项目与竞赛 · 李思涵','从微博舆情分析到大模型推理微调，查看项目过程、设计取舍和交互示例。',template('projects',accuracy=accuracy,cards=''.join(cases)))
     page('index','李思涵 Sihan Li · AI 应用开发与技术写作','李思涵的个人网站。项目案例、技术文章与 AI 应用开发实践，也收藏电影和游戏。',
-         template('home',work=''.join(previews),picks=''.join(article(n,True) for n in [11,12,9]),**COUNTS))
+         template('home',bench=template('bench'),work=''.join(previews),picks=''.join(article(n,True) for n in [19,11,12]),**COUNTS))
 
 
 def blog():
+    log=json.loads(read('lab/comparison.json'))
+    local=ART[19]
+    rows=''
+    for n in [0,5,10,15,32]:
+        record=log['plain'][n]
+        cost=f"{record['loss']:.4f}" if record['loss']>=.0001 else '&lt;0.0001'
+        rows+=f'<tr><th scope="row"><a href="adapt.html?step={n}#training">{n} ↗</a></th><td>{cost}</td><td>{record["fixed"]} / 6</td><td>{record["correct"]}</td><td>{record["nines"]}</td></tr>'
+    end=log['replay'][-1]
+    story=template('forgetting',headline=local['headline'],date=local['date'],rows=rows,nines=end['nines'],right=end['correct'])
+    page('forgetting',local['headline']+' · 李思涵',local['intro'],story,active='blog')
     tabs=[('全部文章',len(POSTS))]+[(t['name'],len(t['steps'])) for t in PATHS]
     topics=''.join(f'<a href="blog.html{"?topic="+esc(k) if i else ""}" data-topic="{esc(k) if i else ""}">{esc(k)} <span>{v}</span></a>' for i,(k,v) in enumerate(tabs))
     entries='\n'.join(article(p['cover']) for p in sorted(POSTS,key=lambda p:p['date'],reverse=True))
@@ -142,9 +207,9 @@ def check_data():
     for t in PATHS:
         assert all(ART[n]['tag']==t['name'] for n in t['steps'])
     for a in POSTS:
-        assert a['id'].isdigit()
+        assert (a.get('local') and a['id']=='forgetting') or a['id'].isdigit()
         date.fromisoformat(a['date'])
-        ET.parse(ROOT/f"covers/{a['cover']}.svg")
+        ET.parse(ROOT/f"covers/{a.get('art',a['cover'])}.svg")
     assert len({g['image'] for g in GAMES})==len(GAMES)
     for g in GAMES:
         assert (ROOT/f"public/{g['image']}.jpg").is_file(), g["title"]

@@ -1,0 +1,46 @@
+<article class="essay wrap">
+ <a class="crumb" href="blog.html">← 技术博客</a>
+ <header>
+  <div class="overline">实验手记　 /　 01　 /　 <time>{{date}}</time></div>
+  <h1>{{headline}}</h1>
+  <p>一个原本能答对 197 道题的模型，补习了 6 道错题，再做同一套 200 道题，只答对了 15 道。它把每一张图都猜成了 9。</p>
+ </header>
+ <figure class="hero-plot">
+  <img src="covers/adapter.svg" width="720" height="400" alt="两种设置的对照集正确数。只用 6 张错例从 197 降到 15，混入 10 张旧样本后最终答对 188 张。">
+  <figcaption>图 1　横轴为更新步数，纵轴为对照集正确数。两条线来自同一份前端训练代码。<a href="adapt.html#training">运行实验 →</a></figcaption>
+ </figure>
+ <section>
+  <h2>先看看那张被当作 4 的 9</h2>
+  <p>打开<a href="digits.html?sample=359#lab">测试样本 #359</a>，可以看到一个不太封闭的圈。原模型给 4 的概率约为 68%。要修正它，最直接的做法是多给模型看几种写错或认错的 9。</p>
+  <p>这里选了六个被误判的 9，原预测分别是 0、2、4、5、7、8。冻结两层卷积和原分类头，只给最后的 400 × 10 权重矩阵加一个秩为 2 的 LoRA 分支。总共只更新 820 个参数。</p>
+  <pre tabindex="0" aria-label="前向传播伪代码"><code>z = x @ W + b           # 原始分数，保持冻结
+delta = (x @ A) @ B     # 400 → 2 → 10
+scores = z + delta
+loss = cross_entropy(scores, labels)</code></pre>
+  <p>矩阵 B 从全零开始，所以第 0 步的模型和原模型给出的答案一样。接下来，使用学习率 0.01 的 Adam 做 32 步全批次更新。每走一步，都重新检查那 6 张错例和另外 200 张图。</p>
+ </section>
+ <section>
+  <h2>第 5 步和第 32 步，结论恰好相反</h2>
+  <p>只观察训练损失，很难看出问题。把对照集结果和「有多少张图被猜成 9」放在一起，变化就很清楚了。点步数可以复现相应时刻。</p>
+  <table>
+   <caption>只用 6 张错例训练</caption>
+   <thead><tr><th scope="col">步数</th><th scope="col">训练损失</th><th scope="col">改对</th><th scope="col">对照答对</th><th scope="col">猜成 9</th></tr></thead>
+   <tbody>{{rows}}</tbody>
+  </table>
+  <p>第 5 步，六张错例有五张改对了，对照集还多答对了一张。第 10 步，六张已全部改对，另外 200 张里却只剩 180 张正确。再往后，训练损失继续下降，模型的回答越来越单一。</p>
+  <p>原因藏在标签里。六张图的目标类别全是 9。对任意一张图，交叉熵对类别 9 的分数求导，得到 <code>p₉ − 1</code>。只要概率还小于 1，训练就会鼓励这张图上的 9 得分上升。其他数字也可能有相似的特征，而这批数据没给它们任何反向约束。</p>
+ </section>
+ <section>
+  <h2>只改一个条件，混入旧样本</h2>
+  <p>保留刚才的六张图，再从模型原本能够答对的样本里，给每个数字各取一张。秩、学习率、初始权重、更新步数和对照集都保持不变。此时优化目标是这 16 张图的平均损失。</p>
+  <p>第 32 步，六张错例仍然全部改对。对照集里有 {{nines}} 张被预测成 9，总计答对 {{right}} 张。相比只训练六张错例，保住了更多旧能力，但依旧低于原模型的 197 张。</p>
+  <div class="cta"><a href="adapt.html?replay=1#training" class="solid">复现混合训练 {{arrow}}</a><a href="lab/comparison.json" download class="outline">下载两组数据 ↓</a></div>
+ </section>
+ <section>
+  <h2>这组实验能说明什么？</h2>
+  <p>下一次遇到「微调后效果变好」的结论，值得先问三个问题。新任务上对了多少？旧任务上丢了多少？预测是否开始集中在少数类别？只报第一项，恰好会错过本次实验最重要的变化。</p>
+  <p>这里展示的是小型分类器在一组刻意偏向单一标签的数据上的行为。它不能证明 LoRA 一定导致遗忘，也不能预测大语言模型的性能。混入样本同时改变了类别分布和批量大小，换个学习率、秩或训练步数，结果也可能不同。</p>
+  <aside>基础模型使用 MNIST 的 60,000 张训练图。本次教学实验从测试集挑选样本，排除 56 张展示图后，用随机种子 701 无放回抽取 200 张作为对照。对照样本不参与微调。<a href="https://github.com/li-si-han/li-si-han.github.io/tree/main/lab" target="_blank" rel="noopener">数据和实现 ↗</a></aside>
+ </section>
+ <div class="next-route"><a href="blog.html?topic=深度学习">更多深度学习文章 {{arrow}}</a><a href="digits.html#results">看基础模型的错例 {{arrow}}</a></div>
+</article>

@@ -26,17 +26,20 @@ async function initBlog(){
   $('#result').textContent=rows.length?(topic||'全部文章')+' · '+rows.length+' 篇':'没有找到文章，试试切换主题。'
   $('#directory .reset').hidden=!(topic||q)
   $('#guide').hidden=!!q
-  const first=records.get(orderIds[0])
+  const first=records.get(selected?orderIds[0]:19)
+  const featured=!selected&&!q&&order.value==='new'
+  index.get(19).hidden=featured
+  if(featured)$('#result').textContent='站内手记 1 篇 · CSDN '+(rows.length-1)+' 篇'
   $('#guide-name').textContent=selected?.title||first.headline
   $('#guide-tag').textContent=selected?'主题导读　/　'+selected.steps.length+' 篇':'推荐阅读　/　'+first.tag
   $('#guide-description').textContent=selected?.lead||first.intro
-  $('#guide-art').src='covers/'+first.cover+'.svg'
+  $('#guide-art').src='covers/'+(first.art||first.cover)+'.svg'
   const link=$('#guide-action')
-  link.firstChild.textContent=selected?'读第一篇原文 ':'阅读原文 '
-  link.href=index.get(first.cover).href;link.target='_blank';link.rel='noopener'
-  const lora=topic==='深度学习'||topic==='Agent 与 RAG'
-  $('#case-link').firstChild.textContent=lora?'Nemotron 推理挑战 ':'微博舆情监测 '
-  $('#case-link').href=lora?'nemotron.html':'weibo.html'
+  link.firstChild.textContent=first.local?'阅读实验手记 ':selected?'读第一篇原文 ':'阅读原文 '
+  link.href=index.get(first.cover).href;link.target=first.local?'_self':'_blank';link.rel='noopener'
+  const lora=first.local||topic==='Agent 与 RAG'
+  $('#case-link').firstChild.textContent=first.local?'微调与遗忘实验 ':lora?'Nemotron 推理挑战 ':'微博舆情监测 '
+  $('#case-link').href=first.local?'adapt.html':lora?'nemotron.html':'weibo.html'
   updateQuery({topic,q:input.value,order:order.value===(selected?'read':'new')?'':order.value,view:cards?'grid':''})
  }
  $$('#topics a').forEach(a=>a.onclick=e=>{

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>技术博客 · 李思涵</title>
 <meta name="description" content="按主题阅读 Agent 与 RAG、深度学习、Python、工程实践系列，直达小李同学_LSH 的 CSDN 原文。">
-<meta name="theme-color" content="#fafaf8">
+<meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="https://li-si-han.github.io/blog.html">
-<link rel="icon" href="assets/mark.svg">
+<link rel="icon" href="assets/mark.svg?v=r10">
 <meta property="og:title" content="技术博客 · 李思涵">
 <meta property="og:description" content="按主题阅读 Agent 与 RAG、深度学习、Python、工程实践系列，直达小李同学_LSH 的 CSDN 原文。">
 <meta property="og:url" content="https://li-si-han.github.io/blog.html">
@@ -17,17 +17,17 @@ try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.da
 document.documentElement.classList.add('js')
 </script>
 <link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=s2">
-<link rel="stylesheet" href="writing.css?v=s2">
+<link rel="stylesheet" href="assets/site.css?v=r10">
+<link rel="stylesheet" href="writing.css?v=r10">
 <noscript><style>.interactive{display:none!important}</style></noscript>
-<script src="assets/site.js?v=s2" defer></script>
-<script src="writing.js?v=s2" defer></script>
+<script src="assets/site.js?v=r10" defer></script>
+<script src="writing.js?v=r10" defer></script>
 </head>
 <body class="blog">
 <a class="skip" href="#content">跳至正文</a>
 <header class="top" id="top">
  <div class="wrap bar">
-  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg" alt=""><span>Sihan Li</span></a>
+  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg?v=r10" alt=""><span>Sihan Li</span></a>
   <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html" aria-current="page">博客</a><a href="projects.html">项目</a><a href="movies.html">电影</a><a href="games.html">游戏</a></nav>
   <div class="actions">
    <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
@@ -41,7 +41,7 @@ document.documentElement.classList.add('js')
  <div class="library">
   <aside>
    <h2>按主题阅读</h2>
-   <div id="topics"><a href="blog.html" data-topic="">全部文章 <span>18</span></a><a href="blog.html?topic=Agent 与 RAG" data-topic="Agent 与 RAG">Agent 与 RAG <span>4</span></a><a href="blog.html?topic=深度学习" data-topic="深度学习">深度学习 <span>5</span></a><a href="blog.html?topic=Python" data-topic="Python">Python <span>7</span></a><a href="blog.html?topic=工程实践" data-topic="工程实践">工程实践 <span>2</span></a></div>
+   <div id="topics"><a href="blog.html" data-topic="">全部文章 <span>19</span></a><a href="blog.html?topic=Agent 与 RAG" data-topic="Agent 与 RAG">Agent 与 RAG <span>4</span></a><a href="blog.html?topic=深度学习" data-topic="深度学习">深度学习 <span>6</span></a><a href="blog.html?topic=Python" data-topic="Python">Python <span>7</span></a><a href="blog.html?topic=工程实践" data-topic="工程实践">工程实践 <span>2</span></a></div>
    <div class="connector"><small>配套项目</small><a id="case-link" href="weibo.html">微博舆情监测 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </aside>
   <div class="journal">
@@ -50,7 +50,7 @@ document.documentElement.classList.add('js')
      <h2 id="guide-name"></h2><p id="guide-description"></p>
      <a id="guide-action" href="#directory">开始阅读 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
-    <img id="guide-art" alt="" width="720" height="400" src="covers/11.svg">
+    <img id="guide-art" alt="" width="720" height="400" src="covers/adapter.svg">
    </section>
    <section id="directory">
     <div class="toolbar interactive">
@@ -58,8 +58,11 @@ document.documentElement.classList.add('js')
      <select aria-label="文章排序" id="order"><option value="read">阅读顺序</option><option value="new">最新发布</option><option value="old">最早发布</option></select>
      <button id="layout" class="icon-btn" aria-label="切换图文视图" title="切换图文视图"><svg class="ico i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><svg class="ico i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
     </div>
-    <div class="result-line"><span role="status" id="result">全部文章 · 18 篇</span><button class="reset" hidden>清除筛选</button></div>
-    <div id="stories"><a class="story" href="https://sihanli.blog.csdn.net/article/details/164458946" rel="noopener noreferrer" target="_blank" data-id="1" data-topic="Python" title="面向对象编程：类·继承·多态·魔术方法">
+    <div class="result-line"><span role="status" id="result">全部文章 · 19 篇</span><button class="reset" hidden>清除筛选</button></div>
+    <div id="stories"><a class="story" href="forgetting.html" data-id="19" data-topic="深度学习" title="LoRA 微调与灾难性遗忘">
+<img class="cover" src="covers/adapter.svg" width="720" height="400" alt="" loading="lazy">
+<div><small>站内实验手记 · 第 01 篇<time>2027-01-01</time></small><h3>6 张错例全改对，模型却只会猜 9 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3><p>用同一个分类器做两次 LoRA 微调。复现 32 步训练，看看为什么损失下降，答对的题却变少了。</p></div></a>
+<a class="story" href="https://sihanli.blog.csdn.net/article/details/164458946" rel="noopener noreferrer" target="_blank" data-id="1" data-topic="Python" title="面向对象编程：类·继承·多态·魔术方法">
 <img class="cover" src="covers/1.svg" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 基础全栈·第 06 篇<time>2026-09-11</time></small><h3>Python 的类、继承与多态 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从类与实例出发，用继承复用行为，再用魔术方法自定义对象的表现。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/164458374" rel="noopener noreferrer" target="_blank" data-id="2" data-topic="Python" title="数据结构：list·tuple·dict·set">
@@ -120,7 +123,7 @@ document.documentElement.classList.add('js')
 </main>
 <footer>
  <div class="wrap foot">
-  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg" alt="">Sihan Li</a>
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r10" alt="">Sihan Li</a>
   <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>

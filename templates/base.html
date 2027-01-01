@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
-<meta name="theme-color" content="#fafaf8">
+<meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="{{canonical}}">
-<link rel="icon" href="assets/mark.svg">
+<link rel="icon" href="assets/mark.svg?v={{version}}">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:url" content="{{canonical}}">
@@ -27,7 +27,7 @@ document.documentElement.classList.add('js')
 <a class="skip" href="#content">跳至正文</a>
 <header class="top" id="top">
  <div class="wrap bar">
-  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg" alt=""><span>Sihan Li</span></a>
+  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg?v={{version}}" alt=""><span>Sihan Li</span></a>
   <nav aria-label="主导航">{{nav}}</nav>
   <div class="actions">
    <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog">{{search}}<span>搜索</span><kbd>⌘ K</kbd></button>
@@ -39,7 +39,7 @@ document.documentElement.classList.add('js')
 <main id="content" tabindex="-1">{{body}}</main>
 <footer>
  <div class="wrap foot">
-  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg" alt="">Sihan Li</a>
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v={{version}}" alt="">Sihan Li</a>
   <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>

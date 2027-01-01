@@ -1,0 +1,61 @@
+<div class="wrap adapt-report">
+ <a class="crumb" href="projects.html">← 项目与竞赛</a>
+ <header class="tune-head">
+  <div class="overline">LAB 02　 /　 LOW-RANK ADAPTATION</div>
+  <h1>只教模型认 9，会发生什么？</h1>
+  <p>用<a href="digits.html#results">手写识别实验</a>里的错例微调分类层。拖动训练步数，再勾选「混入旧样本」，看看学会新例子之后，模型还能认出多少旧数字。</p>
+ </header>
+ <noscript>请启用 JavaScript 在浏览器运行微调实验。</noscript>
+ <section id="training" aria-label="微调实验" class="fine interactive">
+  <div class="setup">
+   <div class="line"><h2>训练设置</h2><button id="defaults" class="reset">恢复默认</button></div>
+   <fieldset id="config" disabled>
+    <label for="set">纠错样本</label>
+    <select id="set"><option value="nine">6 张写法不同的 9</option><option value="mixed">0–9 各一张错例</option></select>
+    <div id="examples"></div>
+    <div class="tuning">
+     <label>秩 r<select id="rank-size"><option>1</option><option selected>2</option><option>4</option></select></label>
+     <label>学习率<select id="lr"><option>0.003</option><option selected>0.01</option><option>0.02</option></select></label>
+    </div>
+    <label class="retention"><input type="checkbox" id="replay">混入旧样本</label>
+    <small>把原本能识别的 0–9 各一张也放进训练集。</small>
+   </fieldset>
+   <div id="footprint"></div>
+  </div>
+  <div class="run">
+   <div class="line"><h2>模型表现</h2><span id="state" role="status">正在载入模型…</span></div>
+   <div class="score-box">
+    <div><span>错例改对</span><b id="new-score">—</b></div>
+    <div><span>对照集答对</span><b id="old-score">—</b></div>
+    <div><span>训练损失</span><b id="cost">—</b></div>
+   </div>
+   <svg id="curve" viewBox="0 0 600 200" role="img" aria-label="每步错例改对率与对照集准确率"></svg>
+   <div class="scrub"><label for="time">第 <b id="step">32</b> 步</label><input id="time" type="range" min="0" max="32" value="32" disabled><button type="button" id="play" class="outline" disabled>回放</button></div>
+   <p id="outcome" aria-live="polite">正在本地运行训练…</p>
+  </div>
+ </section>
+ <div class="line export-row"><span>每次修改设置都从相同权重开始训练。</span><div>
+  <button id="export-run" disabled class="reset">下载逐步指标 CSV ↓</button>
+  <button id="export-net" disabled class="reset">下载第 32 步适配器 ↓</button>
+ </div></div>
+ <section class="change-list">
+  <div class="overline">01 / CHECK THE PREDICTIONS</div>
+  <h2>哪些判断变了？</h2>
+  <p id="differences">对照集中的 200 张图片不参与这次微调。</p>
+  <div id="changed"></div>
+ </section>
+ <section class="lesson">
+  <div><div class="overline">02 / UNDER THE HOOD</div><h2>只更新两块矩阵</h2>
+   <div class="formula">z′ = z + (x A) B</div>
+   <p>原始分类头把 400 个特征映射到 10 个数字，输出分数 z。固定整个基础模型，新增形状为 400 × r 和 r × 10 的两个矩阵 A、B。A 随机初始化，B 从零开始，第一步更新前的预测与原模型一致。</p>
+  </div>
+  <div>
+   <h3>为什么会忘记其他数字？</h3>
+   <p>如果每张训练图的目标都是 9，单纯提高 9 的分数也能降低训练损失。对照集会暴露这个问题。混入其他数字，能给优化器更多约束，但不保证每次都更好。</p>
+   <h3>怎样复现实验？</h3>
+   <p>用固定种子 701，交叉熵损失，全批次 Adam 更新 32 步。缩放系数 α / r = 1。所有图都取自 MNIST 测试集，排除 56 张展示样本后随机抽取 200 张作对照。这里观察微调的影响，不能把结果当作新的基准成绩。</p>
+   <p>这是小型卷积网络上的教学实验，与 Kaggle 参赛模型分开。<a href="https://github.com/li-si-han/li-si-han.github.io/blob/main/lab/adapter.mjs" target="_blank" rel="noopener">查看训练实现 ↗</a></p>
+  </div>
+ </section>
+ <div class="next-route"><a href="forgetting.html">读实验手记 {{arrow}}</a><a href="nemotron.html#lab">计算大模型的 LoRA 参数量 {{arrow}}</a></div>
+</div>

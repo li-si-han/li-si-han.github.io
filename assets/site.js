@@ -24,7 +24,7 @@ function downloadError(target) {
 }
 function theme(night) {
  document.documentElement.dataset.theme=night?'night':'day'
- document.querySelector('meta[name=theme-color]').content=night?'#0e131c':'#fbfbf9'
+ document.querySelector('meta[name=theme-color]').content=night?'#0b1523':'#f6f6ef'
  $('.theme').setAttribute('aria-label',night?'切换到日间模式':'切换到夜间模式')
  if($('.panorama')){
    const img=$('.panorama img'),source=$('.panorama source')
@@ -32,7 +32,7 @@ function theme(night) {
    img.src=night?'public/skyline.webp':'assets/rooftop.webp'
    img.alt=night?'城市夜景插画':'江边天台上，戴眼镜的青年和橘猫坐在电脑旁'
    $('.scene-switch span').textContent=night?'切换日景':'切换夜景'
-   $('.scene-switch').setAttribute('aria-label',night?'切换到日间场景':'切换到夜间场景')
+   $('.scene-switch').setAttribute('aria-label',night?'切换日景':'切换夜景')
  }
 }
 function toggleTheme(){
@@ -59,6 +59,8 @@ const commands=[
  ['主页','李思涵 · Sihan Li','./','home'],
  ['博客','技术博客','blog.html','blog'],
  ['项目','项目与竞赛','projects.html','projects'],
+ ['实验','手写数字实验室 · CNN','digits.html','digits'],
+ ['实验','LoRA 低秩微调与遗忘','adapt.html','lora'],
  ['电影','电影放映室','movies.html','movies'],
  ['游戏','游戏墙','games.html','games'],
  ['关于','关于我','./#about','about']
@@ -104,7 +106,7 @@ async function find(){
    more.push([kind,name,href,normalize(name)===normalize(q)?0:normalize(name).includes(normalize(q))?1:2])
  }
  work.forEach(p=>add('项目',p.title,p.id+'.html',p.short+p.tags.join(' ')+p.intro))
- posts.forEach(a=>add('文章',a.headline,'https://sihanli.blog.csdn.net/article/details/'+a.id,a.title+' '+a.series+' '+a.tag+' '+a.intro))
+ posts.forEach(a=>add('文章',a.headline,a.local?a.id+'.html':'https://sihanli.blog.csdn.net/article/details/'+a.id,a.title+' '+a.series+' '+a.tag+' '+a.intro))
  games.forEach(g=>add('游戏',g.title,'games.html?q='+encodeURIComponent(g.title)+'#collection',g.category))
  cinema.forEach((rows,k)=>rows.forEach(([uid,title,y])=>add(k?'剧集':'电影',title+(y?' · '+y:''),'movies.html?q='+encodeURIComponent(title)+'&type='+(k?'tv':'movie')+'#collection')))
  show([...direct,...more.sort((a,b)=>a[3]-b[3])].slice(0,36))
@@ -134,6 +136,7 @@ function openSearch(){
 $('#openTerminal').onclick=openSearch
 if($('#find'))$('#find').onclick=openSearch
 $('.search-key kbd').textContent=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'
+$('#openTerminal').setAttribute('aria-label','搜索 '+$('.search-key kbd').textContent+' · 全站搜索和命令')
 document.addEventListener('keydown',e=>{
  if(e.isComposing||$('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
  if((e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))||(!e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==='/'||e.key==='\u0060'))){

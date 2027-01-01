@@ -1,0 +1,28 @@
+<div class="instrument" id="recognizer">
+ <div class="channel input-stage">
+  <div class="wire"><span>01　手写输入</span><button type="button" data-clear>清空</button></div>
+  <div class="input-bed">
+   <canvas id="pad" aria-label="在方框里写一个数字，也可用下方的样本按钮" width="280" height="280"></canvas>
+   <div class="write-hint">写一个 0–9 的数字</div>
+   <div class="reticle" aria-hidden="true"></div>
+  </div>
+  <div class="variants"><button data-example>换个样本</button><button data-undo disabled>撤销一笔</button></div>
+ </div>
+ <div class="channel flow-stage">
+  <div class="wire"><span>02　模型内部</span><small>CONV + RELU + POOL</small></div>
+  <div class="view-keys" role="group" aria-label="模型内部视图">
+    <button aria-pressed="true" data-layer="0">第一层</button><button aria-pressed="false" data-layer="1">第二层</button><button aria-pressed="false" data-layer="2">遮挡测试</button>
+  </div>
+  <div class="scope">
+   <canvas id="signals" width="448" height="200" role="img" aria-label="卷积层响应图"></canvas>
+  </div>
+  <p id="map-note">每张图来自一个滤波器，亮处代表更强的响应。</p>
+ </div>
+ <div class="channel readout">
+  <div class="wire"><span>03　识别结果</span><small>SOFTMAX</small></div>
+  <div class="verdict" role="status"><strong id="prediction">–</strong><div><span id="confidence">等待输入</span><small id="source">正在载入模型…</small></div></div>
+  <div id="ranking"></div>
+  <div class="meter" id="speed">本地计算 · 笔迹不上传</div>
+ </div>
+</div>
+<noscript>请启用 JavaScript 运行模型。<a href="digits.html#results">查看离线测试报告</a></noscript>

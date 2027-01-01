@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手写数字实验室 · 李思涵</title>
+<meta name="description" content="浏览器里的卷积神经网络。写一个数字，检查特征图、遮挡效果和独立测试集的错例。">
+<meta name="theme-color" content="#f6f6ef">
+<link rel="canonical" href="https://li-si-han.github.io/digits.html">
+<link rel="icon" href="assets/mark.svg?v=r10">
+<meta property="og:title" content="手写数字实验室 · 李思涵">
+<meta property="og:description" content="浏览器里的卷积神经网络。写一个数字，检查特征图、遮挡效果和独立测试集的错例。">
+<meta property="og:url" content="https://li-si-han.github.io/digits.html">
+<meta property="og:image" content="https://li-si-han.github.io/assets/rooftop.webp">
+<script>
+try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.dataset.theme='night'}catch{}
+document.documentElement.classList.add('js')
+</script>
+<link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=r10">
+<link rel="stylesheet" href="writing.css?v=r10">
+<noscript><style>.interactive{display:none!important}</style></noscript>
+<script src="assets/site.js?v=r10" defer></script>
+<link rel="stylesheet" href="lab/lab.css?v=r10"><script type="module" src="lab/pad.mjs?v=r10"></script>
+</head>
+<body class="digits">
+<a class="skip" href="#content">跳至正文</a>
+<header class="top" id="top">
+ <div class="wrap bar">
+  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg?v=r10" alt=""><span>Sihan Li</span></a>
+  <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html">博客</a><a href="projects.html" aria-current="page">项目</a><a href="movies.html">电影</a><a href="games.html">游戏</a></nav>
+  <div class="actions">
+   <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
+   <button class="icon-btn theme interactive" aria-label="切换到夜间模式" title="切换日夜"><svg class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.4 7.4 0 0 0 10 10Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+   <a class="icon-btn gh" href="https://github.com/li-si-han" target="_blank" rel="noopener" aria-label="GitHub 主页（新窗口）"><svg class="ico i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8A11.4 11.4 0 0 0 8.4 23c.57.11.78-.25.78-.55v-2.1c-3.16.69-3.83-1.34-3.83-1.34-.52-1.31-1.27-1.66-1.27-1.66-1.03-.71.08-.69.08-.69 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.52-.29-5.18-1.26-5.18-5.62 0-1.24.45-2.26 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.8 10.8 0 0 1 5.7 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.23 2.73.12 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.66 5.32-5.2 5.6.41.36.78 1.05.78 2.11v3.1c0 .3.21.67.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg></a>
+  </div>
+ </div>
+</header>
+<main id="content" tabindex="-1"><div class="wrap digit-detail">
+ <a class="crumb" href="projects.html">← 项目与竞赛</a>
+ <div class="digit-head">
+  <div><div class="overline">CNN / MNIST</div><h1>手写数字实验室</h1>
+   <p>在左侧写一个数字，看输入怎样变成特征图和十个类别的概率。试着给 3 补两笔，把它改成 8，再看结果怎么变。</p></div>
+  <a class="outline" href="https://github.com/li-si-han/li-si-han.github.io/tree/main/lab" target="_blank" rel="noopener"><svg class="ico i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8A11.4 11.4 0 0 0 8.4 23c.57.11.78-.25.78-.55v-2.1c-3.16.69-3.83-1.34-3.83-1.34-.52-1.31-1.27-1.66-1.27-1.66-1.03-.71.08-.69.08-.69 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.52-.29-5.18-1.26-5.18-5.62 0-1.24.45-2.26 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.8 10.8 0 0 1 5.7 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.23 2.73.12 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.66 5.32-5.2 5.6.41.36.78 1.05.78 2.11v3.1c0 .3.21.67.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg> 查看源码 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ </div>
+ <div id="lab"><div class="instrument" id="recognizer">
+ <div class="channel input-stage">
+  <div class="wire"><span>01　手写输入</span><button type="button" data-clear>清空</button></div>
+  <div class="input-bed">
+   <canvas id="pad" aria-label="在方框里写一个数字，也可用下方的样本按钮" width="280" height="280"></canvas>
+   <div class="write-hint">写一个 0–9 的数字</div>
+   <div class="reticle" aria-hidden="true"></div>
+  </div>
+  <div class="variants"><button data-example>换个样本</button><button data-undo disabled>撤销一笔</button></div>
+ </div>
+ <div class="channel flow-stage">
+  <div class="wire"><span>02　模型内部</span><small>CONV + RELU + POOL</small></div>
+  <div class="view-keys" role="group" aria-label="模型内部视图">
+    <button aria-pressed="true" data-layer="0">第一层</button><button aria-pressed="false" data-layer="1">第二层</button><button aria-pressed="false" data-layer="2">遮挡测试</button>
+  </div>
+  <div class="scope">
+   <canvas id="signals" width="448" height="200" role="img" aria-label="卷积层响应图"></canvas>
+  </div>
+  <p id="map-note">每张图来自一个滤波器，亮处代表更强的响应。</p>
+ </div>
+ <div class="channel readout">
+  <div class="wire"><span>03　识别结果</span><small>SOFTMAX</small></div>
+  <div class="verdict" role="status"><strong id="prediction">–</strong><div><span id="confidence">等待输入</span><small id="source">正在载入模型…</small></div></div>
+  <div id="ranking"></div>
+  <div class="meter" id="speed">本地计算 · 笔迹不上传</div>
+ </div>
+</div>
+<noscript>请启用 JavaScript 运行模型。<a href="digits.html#results">查看离线测试报告</a></noscript>
+</div>
+ <p class="digit-guide">笔迹只在浏览器里处理。输出是十个数字之间的相对概率，随手涂鸦也可能得到很高的分数。<a href="#results">查看测试结果 ↓</a></p>
+ <section class="forensics" id="results">
+  <div>
+   <div class="overline">01 / ERROR ANALYSIS</div>
+   <h2>模型把哪些数字认错了？</h2>
+   <div class="proof"><div><b>98.91%</b><small>MNIST 测试准确率</small></div><div><b>109</b><small>识别错误 / 10,000 张</small></div></div>
+   <p>最常见的单向错误是把 9 识别成 4，在测试集中出现了 10 次。点开一个错例，看模型把概率分给了哪几个数字。</p>
+   <button id="classic-error" data-sample="359" class="solid">试试把 9 认成 4 的错例 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+   <small>蓝色表示正确，橙色表示错误。点任意非零格子，都会加载这组里按测试集顺序出现的第一张图。</small>
+  </div>
+  <figure>
+   <table id="matrix"><caption>混淆矩阵　行是标注，列是预测，单位为张</caption><thead><tr><td></td><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr></thead><tbody><tr><th scope="row">0</th><td class="hit"><button data-sample="3" aria-label="标注 0 预测 0，974 张，查看样本" title="标注 0 预测 0，974 张，查看样本">974</button></td><td>0</td><td class="miss"><button data-sample="9634" aria-label="标注 0 预测 2，1 张，查看样本" title="标注 0 预测 2，1 张，查看样本">1</button></td><td>0</td><td>0</td><td>0</td><td class="miss"><button data-sample="1621" aria-label="标注 0 预测 6，2 张，查看样本" title="标注 0 预测 6，2 张，查看样本">2</button></td><td class="miss"><button data-sample="6597" aria-label="标注 0 预测 7，1 张，查看样本" title="标注 0 预测 7，1 张，查看样本">1</button></td><td class="miss"><button data-sample="6651" aria-label="标注 0 预测 8，2 张，查看样本" title="标注 0 预测 8，2 张，查看样本">2</button></td><td>0</td></tr><tr><th scope="row">1</th><td>0</td><td class="hit"><button data-sample="2" aria-label="标注 1 预测 1，1126 张，查看样本" title="标注 1 预测 1，1126 张，查看样本">1126</button></td><td class="miss"><button data-sample="3073" aria-label="标注 1 预测 2，3 张，查看样本" title="标注 1 预测 2，3 张，查看样本">3</button></td><td class="miss"><button data-sample="2182" aria-label="标注 1 预测 3，2 张，查看样本" title="标注 1 预测 3，2 张，查看样本">2</button></td><td class="miss"><button data-sample="5457" aria-label="标注 1 预测 4，1 张，查看样本" title="标注 1 预测 4，1 张，查看样本">1</button></td><td>0</td><td class="miss"><button data-sample="1403" aria-label="标注 1 预测 6，2 张，查看样本" title="标注 1 预测 6，2 张，查看样本">2</button></td><td class="miss"><button data-sample="6572" aria-label="标注 1 预测 7，1 张，查看样本" title="标注 1 预测 7，1 张，查看样本">1</button></td><td>0</td><td>0</td></tr><tr><th scope="row">2</th><td class="miss"><button data-sample="2098" aria-label="标注 2 预测 0，2 张，查看样本" title="标注 2 预测 0，2 张，查看样本">2</button></td><td>0</td><td class="hit"><button data-sample="1" aria-label="标注 2 预测 2，1024 张，查看样本" title="标注 2 预测 2，1024 张，查看样本">1024</button></td><td>0</td><td class="miss"><button data-sample="2488" aria-label="标注 2 预测 4，1 张，查看样本" title="标注 2 预测 4，1 张，查看样本">1</button></td><td>0</td><td>0</td><td class="miss"><button data-sample="1722" aria-label="标注 2 预测 7，4 张，查看样本" title="标注 2 预测 7，4 张，查看样本">4</button></td><td class="miss"><button data-sample="9811" aria-label="标注 2 预测 8，1 张，查看样本" title="标注 2 预测 8，1 张，查看样本">1</button></td><td>0</td></tr><tr><th scope="row">3</th><td>0</td><td>0</td><td>0</td><td class="hit"><button data-sample="30" aria-label="标注 3 预测 3，1004 张，查看样本" title="标注 3 预测 3，1004 张，查看样本">1004</button></td><td>0</td><td class="miss"><button data-sample="2280" aria-label="标注 3 预测 5，4 张，查看样本" title="标注 3 预测 5，4 张，查看样本">4</button></td><td>0</td><td>0</td><td class="miss"><button data-sample="18" aria-label="标注 3 预测 8，2 张，查看样本" title="标注 3 预测 8，2 张，查看样本">2</button></td><td>0</td></tr><tr><th scope="row">4</th><td>0</td><td>0</td><td>0</td><td>0</td><td class="hit"><button data-sample="4" aria-label="标注 4 预测 4，977 张，查看样本" title="标注 4 预测 4，977 张，查看样本">977</button></td><td>0</td><td class="miss"><button data-sample="3780" aria-label="标注 4 预测 6，1 张，查看样本" title="标注 4 预测 6，1 张，查看样本">1</button></td><td>0</td><td class="miss"><button data-sample="2043" aria-label="标注 4 预测 8，3 张，查看样本" title="标注 4 预测 8，3 张，查看样本">3</button></td><td class="miss"><button data-sample="2836" aria-label="标注 4 预测 9，1 张，查看样本" title="标注 4 预测 9，1 张，查看样本">1</button></td></tr><tr><th scope="row">5</th><td>0</td><td>0</td><td>0</td><td class="miss"><button data-sample="674" aria-label="标注 5 预测 3，6 张，查看样本" title="标注 5 预测 3，6 张，查看样本">6</button></td><td class="miss"><button data-sample="3702" aria-label="标注 5 预测 4，1 张，查看样本" title="标注 5 预测 4，1 张，查看样本">1</button></td><td class="hit"><button data-sample="8" aria-label="标注 5 预测 5，884 张，查看样本" title="标注 5 预测 5，884 张，查看样本">884</button></td><td class="miss"><button data-sample="9729" aria-label="标注 5 预测 6，1 张，查看样本" title="标注 5 预测 6，1 张，查看样本">1</button></td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">6</th><td class="miss"><button data-sample="445" aria-label="标注 6 预测 0，2 张，查看样本" title="标注 6 预测 0，2 张，查看样本">2</button></td><td class="miss"><button data-sample="2135" aria-label="标注 6 预测 1，2 张，查看样本" title="标注 6 预测 1，2 张，查看样本">2</button></td><td class="miss"><button data-sample="9679" aria-label="标注 6 预测 2，1 张，查看样本" title="标注 6 预测 2，1 张，查看样本">1</button></td><td>0</td><td class="miss"><button data-sample="3520" aria-label="标注 6 预测 4，1 张，查看样本" title="标注 6 预测 4，1 张，查看样本">1</button></td><td class="miss"><button data-sample="1014" aria-label="标注 6 预测 5，6 张，查看样本" title="标注 6 预测 5，6 张，查看样本">6</button></td><td class="hit"><button data-sample="11" aria-label="标注 6 预测 6，942 张，查看样本" title="标注 6 预测 6，942 张，查看样本">942</button></td><td>0</td><td class="miss"><button data-sample="2454" aria-label="标注 6 预测 8，4 张，查看样本" title="标注 6 预测 8，4 张，查看样本">4</button></td><td>0</td></tr><tr><th scope="row">7</th><td>0</td><td class="miss"><button data-sample="4027" aria-label="标注 7 预测 1，2 张，查看样本" title="标注 7 预测 1，2 张，查看样本">2</button></td><td class="miss"><button data-sample="1226" aria-label="标注 7 预测 2，4 张，查看样本" title="标注 7 预测 2，4 张，查看样本">4</button></td><td>0</td><td class="miss"><button data-sample="726" aria-label="标注 7 预测 4，3 张，查看样本" title="标注 7 预测 4，3 张，查看样本">3</button></td><td>0</td><td>0</td><td class="hit"><button data-sample="0" aria-label="标注 7 预测 7，1015 张，查看样本" title="标注 7 预测 7，1015 张，查看样本">1015</button></td><td class="miss"><button data-sample="3808" aria-label="标注 7 预测 8，1 张，查看样本" title="标注 7 预测 8，1 张，查看样本">1</button></td><td class="miss"><button data-sample="2070" aria-label="标注 7 预测 9，3 张，查看样本" title="标注 7 预测 9，3 张，查看样本">3</button></td></tr><tr><th scope="row">8</th><td class="miss"><button data-sample="1319" aria-label="标注 8 预测 0，2 张，查看样本" title="标注 8 预测 0，2 张，查看样本">2</button></td><td>0</td><td class="miss"><button data-sample="582" aria-label="标注 8 预测 2，2 张，查看样本" title="标注 8 预测 2，2 张，查看样本">2</button></td><td class="miss"><button data-sample="184" aria-label="标注 8 预测 3，3 张，查看样本" title="标注 8 预测 3，3 张，查看样本">3</button></td><td class="miss"><button data-sample="1033" aria-label="标注 8 预测 4，2 张，查看样本" title="标注 8 预测 4，2 张，查看样本">2</button></td><td class="miss"><button data-sample="3023" aria-label="标注 8 预测 5，2 张，查看样本" title="标注 8 预测 5，2 张，查看样本">2</button></td><td class="miss"><button data-sample="4737" aria-label="标注 8 预测 6，2 张，查看样本" title="标注 8 预测 6，2 张，查看样本">2</button></td><td class="miss"><button data-sample="4731" aria-label="标注 8 预测 7，1 张，查看样本" title="标注 8 预测 7，1 张，查看样本">1</button></td><td class="hit"><button data-sample="61" aria-label="标注 8 预测 8，959 张，查看样本" title="标注 8 预测 8，959 张，查看样本">959</button></td><td class="miss"><button data-sample="3727" aria-label="标注 8 预测 9，1 张，查看样本" title="标注 8 预测 9，1 张，查看样本">1</button></td></tr><tr><th scope="row">9</th><td class="miss"><button data-sample="2293" aria-label="标注 9 预测 0，1 张，查看样本" title="标注 9 预测 0，1 张，查看样本">1</button></td><td>0</td><td class="miss"><button data-sample="2129" aria-label="标注 9 预测 2，2 张，查看样本" title="标注 9 预测 2，2 张，查看样本">2</button></td><td>0</td><td class="peak"><button data-sample="359" aria-label="标注 9 预测 4，10 张，查看样本" title="标注 9 预测 4，10 张，查看样本">10</button></td><td class="miss"><button data-sample="62" aria-label="标注 9 预测 5，4 张，查看样本" title="标注 9 预测 5，4 张，查看样本">4</button></td><td>0</td><td class="miss"><button data-sample="2582" aria-label="标注 9 预测 7，1 张，查看样本" title="标注 9 预测 7，1 张，查看样本">1</button></td><td class="miss"><button data-sample="593" aria-label="标注 9 预测 8，5 张，查看样本" title="标注 9 预测 8，5 张，查看样本">5</button></td><td class="hit"><button data-sample="7" aria-label="标注 9 预测 9，986 张，查看样本" title="标注 9 预测 9，986 张，查看样本">986</button></td></tr></tbody></table>
+   <figcaption id="case-caption" aria-live="polite">点击格子，用网页模型重新推理。</figcaption>
+  </figure>
+ </section>
+ <a class="follow" href="adapt.html"><span>下一步实验</span><b>拿六张错例做微调，看看模型会忘记什么。</b><strong>开始训练 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
+ <section class="methods" id="training">
+  <div>
+   <div class="overline">02 / TRAINING LOG</div>
+   <h2>6,154 个参数，怎么训练？</h2>
+   <svg class="loss-graph" viewBox="0 0 476 225" role="img" aria-label="训练损失从 0.3750 降到 0.0500"><path d="M41.00 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="41.00" cy="37.77" r="3.2" fill="currentColor"/><text x="41.00" y="210" text-anchor="middle">1</text><text x="41.00" y="23.77" text-anchor="middle">0.3750</text><path d="M77.18 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="77.18" cy="129.44" r="3.2" fill="currentColor"/><text x="77.18" y="210" text-anchor="middle">2</text><path d="M113.36 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="113.36" cy="141.95" r="3.2" fill="currentColor"/><text x="113.36" y="210" text-anchor="middle">3</text><path d="M149.55 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="149.55" cy="150.32" r="3.2" fill="currentColor"/><text x="149.55" y="210" text-anchor="middle">4</text><path d="M185.73 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="185.73" cy="151.86" r="3.2" fill="currentColor"/><text x="185.73" y="210" text-anchor="middle">5</text><path d="M221.91 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="221.91" cy="156.59" r="3.2" fill="currentColor"/><text x="221.91" y="210" text-anchor="middle">6</text><path d="M258.09 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="258.09" cy="157.81" r="3.2" fill="currentColor"/><text x="258.09" y="210" text-anchor="middle">7</text><path d="M294.27 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="294.27" cy="160.72" r="3.2" fill="currentColor"/><text x="294.27" y="210" text-anchor="middle">8</text><path d="M330.45 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="330.45" cy="161.87" r="3.2" fill="currentColor"/><text x="330.45" y="210" text-anchor="middle">9</text><path d="M366.64 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="366.64" cy="162.92" r="3.2" fill="currentColor"/><text x="366.64" y="210" text-anchor="middle">10</text><path d="M402.82 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="402.82" cy="163.39" r="3.2" fill="currentColor"/><text x="402.82" y="210" text-anchor="middle">11</text><path d="M439.00 28V185" stroke="currentColor" stroke-opacity=".18"/><circle cx="439.00" cy="164.51" r="3.2" fill="currentColor"/><text x="439.00" y="210" text-anchor="middle">12</text><text x="439.00" y="150.51" text-anchor="middle">0.0500</text><polyline points="41.00,37.77 77.18,129.44 113.36,141.95 149.55,150.32 185.73,151.86 221.91,156.59 258.09,157.81 294.27,160.72 330.45,161.87 366.64,162.92 402.82,163.39 439.00,164.51" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>
+   <small>训练集平均交叉熵，按轮次记录。损失下降代表对训练数据拟合得更好，泛化表现要看独立测试集。</small>
+  </div>
+  <div>
+   <ol>
+    <li><strong>输入</strong>　用 60,000 张 MNIST 训练图像，随机平移最多两个像素。手写输入按比例缩放到 20 × 20 的范围，再按重心居中，补齐成 28 × 28。</li>
+    <li><strong>两层卷积</strong>　第一层用 8 个 3 × 3 卷积核，第二层用 16 个 4 × 4 卷积核。每次卷积后接 ReLU 和 2 × 2 最大池化，最后把 400 个特征映射到十个类别。</li>
+    <li><strong>发布</strong>　用 NumPy 实现反向传播和 Adam。训练 12 轮后分层量化权重，偏置保留浮点数。浏览器载入 9,081 字节的模型文件，解码后用浮点运算推理。</li>
+   </ol>
+   <p>上面的准确率来自量化后的模型，测试时使用未经平移的原始测试图。鼠标或触屏的笔迹与数据集分布不同，不能直接套用这个数字。</p>
+   <p><a href="lab/net.json" download>下载权重</a>　<a href="lab/report.json" download>测试数据摘要</a>　<a href="https://github.com/li-si-han/li-si-han.github.io/blob/main/lab/train.py" target="_blank" rel="noopener">训练代码 ↗</a></p>
+   <small>样本出自 Y. LeCun、C. Cortes 与 C. J. C. Burges 的 <a href="https://keras.io/api/datasets/mnist/" target="_blank" rel="noopener">MNIST 数据集 ↗</a>。页面只收录 56 张代表性测试样本。</small>
+  </div>
+ </section>
+ <section class="explain-links"><div class="overline">03 / READING</div><h2>延伸阅读</h2><div class="case-links"><a class="pick" href="https://sihanli.blog.csdn.net/article/details/161352282" rel="noopener noreferrer" target="_blank"><span><small>Python　/　2026.06.06</small><b>图像处理流水线提速 120×</b></span><svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="pick" href="https://sihanli.blog.csdn.net/article/details/161400087" rel="noopener noreferrer" target="_blank"><span><small>深度学习　/　2026.06.05</small><b>拆开一个 Transformer Block</b></span><svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></section>
+ <div class="next-route"><a href="projects.html">← 全部项目</a><a href="weibo.html">微博舆情监测 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+</div>
+</main>
+<footer>
+ <div class="wrap foot">
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r10" alt="">Sihan Li</a>
+  <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
+  <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
+ </div>
+</footer>
+<dialog id="terminal" aria-labelledby="commandTitle">
+ <div class="modal-top"><strong id="commandTitle">全站搜索</strong><button class="close icon-btn" aria-label="关闭搜索"><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <div class="cmd-field"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input autocomplete="off" id="command" type="search" placeholder="搜项目、文章、影视或游戏" aria-label="搜索全站" aria-controls="hits"></div>
+ <div id="hits"></div><div id="cmd-status" role="status"></div>
+ <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
+</dialog>
+</body>
+</html>

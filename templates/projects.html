@@ -3,6 +3,20 @@
   <div><span class="eyebrow">PROJECTS</span><h1>项目与竞赛</h1></div>
   <a href="https://github.com/li-si-han" class="outline" target="_blank" rel="noopener">GitHub 主页 {{out}}</a>
  </div>
+ <article class="case case-focus" id="digits">
+  <a class="visual" href="digits.html"><img class="diagram" src="covers/digits.svg" alt="手写数字的实际输入和卷积响应" width="720" height="400"></a>
+  <div><div class="overline">LIVE LAB　 /　 浏览器实验</div><h2><a href="digits.html">手写数字实验室</a></h2>
+  <p>写一个数字，看两层卷积如何响应。再试试遮住局部笔画，找出哪些区域会改变模型的判断。</p>
+  <div class="stack"><span>NumPy</span><span>JavaScript</span><span>MNIST 测试准确率 {{accuracy}}%</span></div>
+  <div class="cta"><a href="digits.html" class="solid">运行模型 {{arrow}}</a><a href="digits.html#results" class="inline-link">检查错例 ↓</a></div></div>
+ </article>
+ <article class="case" id="adapt">
+  <a class="visual" href="adapt.html"><img class="diagram" src="covers/adapter.svg" alt="实际微调时，混入旧样本前后的对照集曲线" width="720" height="400"></a>
+  <div><div class="overline">LIVE LAB　 /　 微调实验</div><h2><a href="adapt.html">只教模型认 9，会发生什么？</a></h2>
+  <p>用错例训练低秩适配器，试着改变秩、学习率和训练样本，观察模型在另 200 张图上的表现。</p>
+  <div class="stack"><span>LoRA</span><span>Adam</span><span>Web Worker</span></div>
+  <div class="cta"><a href="adapt.html" class="solid">开始训练 {{arrow}}</a><a class="inline-link" href="https://github.com/li-si-han/li-si-han.github.io/blob/main/lab/adapter.mjs" target="_blank" rel="noopener">训练源码 {{out}}</a></div></div>
+ </article>
  <div class="cases">{{cards}}</div>
  <div class="next-route"><strong>继续阅读</strong><a href="blog.html">浏览技术博客 {{arrow}}</a></div>
 </div>

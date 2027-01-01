@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>社交媒体舆情监测系统 · 李思涵</title>
 <meta name="description" content="把微博文章和评论按 ID 关联，用 BERT 分类评论，再把互动量与情感分布放在一起看。">
-<meta name="theme-color" content="#fafaf8">
+<meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="https://li-si-han.github.io/weibo.html">
-<link rel="icon" href="assets/mark.svg">
+<link rel="icon" href="assets/mark.svg?v=r10">
 <meta property="og:title" content="社交媒体舆情监测系统 · 李思涵">
 <meta property="og:description" content="把微博文章和评论按 ID 关联，用 BERT 分类评论，再把互动量与情感分布放在一起看。">
 <meta property="og:url" content="https://li-si-han.github.io/weibo.html">
@@ -17,17 +17,17 @@ try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.da
 document.documentElement.classList.add('js')
 </script>
 <link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=s2">
-<link rel="stylesheet" href="writing.css?v=s2">
+<link rel="stylesheet" href="assets/site.css?v=r10">
+<link rel="stylesheet" href="writing.css?v=r10">
 <noscript><style>.interactive{display:none!important}</style></noscript>
-<script src="assets/site.js?v=s2" defer></script>
-<script src="assets/labs.js?v=s2" defer></script>
+<script src="assets/site.js?v=r10" defer></script>
+<script src="assets/labs.js?v=r10" defer></script>
 </head>
 <body class="weibo">
 <a class="skip" href="#content">跳至正文</a>
 <header class="top" id="top">
  <div class="wrap bar">
-  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg" alt=""><span>Sihan Li</span></a>
+  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg?v=r10" alt=""><span>Sihan Li</span></a>
   <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html">博客</a><a href="projects.html" aria-current="page">项目</a><a href="movies.html">电影</a><a href="games.html">游戏</a></nav>
   <div class="actions">
    <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
@@ -66,6 +66,26 @@ document.documentElement.classList.add('js')
   <div class="chartbar" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="legend"></div>
   <p id="interpret"></p>
+  <div class="bias">
+   <h3>两个来源里，A 都领先，合在一起怎么输了？</h3>
+   <p>把上面的教学样本按评论来源拆开。格子里是正向条数除以评论总数。</p>
+   <table>
+    <thead><tr><th scope="col">来源</th><th scope="col">样本 A</th><th scope="col">样本 B</th></tr></thead>
+    <tbody><tr><th scope="row">关注</th><td>9 / 10 <b>90%</b></td><td>34 / 40 <b>85%</b></td></tr>
+    <tr><th scope="row">推荐</th><td>21 / 90 <b>23.3%</b></td><td>1 / 10 <b>10%</b></td></tr>
+    <tr><th scope="row">合计</th><td>30 / 100 <b>30%</b></td><td>35 / 50 <b>70%</b></td></tr></tbody>
+   </table>
+   <p>来自关注页的评论，在 A 里只占 10%，在 B 里却占 80%。这个来源的正向比例更高，B 恰好收到了更多来自这里的评论。</p>
+   <div class="interactive correction">
+    <label for="mix">给两组设置相同的来源比例</label>
+    <div class="line"><span id="one"></span><span id="two"></span></div>
+    <input type="range" value="50" min="0" max="100" id="mix">
+    <div class="sim"><b>A</b><span><i></i></span><output for="mix"></output></div>
+    <div class="sim"><b>B</b><span><i></i></span><output for="mix"></output></div>
+    <p id="gap" aria-live="polite"></p>
+   </div>
+   <p>这就是辛普森悖论。汇总比例告诉你实际收到的评论里有多少是正向的。统一来源权重后，回答的是两篇文章面对相同来源构成时，哪一篇的正向比例更高。两种计算都无法单独证明因果关系。</p>
+  </div>
   <noscript>样本 A 有 1,200 个赞，正向评论占 30%；样本 B 有 420 个赞，正向评论占 70%。</noscript>
  </div>
 </section>
@@ -84,7 +104,7 @@ document.documentElement.classList.add('js')
 </main>
 <footer>
  <div class="wrap foot">
-  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg" alt="">Sihan Li</a>
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r10" alt="">Sihan Li</a>
   <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>

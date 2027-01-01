@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>李思涵 Sihan Li · AI 应用开发与技术写作</title>
 <meta name="description" content="李思涵的个人网站。项目案例、技术文章与 AI 应用开发实践，也收藏电影和游戏。">
-<meta name="theme-color" content="#fafaf8">
+<meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="https://li-si-han.github.io/">
-<link rel="icon" href="assets/mark.svg">
+<link rel="icon" href="assets/mark.svg?v=r10">
 <meta property="og:title" content="李思涵 Sihan Li · AI 应用开发与技术写作">
 <meta property="og:description" content="李思涵的个人网站。项目案例、技术文章与 AI 应用开发实践，也收藏电影和游戏。">
 <meta property="og:url" content="https://li-si-han.github.io/">
@@ -17,17 +17,17 @@ try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.da
 document.documentElement.classList.add('js')
 </script>
 <link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=s2">
-<link rel="stylesheet" href="writing.css?v=s2">
+<link rel="stylesheet" href="assets/site.css?v=r10">
+<link rel="stylesheet" href="writing.css?v=r10">
 <noscript><style>.interactive{display:none!important}</style></noscript>
-<script src="assets/site.js?v=s2" defer></script>
-
+<script src="assets/site.js?v=r10" defer></script>
+<link rel="stylesheet" href="lab/lab.css?v=r10"><script type="module" src="lab/pad.mjs?v=r10"></script><link rel="stylesheet" href="assets/press.css?v=r10"><script defer src="assets/press.js?v=r10"></script>
 </head>
 <body class="index">
 <a class="skip" href="#content">跳至正文</a>
 <header class="top" id="top">
  <div class="wrap bar">
-  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg" alt=""><span>Sihan Li</span></a>
+  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg?v=r10" alt=""><span>Sihan Li</span></a>
   <nav aria-label="主导航"><a href="./" aria-current="page">主页</a><a href="blog.html">博客</a><a href="projects.html">项目</a><a href="movies.html">电影</a><a href="games.html">游戏</a></nav>
   <div class="actions">
    <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
@@ -36,40 +36,98 @@ document.documentElement.classList.add('js')
   </div>
  </div>
 </header>
-<main id="content" tabindex="-1"><section id="hero" class="intro wrap">
- <div class="welcome">
-  <div class="byline"><i></i>李思涵<span>/</span> AI 应用开发</div>
-  <h1>Sihan Li<span>.</span></h1>
-  <p>做大模型应用，也写技术博客。<br>关注知识库问答、AI Agent 和模型微调。</p>
-  <div class="cta"><a href="projects.html" class="solid">看项目 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="blog.html" class="outline">读博客 <svg class="ico i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></svg></a></div>
+<main id="content" tabindex="-1"><section id="hero" class="hero" aria-label="李思涵的主页">
+  <div class="poster-stage">
+    <figure class="panorama" id="art">
+      <picture><source srcset="assets/rooftop-sm.webp" media="(max-width: 740px)"><img src="assets/rooftop.webp" width="1480" height="833" alt="江边天台上，戴眼镜的青年和橘猫坐在电脑旁" fetchpriority="high"></picture>
+      <div class="print"><canvas aria-hidden="true"></canvas></div>
+      <div class="wipe interactive">
+        <input type="range" min="0" max="100" value="20" id="split" aria-label="左右拖动，对比滤镜和原画">
+        <i aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 10l-6 6 6 6m8-12 6 6-6 6"/></svg></i>
+      </div>
+      <button class="expand-art interactive" aria-label="展开画面" aria-pressed="false" title="展开画面"><svg class="ico" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
+    </figure>
+    <div class="wrap hero-type">
+      <div class="welcome">
+        <div class="byline"><i></i>李思涵<span>/</span> AI 应用开发</div>
+        <h1>Sihan Li<span>.</span></h1>
+        <p>写代码，也写模型是怎么工作的。<br>关注 AI Agent、知识库问答与模型微调。</p>
+        <div class="cta"><a href="#experiment" class="solid">动手试模型 <span>↓</span></a><a href="projects.html" class="outline">看项目 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+  <div class="negative interactive">
+   <div class="wrap film-controls">
+    <div class="frame-mode" role="group" aria-label="封面滤镜">
+     <span class="lens"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle r="9.5" cx="12" cy="12"/><path d="M12 2.5v19A9.5 9.5 0 0 0 12 2.5Z" fill="currentColor"/></svg>封面实验</span>
+     <button data-mode="ascii" aria-pressed="true">ASCII</button><button data-mode="dots" aria-pressed="false">网点</button><button data-mode="sobel" aria-pressed="false">边缘</button><button data-mode="original" aria-pressed="false">原画</button>
+    </div>
+    <label for="grain">精细度 <input id="grain" type="range" min="1" max="9" value="6"></label>
+    <span class="frame-hint">← 拖动分界线对比 →</span>
+    <button class="scene-switch" aria-label="切换到夜间场景"><svg class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.4 7.4 0 0 0 10 10Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>切换夜景</span></button>
+   </div>
+  </div>
+</section>
+<section class="wrap lab-start" id="experiment">
+ <div class="feature-head">
+  <div><div class="overline">01 / LIVE LAB</div><h2>手写数字实验室</h2></div>
+  <a href="digits.html" class="inline-link">看错例与训练过程 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
  </div>
- <figure class="panorama">
-  <picture><source srcset="assets/rooftop-sm.webp" media="(max-width: 740px)"><img src="assets/rooftop.webp" width="1480" height="833" alt="江边天台上，戴眼镜的青年和橘猫坐在电脑旁" fetchpriority="high"></picture>
-  <button class="scene-switch interactive" aria-label="切换日夜场景"><svg class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.4 7.4 0 0 0 10 10Z"/></svg><span>切换夜景</span></button>
- </figure>
+ <div class="instrument" id="recognizer">
+ <div class="channel input-stage">
+  <div class="wire"><span>01　手写输入</span><button type="button" data-clear>清空</button></div>
+  <div class="input-bed">
+   <canvas id="pad" aria-label="在方框里写一个数字，也可用下方的样本按钮" width="280" height="280"></canvas>
+   <div class="write-hint">写一个 0–9 的数字</div>
+   <div class="reticle" aria-hidden="true"></div>
+  </div>
+  <div class="variants"><button data-example>换个样本</button><button data-undo disabled>撤销一笔</button></div>
+ </div>
+ <div class="channel flow-stage">
+  <div class="wire"><span>02　模型内部</span><small>CONV + RELU + POOL</small></div>
+  <div class="view-keys" role="group" aria-label="模型内部视图">
+    <button aria-pressed="true" data-layer="0">第一层</button><button aria-pressed="false" data-layer="1">第二层</button><button aria-pressed="false" data-layer="2">遮挡测试</button>
+  </div>
+  <div class="scope">
+   <canvas id="signals" width="448" height="200" role="img" aria-label="卷积层响应图"></canvas>
+  </div>
+  <p id="map-note">每张图来自一个滤波器，亮处代表更强的响应。</p>
+ </div>
+ <div class="channel readout">
+  <div class="wire"><span>03　识别结果</span><small>SOFTMAX</small></div>
+  <div class="verdict" role="status"><strong id="prediction">–</strong><div><span id="confidence">等待输入</span><small id="source">正在载入模型…</small></div></div>
+  <div id="ranking"></div>
+  <div class="meter" id="speed">本地计算 · 笔迹不上传</div>
+ </div>
+</div>
+<noscript>请启用 JavaScript 运行模型。<a href="digits.html#results">查看离线测试报告</a></noscript>
+
+ <a class="follow" href="adapt.html"><span>下一步实验</span><b>如果只教模型认 9，它还认得别的数字吗？</b><strong>试试 LoRA 微调 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a>
 </section>
 <div class="wrap highlights">
  <section id="projects">
-  <div class="section-head"><h2>项目案例</h2><a href="projects.html">查看全部 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  <div class="overline">02 / SELECTED WORK</div>
+  <div class="section-head"><h2>项目案例</h2><a href="projects.html">全部项目 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   <a class="mini-work" href="weibo.html"><img class="diagram" src="covers/weibo.svg" alt="舆情系统数据流程" width="720" height="400"><div><small>本科毕业设计</small><h3>微博舆情监测</h3><span>Python · BERT · MySQL</span></div><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="mini-work" href="nemotron.html"><img class="diagram" src="covers/nemotron.svg" alt="LoRA 低秩更新原理" width="720" height="400"><div><small>Kaggle 竞赛</small><h3>Nemotron 推理挑战</h3><span>LLM · LoRA · SFT</span></div><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
  </section>
  <section id="writing">
+  <div class="overline">03 / WRITING</div>
   <div class="section-head"><h2>文章精选</h2><a href="blog.html">进入博客 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-  <a class="pick" href="https://sihanli.blog.csdn.net/article/details/161321198" rel="noopener noreferrer" target="_blank"><span><small>Agent 与 RAG　/　2026.06.05</small><b>从 GraphRAG 到 Agentic RAG</b></span><svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="pick" href="https://sihanli.blog.csdn.net/article/details/161400087" rel="noopener noreferrer" target="_blank"><span><small>深度学习　/　2026.06.05</small><b>拆开一个 Transformer Block</b></span><svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="pick" href="https://sihanli.blog.csdn.net/article/details/161352282" rel="noopener noreferrer" target="_blank"><span><small>Python　/　2026.06.06</small><b>图像处理流水线提速 120×</b></span><svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a class="pick" href="forgetting.html"><span><small>深度学习　/　2027.01.01</small><b>6 张错例全改对，模型却只会猜 9</b></span><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="pick" href="https://sihanli.blog.csdn.net/article/details/161321198" rel="noopener noreferrer" target="_blank"><span><small>Agent 与 RAG　/　2026.06.05</small><b>从 GraphRAG 到 Agentic RAG</b></span><svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="pick" href="https://sihanli.blog.csdn.net/article/details/161400087" rel="noopener noreferrer" target="_blank"><span><small>深度学习　/　2026.06.05</small><b>拆开一个 Transformer Block</b></span><svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </section>
 </div>
 <section class="wrap about" id="about">
- <div><h2>关于我</h2>
+ <div><div class="overline">04 / PROFILE</div><h2>关于我</h2>
  <p>李思涵，物联网工程背景。用 Python 做过微博舆情分析，参加过 Kaggle 的推理竞赛。技术文章发布在 CSDN，署名「小李同学_LSH」。</p>
  <div class="social"><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div></div>
- <div class="interests"><h2>代码之外</h2>
+ <div class="interests"><div class="overline">05 / OFF DUTY</div><h2>代码之外</h2>
  <a href="movies.html"><svg class="ico i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5m-5 6h5"/></svg> 电影放映室 <span>440 部电影 · 218 部剧集</span><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
  <a href="games.html"><svg class="ico i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5c0 3-3 3-5 1l-2-2H9l-2 2c-2 2-5 2-5-1l1-5q1-6 5-6ZM8 9v4m-2-2h4m5 1h.2M18 10h.2"/></svg> 游戏墙 <span>82 款游戏与系列</span><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 </section>
 </main>
 <footer>
  <div class="wrap foot">
-  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg" alt="">Sihan Li</a>
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r10" alt="">Sihan Li</a>
   <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>

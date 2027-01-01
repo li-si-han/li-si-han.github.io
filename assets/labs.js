@@ -28,6 +28,22 @@ if($('#sentiment')){
  }
  $$('.segment button').forEach((b,j)=>b.onclick=()=>select(j))
  select(0)
+ const mix=$('#mix')
+ function standardize(){
+   const w=mix.valueAsNumber/100
+   const rates=[w*9/10+(1-w)*21/90,w*34/40+(1-w)/10]
+   $('#one').textContent='关注 '+mix.value+'%'
+   $('#two').textContent='推荐 '+(100-mix.valueAsNumber)+'%'
+   mix.setAttribute('aria-valuetext',$('#one').textContent+'，'+$('#two').textContent)
+   $$('.sim').forEach((node,i)=>{
+    const rate=(100*rates[i]).toFixed(1)+'%'
+    node.querySelector('i').style.width=rate
+    node.querySelector('output').value=rate
+   })
+   $('#gap').textContent='在相同来源比例下，A 的正向评论占比比 B 高 '+((rates[0]-rates[1])*100).toFixed(1)+' 个百分点。'
+ }
+ mix.oninput=standardize
+ standardize()
 }
 function locationHint(){
  const links=$$('.toc a')
