@@ -1,0 +1,28 @@
+<div class="wrap">
+ <div class="mast"><div><span class="eyebrow">WRITING</span><h1>技术博客</h1></div><a class="outline" href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">小李同学_LSH · CSDN {{out}}</a></div>
+ <div class="library">
+  <aside>
+   <h2>按主题阅读</h2>
+   <div id="topics">{{topics}}</div>
+   <div class="connector"><small>配套项目</small><a id="case-link" href="weibo.html">微博舆情监测 {{arrow}}</a></div>
+  </aside>
+  <div class="journal">
+   <section id="guide" class="interactive" aria-label="主题导读">
+    <div><span class="eyebrow" id="guide-tag">推荐阅读</span>
+     <h2 id="guide-name"></h2><p id="guide-description"></p>
+     <a id="guide-action" href="#directory">开始阅读 {{arrow}}</a>
+    </div>
+    <img id="guide-art" alt="" width="720" height="400" src="covers/11.svg">
+   </section>
+   <section id="directory">
+    <div class="toolbar interactive">
+     <label class="field">{{search}}<input type="search" id="query" aria-label="搜索标题、系列或关键词" placeholder="搜索文章、系列或关键词"></label>
+     <select aria-label="文章排序" id="order"><option value="read">阅读顺序</option><option value="new">最新发布</option><option value="old">最早发布</option></select>
+     <button id="layout" class="icon-btn" aria-label="切换图文视图" title="切换图文视图">{{grid}}{{list}}</button>
+    </div>
+    <div class="result-line"><span role="status" id="result">全部文章 · {{count}} 篇</span><button class="reset" hidden>清除筛选</button></div>
+    <div id="stories">{{articles}}</div>
+   </section>
+  </div>
+ </div>
+</div>

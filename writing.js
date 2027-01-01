@@ -1,34 +1,56 @@
-const $=s=>document.querySelector(s)
-const stories=$('#stories')
-const articles=Array.from(stories.children)
-const params=new URLSearchParams(location.search)
-const search=$('input')
-const topics=document.querySelectorAll('.topics button')
-let category=Array.from(topics).find(b=>b.textContent===params.get('topic'))||topics[0]
-let oldest=params.get('order')==='old'
-let list=params.get('view')==='list'
-search.value=params.get('q')||''
-function render(){
- const words=search.value.toLowerCase().trim().split(/\s+/)
- const filtered=articles.filter(a=>(category===topics[0]||category.textContent===a.dataset.topic)&&words.every(w=>a.textContent.toLowerCase().includes(w)))
- topics.forEach(b=>b.setAttribute('aria-pressed',b===category))
- stories.classList.toggle('list',list)
- $('#layout').textContent=list?'▦　图文':'☰　列表'
- $('#layout').setAttribute('aria-pressed',list)
- $('#layout').setAttribute('aria-label',list?'切换图文视图':'切换列表视图')
- $('#order').textContent=oldest?'最早 ↑':'最新 ↓'
- stories.replaceChildren(...(oldest?filtered.reverse():filtered))
- $('#result').textContent=filtered.length?'共 '+filtered.length+' 篇文章':'没有匹配的文章，请换个关键词或切换到全部。'
- const url=new URL(location.href)
- for(const [k,v] of Object.entries({topic:category===topics[0]?'':category.textContent,q:search.value,order:oldest?'old':'',view:list?'list':''})){
-  if(v)url.searchParams.set(k,v)
-  else url.searchParams.delete(k)
+async function initBlog(){
+ const [topics,articles]=await Promise.all(['topics','articles'].map(loadData))
+ const stories=$('#stories'),input=$('#query'),order=$('#order'),layout=$('#layout')
+ const params=new URLSearchParams(location.search)
+ const index=new Map($$('.story').map(el=>[Number(el.dataset.id),el]))
+ const records=new Map(articles.map(a=>[a.cover,a]))
+ let selected=topics.find(t=>t.name===params.get('topic'))
+ let cards=params.get('view')==='grid'
+ input.value=params.get('q')||''
+ order.value=['old','read','new'].includes(params.get('order'))?params.get('order'):selected?'read':'new'
+ function render(){
+  const q=input.value.trim()
+  const topic=selected?.name||''
+  $$('#topics a').forEach(a=>{
+   if(a.dataset.topic===topic)a.setAttribute('aria-current','true')
+   else a.removeAttribute('aria-current')
+  })
+  stories.classList.toggle('tiles',cards)
+  layout.setAttribute('aria-pressed',cards)
+  layout.title=cards?'切换到列表视图':'切换到图文视图'
+  layout.setAttribute('aria-label',layout.title)
+  const orderIds=(selected?[selected]:topics).flatMap(t=>t.steps)
+  const rows=orderIds.map(n=>records.get(n)).filter(a=>matches([a.title,a.headline,a.tag,a.intro,a.series].join(' '),q))
+  if(order.value!=='read')rows.sort((a,b)=>a.date.localeCompare(b.date)*(order.value==='new'?-1:1))
+  stories.replaceChildren(...rows.map(a=>index.get(a.cover)))
+  $('#result').textContent=rows.length?(topic||'全部文章')+' · '+rows.length+' 篇':'没有找到文章，试试切换主题。'
+  $('#directory .reset').hidden=!(topic||q)
+  $('#guide').hidden=!!q
+  const first=records.get(orderIds[0])
+  $('#guide-name').textContent=selected?.title||first.headline
+  $('#guide-tag').textContent=selected?'主题导读　/　'+selected.steps.length+' 篇':'推荐阅读　/　'+first.tag
+  $('#guide-description').textContent=selected?.lead||first.intro
+  $('#guide-art').src='covers/'+first.cover+'.svg'
+  const link=$('#guide-action')
+  link.firstChild.textContent=selected?'读第一篇原文 ':'阅读原文 '
+  link.href=index.get(first.cover).href;link.target='_blank';link.rel='noopener'
+  const lora=topic==='深度学习'||topic==='Agent 与 RAG'
+  $('#case-link').firstChild.textContent=lora?'Nemotron 推理挑战 ':'微博舆情监测 '
+  $('#case-link').href=lora?'nemotron.html':'weibo.html'
+  updateQuery({topic,q:input.value,order:order.value===(selected?'read':'new')?'':order.value,view:cards?'grid':''})
  }
- history.replaceState(null,'',url)
+ $$('#topics a').forEach(a=>a.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  selected=topics.find(t=>t.name===a.dataset.topic)
+  order.value=selected?'read':'new'
+  render()
+  if($('.library').getBoundingClientRect().top<0)$('.library').scrollIntoView()
+ })
+ $('#directory .reset').onclick=()=>{input.value='';selected=null;order.value='new';render();input.focus()}
+ layout.onclick=()=>{cards=!cards;render()}
+ order.onchange=render;input.oninput=render
+ render()
+ if(input.value)$('#directory').scrollIntoView()
 }
-topics.forEach(b=>b.onclick=()=>{category=b;render()})
-search.oninput=render
-$('#layout').onclick=()=>{list=!list;render()}
-$('#order').onclick=()=>{oldest=!oldest;render()}
-render()
-if(search.value||params.has('topic'))$('.filters').scrollIntoView({block:'center'})
+initBlog().catch(()=>{$('#guide').hidden=true;downloadError($('#result'))})

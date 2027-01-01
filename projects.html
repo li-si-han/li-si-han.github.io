@@ -1,49 +1,70 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e16"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080e16'/%3E%3Cpath d='M5 24L16 6M15 26L26 8' stroke='%2373efdf' stroke-width='5'/%3E%3C/svg%3E"><title>项目 · Sihan Li</title><link rel="stylesheet" href="archive.css?v=nav3"><style>
-main.wrap{max-width:1210px}
-.mast{padding:60px 0 32px}
-h1{margin:6px 0 26px;font-size:clamp(40px,5vw,76px)}
-.jump{display:flex;flex-wrap:wrap;gap:12px 28px;color:#c1d2e8}
-article{scroll-margin-top:72px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:58px 0}
-img{width:100%;height:auto;display:block;border-radius:16px}
-h2{font-size:clamp(24px,2.3vw,36px);margin:10px 0;line-height:1.3}
-p{font-size:16px;color:#c0cddd;line-height:1.85}
-.meta{font:14px/1.7 monospace;color:var(--accent);margin:16px 0}
-summary{cursor:pointer;padding:14px 0}
-details{border-top:1px solid var(--line)}
-details p{margin:0 0 18px}
-.source{color:var(--accent);text-decoration:underline;text-underline-offset:5px}article{scroll-margin-top:4px}.calc{padding:16px 18px;background:#132234;border-radius:12px;margin-bottom:20px}.calc label,.calc output{display:block}.calc input{display:block;accent-color:#73efdf;width:100%;padding:0;margin:12px 0}.calc output{font-size:15px;color:#98f5e3;font-variant-numeric:tabular-nums}.calc b{float:right}.calc span{font-size:14px;color:#b6c9df}.calc input:focus-visible{outline-offset:4px}
-@media(max-width:850px){article{display:block;padding:30px 0}.mast{padding:34px 0 26px}.jump{font-size:14px}img{margin-bottom:24px}}
-</style><meta name="description" content="李思涵的项目与竞赛，了解微博舆情监测系统和 NVIDIA Nemotron 推理挑战，试算 LoRA 参数量。"></head>
-<body><a class="skip" href="#content">跳至正文</a><header><div class="wrap bar"><a class=logo href="./#hero" aria-label="Sihan 首页"><svg viewBox="0 0 32 32" fill="none" stroke="#73efdf" stroke-width="4"><path d="M3 23 14 5h6L9 23zM14 27 26 8h4L19 27z"/></svg>SIHAN</a><nav aria-label="主导航"><a href="./#hero">主页</a><a href="blog.html">博客</a><a aria-current="page" href="projects.html">项目</a><a href="movies.html">电影</a><a href="games.html">游戏</a></nav><a class="back" href="https://github.com/li-si-han" rel="noopener" target="_blank">GitHub ↗</a></div></header><main id="content" tabindex="-1" class="wrap">
-<div class="mast"><small>SIHAN LI　 /　 SELECTED WORK</small><h1>项目与竞赛</h1>
-<div class="jump"><a href="#weibo">01　舆情监测 ↓</a><a href="#nemotron">02　Nemotron ↓</a></div></div>
-<article id="weibo"><img width="720" height="400" src="covers/weibo.svg" alt="微博舆情系统数据流程示意图">
-<div><small>01　/　本科毕业设计</small><h2>社交媒体舆情监测系统</h2>
-<p>把微博文章与评论按微博 ID 关联，分别观察话题分布、互动量和评论情感。文章的点赞数反映互动热度，评论的情感倾向由中文 BERT 分类。</p>
-<div class="meta">Python　BERT　MySQL　Flask　ECharts</div>
-<details><summary>数据如何进入图表？</summary><p>采集文章与评论后，先清洗文本，再关联对应的微博。MySQL 保存数据，Flask 查询并汇总分类和点赞数，ECharts 将结果绘成分类占比图和点赞排行。</p></details>
-<details><summary>为什么分开看热度和情感？</summary><p>高点赞的文章也可能引起争议。把点赞排行和评论分类分开呈现，可以分别回答“哪些内容引发互动”和“评论表达了怎样的态度”。</p></details>
-<a class="source" href="blog.html?topic=深度学习">延伸阅读 · 深度学习文章 →</a></div></article>
-<article id="nemotron"><img width="720" height="400" src="covers/nemotron.svg" alt="LoRA 冻结原权重并训练两个低秩矩阵的原理示意图">
-<div><small>02　/　KAGGLE　 ·　个人得分 0.91</small><h2>NVIDIA Nemotron 推理挑战</h2>
-<p>围绕约束推理任务，研究不同题型的数据构造、推理过程生成和 LoRA 微调。重点是如何组织监督微调样本，以及如何把模型输出整理成比赛要求的提交格式。</p>
-<div class="meta">LLM　LoRA　SFT　BF16</div>
-<div class="calc">
-<label for="rank">LoRA 秩 <b id="r">8</b></label>
-<input type="range" min="1" max="128" value="8" id="rank">
-<output for="rank" id="params">65,536 个可训练参数 · 原矩阵的 0.39%</output>
-<span>以 4096 × 4096 的单层权重为例</span>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目与竞赛 · 李思涵</title>
+<meta name="description" content="从微博舆情分析到大模型推理微调，查看项目过程、设计取舍和交互示例。">
+<meta name="theme-color" content="#fafaf8">
+<link rel="canonical" href="https://li-si-han.github.io/projects.html">
+<link rel="icon" href="assets/mark.svg">
+<meta property="og:title" content="项目与竞赛 · 李思涵">
+<meta property="og:description" content="从微博舆情分析到大模型推理微调，查看项目过程、设计取舍和交互示例。">
+<meta property="og:url" content="https://li-si-han.github.io/projects.html">
+<meta property="og:image" content="https://li-si-han.github.io/assets/rooftop.webp">
+<script>
+try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.dataset.theme='night'}catch{}
+document.documentElement.classList.add('js')
+</script>
+<link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=s2">
+<link rel="stylesheet" href="writing.css?v=s2">
+<noscript><style>.interactive{display:none!important}</style></noscript>
+<script src="assets/site.js?v=s2" defer></script>
+
+</head>
+<body class="projects">
+<a class="skip" href="#content">跳至正文</a>
+<header class="top" id="top">
+ <div class="wrap bar">
+  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg" alt=""><span>Sihan Li</span></a>
+  <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html">博客</a><a href="projects.html" aria-current="page">项目</a><a href="movies.html">电影</a><a href="games.html">游戏</a></nav>
+  <div class="actions">
+   <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
+   <button class="icon-btn theme interactive" aria-label="切换到夜间模式" title="切换日夜"><svg class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.4 7.4 0 0 0 10 10Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+   <a class="icon-btn gh" href="https://github.com/li-si-han" target="_blank" rel="noopener" aria-label="GitHub 主页（新窗口）"><svg class="ico i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8A11.4 11.4 0 0 0 8.4 23c.57.11.78-.25.78-.55v-2.1c-3.16.69-3.83-1.34-3.83-1.34-.52-1.31-1.27-1.66-1.27-1.66-1.03-.71.08-.69.08-.69 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.52-.29-5.18-1.26-5.18-5.62 0-1.24.45-2.26 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.8 10.8 0 0 1 5.7 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.23 2.73.12 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.66 5.32-5.2 5.6.41.36.78 1.05.78 2.11v3.1c0 .3.21.67.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg></a>
+  </div>
+ </div>
+</header>
+<main id="content" tabindex="-1"><div class="wrap">
+ <div class="mast">
+  <div><span class="eyebrow">PROJECTS</span><h1>项目与竞赛</h1></div>
+  <a href="https://github.com/li-si-han" class="outline" target="_blank" rel="noopener">GitHub 主页 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ </div>
+ <div class="cases"><article id="weibo" class="case">
+<a href="weibo.html" class="visual"><img class="diagram" src="covers/weibo.svg" alt="舆情系统数据流程" width="720" height="400"></a>
+<div><div class="eyebrow">01　 /　 本科毕业设计</div><h2><a href="weibo.html">社交媒体舆情监测系统</a></h2>
+<p>把微博文章和评论按 ID 关联，用 BERT 分类评论，再把互动量与情感分布放在一起看。</p><div class="stack"><span>Python</span><span>BERT</span><span>MySQL</span><span>Flask</span><span>ECharts</span></div>
+<div class="cta"><a href="weibo.html" class="solid">项目详解 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline-link" href="weibo.html#lab">比较点赞与评论 ↓</a></div></div></article><article id="nemotron" class="case">
+<a href="nemotron.html" class="visual"><img class="diagram" src="covers/nemotron.svg" alt="LoRA 低秩更新原理" width="720" height="400"></a>
+<div><div class="eyebrow">02　 /　 Kaggle 竞赛</div><h2><a href="nemotron.html">NVIDIA Nemotron 推理挑战</a></h2>
+<p>从约束推理任务的数据构造，到监督微调与结果提交，梳理 LoRA 在训练中的作用。</p><div class="stack"><span>LLM</span><span>LoRA</span><span>SFT</span><span>BF16</span></div>
+<div class="cta"><a href="nemotron.html" class="solid">项目详解 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="inline-link" href="nemotron.html#lab">试算微调参数量 ↓</a></div></div></article></div>
+ <div class="next-route"><strong>继续阅读</strong><a href="blog.html">浏览技术博客 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 </div>
-<details><summary>LoRA 如何减少可训练参数？</summary><p>冻结原始权重 W₀，训练两个低秩矩阵 A 与 B。每增加一阶，A 增加一行，B 增加一列。上面的示例每阶增加 8,192 个参数，计算时只统计这两个矩阵。</p></details>
-<details><summary>训练脚本里关注哪些设置？</summary><p>比较 BF16 与 FP16 的数值范围，跟踪学习率如何从预热阶段过渡到余弦衰减，再检查推理输出能否正确整理为提交文件。</p></details>
-<a class="source" href="https://www.kaggle.com/competitions/nvidia-nemotron-model-reasoning-challenge" target="_blank" rel="noopener noreferrer">查看 Kaggle 赛题 ↗</a>
-</div></article></main><footer class="wrap site-foot"><span>© Sihan Li</span><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></footer><script>
-const rank=document.querySelector('#rank')
-function calculate(){
- const n=Number(rank.value)*8192
- document.querySelector('#r').textContent=rank.value
- document.querySelector('#params').value=n.toLocaleString('en-US')+' 个可训练参数 · 原矩阵的 '+(100*n/4096**2).toFixed(2)+'%'
-}
-rank.oninput=calculate
-calculate()
-</script></body></html>
+</main>
+<footer>
+ <div class="wrap foot">
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg" alt="">Sihan Li</a>
+  <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
+  <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
+ </div>
+</footer>
+<dialog id="terminal" aria-labelledby="commandTitle">
+ <div class="modal-top"><strong id="commandTitle">全站搜索</strong><button class="close icon-btn" aria-label="关闭搜索"><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <div class="cmd-field"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input autocomplete="off" id="command" type="search" placeholder="搜项目、文章、影视或游戏" aria-label="搜索全站" aria-controls="hits"></div>
+ <div id="hits"></div><div id="cmd-status" role="status"></div>
+ <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
+</dialog>
+</body>
+</html>

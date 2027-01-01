@@ -1,0 +1,23 @@
+<div class="wrap archive">
+ <section class="banner" id="arcade">
+  <img id="cover" class="hero-art" src="{{game_img}}" fetchpriority="high" alt="">
+  <div class="bill"><span class="eyebrow">GAME WALL　 /　 个人精选</span>
+  <h1 aria-live="polite">{{game_name}}</h1>
+  <div class="carousel interactive"><button aria-label="上一个游戏">←</button><span id="slide">01 / {{slide_count}}</span><button aria-label="下一个游戏">→</button></div></div>
+ </section>
+ <section id="collection">
+  <div class="archive-head"><h2>游戏墙</h2><span class="muted">{{games}} 款游戏与系列</span></div>
+  <div class="toolbar interactive">
+   <div class="switches"><button aria-pressed="true">全部</button><button aria-pressed="false">神作</button><button aria-pressed="false">常玩</button></div>
+   <label class="field">{{search}}<input type="search" id="search" placeholder="搜索游戏" aria-label="搜索游戏"></label>
+   <select id="genre" aria-label="游戏类型"><option value="">全部类型</option>{{genres}}</select>
+  </div>
+  <div class="result-line"><span id="count" role="status"></span><button class="reset" id="reset" hidden>重置筛选</button></div>
+  <div class="game-grid">{{all_games}}</div>
+ </section>
+</div>
+<dialog id="game-view" aria-labelledby="game-title">
+ <div class="modal-top"><h2 id="game-title"></h2><button class="close icon-btn" aria-label="关闭">{{close}}</button></div>
+ <img alt=""><div class="line"><span id="game-type"></span><span id="counter"></span></div>
+ <div class="line"><button class="outline" id="prev">← 上一个</button><button class="outline" id="next">下一个 →</button></div>
+</dialog>

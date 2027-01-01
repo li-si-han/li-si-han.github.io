@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#fafaf8">
+<link rel="canonical" href="{{canonical}}">
+<link rel="icon" href="assets/mark.svg">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="https://li-si-han.github.io/{{image}}">
+<script>
+try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.dataset.theme='night'}catch{}
+document.documentElement.classList.add('js')
+</script>
+<link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v={{version}}">
+<link rel="stylesheet" href="{{css}}?v={{version}}">
+<noscript><style>.interactive{display:none!important}</style></noscript>
+<script src="assets/site.js?v={{version}}" defer></script>
+{{script}}
+</head>
+<body class="{{page}}">
+<a class="skip" href="#content">跳至正文</a>
+<header class="top" id="top">
+ <div class="wrap bar">
+  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg" alt=""><span>Sihan Li</span></a>
+  <nav aria-label="主导航">{{nav}}</nav>
+  <div class="actions">
+   <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog">{{search}}<span>搜索</span><kbd>⌘ K</kbd></button>
+   <button class="icon-btn theme interactive" aria-label="切换到夜间模式" title="切换日夜">{{moon}}{{sun}}</button>
+   <a class="icon-btn gh" href="https://github.com/li-si-han" target="_blank" rel="noopener" aria-label="GitHub 主页（新窗口）">{{git}}</a>
+  </div>
+ </div>
+</header>
+<main id="content" tabindex="-1">{{body}}</main>
+<footer>
+ <div class="wrap foot">
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg" alt="">Sihan Li</a>
+  <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
+  <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
+ </div>
+</footer>
+<dialog id="terminal" aria-labelledby="commandTitle">
+ <div class="modal-top"><strong id="commandTitle">全站搜索</strong><button class="close icon-btn" aria-label="关闭搜索">{{close}}</button></div>
+ <div class="cmd-field">{{search}}<input autocomplete="off" id="command" type="search" placeholder="搜项目、文章、影视或游戏" aria-label="搜索全站" aria-controls="hits"></div>
+ <div id="hits"></div><div id="cmd-status" role="status"></div>
+ <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
+</dialog>
+</body>
+</html>

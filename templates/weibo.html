@@ -1,0 +1,28 @@
+<section id="approach">
+ <span class="eyebrow">01</span><h2>从微博到看板</h2>
+ <p>一条热门微博可以收到很多点赞，也可能引发大量争论。要回答“哪篇文章热度高”和“评论在表达什么态度”，需要分别处理文章和评论两类数据。</p>
+ <ol class="steps">
+  <li><b>建立关联</b><p>以微博 ID 把文章和评论关联起来。每篇文章保留一条互动记录，评论单独统计，避免把同一篇文章的点赞数重复相加。</p></li>
+  <li><b>文本分类</b><p>清洗评论文本，用中文 BERT 分类情感倾向，再按文章汇总。模型处理的是文本，结果会受到反讽和上下文缺失的影响。</p></li>
+  <li><b>展示结果</b><p>MySQL 保存数据。Flask 查询并返回文章类别、点赞排行和评论统计，ECharts 在页面上呈现对比。</p></li>
+ </ol>
+</section>
+<section id="lab">
+ <span class="eyebrow">02</span><h2>比较点赞与评论</h2>
+ <p>切换下面两条样本，看看按点赞数排序和按正向评论占比排序，结果是否相同。</p>
+ <div class="lab" id="sentiment">
+  <div class="line"><b>评论分布</b><small>教学样本 · 非真实微博</small></div>
+  <div class="segment"><button aria-pressed="true">样本 A</button><button aria-pressed="false">样本 B</button></div>
+  <div class="metrics" role="status"></div>
+  <div class="chartbar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="legend"></div>
+  <p id="interpret"></p>
+  <noscript>样本 A 有 1,200 个赞，正向评论占 30%；样本 B 有 420 个赞，正向评论占 70%。</noscript>
+ </div>
+</section>
+<section id="notes">
+ <span class="eyebrow">03</span><h2>设计取舍</h2>
+ <h3>为什么不给文章打一个总分？</h3>
+ <p>点赞量描述互动规模，评论分类描述参与讨论的人说了什么。把两者合并成一个分数，会看不出一篇文章到底是关注度高，还是留言更积极。</p>
+ <h3>如何阅读比例？</h3><p>正向占比的分母是参与分类的评论数。它不能代表所有读者的态度。遇到评论数很少的文章，要同时看样本量。没有有效评论时，比例应标为缺失。</p>
+</section>

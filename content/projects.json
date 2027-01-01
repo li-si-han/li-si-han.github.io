@@ -1,0 +1,45 @@
+[
+  {
+    "id": "weibo",
+    "type": "本科毕业设计",
+    "title": "社交媒体舆情监测系统",
+    "titleEn": "Sentiment analysis",
+    "short": "微博舆情监测",
+    "question": "点赞最多的微博，评论也最积极吗？",
+    "intro": "把微博文章和评论按 ID 关联，用 BERT 分类评论，再把互动量与情感分布放在一起看。",
+    "tags": [
+      "Python",
+      "BERT",
+      "MySQL",
+      "Flask",
+      "ECharts"
+    ],
+    "demo": "比较点赞与评论",
+    "articles": [
+      12,
+      2,
+      16
+    ]
+  },
+  {
+    "id": "nemotron",
+    "type": "Kaggle 竞赛",
+    "title": "NVIDIA Nemotron 推理挑战",
+    "short": "Nemotron 推理挑战",
+    "titleEn": "Model reasoning",
+    "question": "当模型很大，哪些参数需要更新？",
+    "intro": "从约束推理任务的数据构造，到监督微调与结果提交，梳理 LoRA 在训练中的作用。",
+    "tags": [
+      "LLM",
+      "LoRA",
+      "SFT",
+      "BF16"
+    ],
+    "demo": "试算微调参数量",
+    "articles": [
+      13,
+      12,
+      8
+    ]
+  }
+]

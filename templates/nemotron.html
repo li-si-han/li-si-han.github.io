@@ -1,0 +1,31 @@
+<section id="approach">
+ <span class="eyebrow">01</span><h2>推理任务与训练流程</h2>
+ <p>NVIDIA Nemotron Model Reasoning Challenge 的个人参赛得分为 <strong>0.91</strong>。从训练样本到提交结果，需要把数据构造、模型训练和答案格式分开检查。</p>
+ <ol class="steps">
+  <li><b>按题型组织样本</b><p>辨认题目给出的条件和目标，把题目、解题过程和最终答案组织成监督微调样本。</p></li>
+  <li><b>监督微调</b><p>通过 LoRA 在已有模型上训练低秩矩阵。阅读训练脚本时，重点看参数精度、学习率预热与余弦衰减。</p></li>
+  <li><b>检查提交格式</b><p>把推理输出整理成提交文件，核对样本标识、答案提取和列格式。格式出错与推理出错需要分别排查。</p></li>
+ </ol>
+ <a class="inline-link" href="https://www.kaggle.com/competitions/nvidia-nemotron-model-reasoning-challenge" target="_blank" rel="noopener">Kaggle 赛题 ↗</a>
+</section>
+<section id="lab">
+ <span class="eyebrow">02</span><h2>试算微调参数量</h2>
+ <p>设单层权重是一个 n × n 的方阵。冻结它，只训练 A 和 B 两个低秩矩阵，需要更新的参数量就从 n² 变为 2 × n × r。</p>
+ <div class="lab" id="lora">
+  <div class="line"><b>LoRA 计算器</b><small>单层示例 · 不代表比赛配置</small></div>
+  <label for="width">权重维度 n</label>
+  <select id="width"><option>1024</option><option>2048</option><option selected>4096</option><option>8192</option></select>
+  <label for="rank">低秩矩阵的秩 r <b id="r">8</b></label>
+  <input type="range" min="1" max="128" value="8" id="rank">
+  <output for="width rank" id="params">65,536 个可训练参数，占原矩阵的 0.39%</output>
+  <div class="chartbar" aria-hidden="true"><i></i></div>
+  <p id="math">2 × 4,096 × 8 = 65,536</p>
+ </div>
+</section>
+<section id="notes">
+ <span class="eyebrow">03</span><h2>设计取舍</h2>
+ <h3>秩越高，得分就越高吗？</h3>
+ <p>秩决定低秩更新的容量。增大秩会线性增加可训练参数，是否改善推理表现，还要在相同的验证集上比较。上面的计算器只统计 A 和 B，不包含激活值、梯度和优化器状态。</p>
+ <h3>BF16 与 FP16 怎么看？</h3>
+ <p>两者都占 16 位。BF16 的指数位更多，能表示更大的数值范围；FP16 的尾数位更多，在相同数量级下能区分更接近的数。选择精度时，还要看硬件支持和训练稳定性。</p>
+</section>

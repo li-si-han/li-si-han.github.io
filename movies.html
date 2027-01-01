@@ -1,108 +1,91 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e16"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080e16'/%3E%3Cpath d='M5 24L16 6M15 26L26 8' stroke='%2373efdf' stroke-width='5'/%3E%3C/svg%3E"><title>电影放映室 · Sihan Li</title><link rel="stylesheet" href="archive.css?v=nav3"><meta name="description" content="李思涵的电影和电视剧收藏，按片名或年份检索，查看豆瓣条目。"></head>
-<body><a class="skip" href="#content">跳至正文</a><header><div class="wrap bar"><a class=logo href="./#hero" aria-label="Sihan 首页"><svg viewBox="0 0 32 32" fill="none" stroke="#73efdf" stroke-width="4"><path d="M3 23 14 5h6L9 23zM14 27 26 8h4L19 27z"/></svg>SIHAN</a><nav aria-label="主导航"><a href="./#hero">主页</a><a href="blog.html">博客</a><a href="projects.html">项目</a><a aria-current="page" href="movies.html">电影</a><a href="games.html">游戏</a></nav><a class="back" href="https://github.com/li-si-han" rel="noopener" target="_blank">GitHub ↗</a></div></header><main id="content" tabindex="-1">
-<section class="hero cinema">
-<img class="shawshank" src="posters/shawshank.jpg" fetchpriority="high" alt="《肖申克的救赎》雨中张开双臂的安迪">
-<div class="wrap"><small>THE SHAWSHANK REDEMPTION　/　1994</small><h1>电影放映室</h1><button class="primary" id="rewatch">随机重温　↗</button></div>
-</section>
-<section class="wrap" id="collection">
-<div class="row"><h2>看过的影视</h2><input type="search" id="search" aria-label="搜索片名或年份" placeholder="搜索片名或年份"></div>
-<div class="tabs" id="categories"><button aria-pressed="true">电影</button><button aria-pressed="false">电视剧</button></div>
-<p id="total" role="status"></p>
-<div class="grid films" id="shelf"></div>
-<button id="nextPage">显示更多</button>
-</section>
-<dialog id="lucky" aria-labelledby="luckyTitle"><small>SIHAN　/　随机重温</small><h2 id="luckyTitle"></h2><div class="row"><button onclick="this.closest('dialog').close()">关闭</button><button id="roll">再抽一次</button><a target="_blank" rel="noopener noreferrer">豆瓣详情 ↗</a></div></dialog>
-<section class="wrap" id="personal">
-<details><summary>访客工具 · 本地片单</summary><button id="pick">从主题精选随机选片 ↗</button>
-<div class="row"><h2>光影片单</h2><small>VOL. 01　/　时空与远方</small></div>
-<div class="tabs"><button id="all" aria-pressed="true">主题精选</button><button id="seen" aria-pressed="false">已看</button><button id="add">＋ 添加片名</button><button id="copy" hidden>复制片单</button></div>
-<p id="notice" role="status"></p>
-<div class="grid films" id="mine"></div></details>
-</section></main><footer class="wrap site-foot"><span>© Sihan Li</span><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></footer>
-<dialog id="edit" aria-labelledby="editTitle"><h2 id="editTitle">添加看过的电影</h2><p>每行一部，也可以用顿号分隔。仅保存在当前浏览器。</p><form method="dialog"><textarea aria-label="电影片名" required maxlength="8000" placeholder="输入或粘贴片名"></textarea><div class="row"><button type="button" onclick="this.closest('dialog').close()">取消</button><button class="primary">加入已看</button></div></form></dialog>
-<dialog id="choice" aria-labelledby="selected"><small>TONIGHT　 /　 今晚放映</small><h2 id="selected"></h2><p id="synopsis"></p><div class="row"><button onclick="this.closest('dialog').close()">关闭</button><button id="again">换一部</button><button id="mark" class="primary">标为已看</button></div></dialog>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电影放映室 · 李思涵</title>
+<meta name="description" content="按片名与年代浏览电影和剧集，随机重温或收藏到浏览器的本地片单。">
+<meta name="theme-color" content="#fafaf8">
+<link rel="canonical" href="https://li-si-han.github.io/movies.html">
+<link rel="icon" href="assets/mark.svg">
+<meta property="og:title" content="电影放映室 · 李思涵">
+<meta property="og:description" content="按片名与年代浏览电影和剧集，随机重温或收藏到浏览器的本地片单。">
+<meta property="og:url" content="https://li-si-han.github.io/movies.html">
+<meta property="og:image" content="https://li-si-han.github.io/posters/shawshank.jpg">
 <script>
-const $=s=>document.querySelector(s)
-let seed=23
-const rand=()=> (seed=seed*16807%2147483647)/2147483647
-const films=[
-['星际穿越','INTERSTELLAR','#081221','#5394a6','穿过虫洞，寻找人类能安家的下一颗星球。'],
-['沙丘','DUNE','#bd4b30','#ffc05c','在沙漠星球上，香料、家族与命运交织。'],
-['盗梦空间','INCEPTION','#082a42','#66bbbb','一支小队潜入层层梦境，试图植入一个念头。'],
-['你的名字。','YOUR NAME','#32276d','#fa98aa','两个陌生人交换身体，开始寻找彼此。'],
-['银翼杀手 2049','BLADE RUNNER 2049','#761b3f','#ff813e','一名复制人警探追查一段被掩埋的身世。'],
-['千与千寻','SPIRITED AWAY','#10434a','#9fdfaf','误入神灵世界的少女，必须找回自己的名字。']
-]
-function art(i){
-  const [,label,a,b]=films[i]||['','CINEMA','#332547','#dc9077']
-  let shapes=''
-  for(let n=0;n<115;n++)shapes+='<circle cx="'+rand()*200+'" cy="'+rand()*210+'" r="'+rand()+'" fill="white" opacity=".6"/>'
-  if(i===0)shapes+='<g transform="rotate(-26 100 130)"><circle cx="100" cy="130" r="61" fill="#07101e" stroke="#fff5de" stroke-width="4"/><ellipse cx="100" cy="130" rx="133" ry="9" stroke="#ffd698" stroke-width="5" fill="none"/><path d="M0 128H200" stroke="white" stroke-width="3"/></g>'
-  else if(i===2||i===4){
-    if(i===4)shapes+='<circle cx="114" cy="110" r="72" fill="#ffce77"/>'
-    for(let j=0;j<3;j++)for(let x=0;x<200;x+=13){
-      const h=rand()*130+65+Math.abs(x-100)*.65-j*40
-      shapes+='<rect x="'+x+'" y="'+(300-h)+'" width="15" height="'+h+'" fill="#101528" opacity=".72"/>'
-      for(let y=310-h;y<250;y+=7)if(rand()>.5)shapes+='<path d="M'+(x+3)+' '+y+'h6" stroke="'+b+'"/>'
-    }
-    if(i===2)shapes+='<path d="M0 0H200V60H155V39H130V18H94V46H62V76H30V108H0Z" fill="#0e1d2d"/>'
-  }else{
-    shapes+=i===3?'<path d="M184 0L52 158L173 0" fill="#79dfff"/><path d="M154 0L70 141L148 0" fill="#ff91d7"/><circle cx="52" cy="157" r="4" fill="white"/>':'<circle cx="100" cy="112" r="64" fill="#fff1bd"/>'
-    shapes+='<path fill="'+a+'" d="M0 125Q120 215 200 151V300H0Z"/><path fill="#101322" opacity=".72" d="M0 220Q106 156 200 169V300H0Z"/>'
-    if(i===5)shapes+='<path fill="#86282a" d="M48 184V86H58V184M142 184V86H152V184M30 106H170V114H30ZM15 72Q100 85 185 72L178 85H22Z"/>'
-    shapes+='<circle cx="110" cy="162" r="4" fill="#101322"/><path fill="#101322" d="M105 166H115L119 187H101Z"/>'
-  }
-  return '<svg aria-hidden="true" viewBox="0 0 200 300"><defs><linearGradient id="p'+i+'" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset=".6" stop-color="'+b+'"/><stop offset="1" stop-color="#080917"/></linearGradient></defs><rect width="200" height="300" fill="url(#p'+i+')"/>'+shapes+'</svg><span>'+label+'</span>'
-}
-const covers=films.map((f,i)=>art(i)),fallback=art(6)
-const key='sihan.seen.v1'
-let watched=new Set(),only=false,last=-1,temporary=false
-try{watched=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{temporary=true}
-function save(){
-  try{localStorage.setItem(key,JSON.stringify([...watched]))}catch{temporary=true}
-  render()
-}
-function render(){
-  $('#seen').textContent='已看 · '+watched.size
-  $('#all').setAttribute('aria-pressed',!only)
-  $('#seen').setAttribute('aria-pressed',only)
-  $('#copy').hidden=!watched.size
-  $('#notice').textContent=(only?(watched.size?'点击海报可移出已看。':'还没有记录，可以从主题精选勾选或添加片名。'):'点击海报，勾选你看过的电影。')+(temporary?'浏览器未能保存，请在离开前复制片单。':'记录仅保存在当前浏览器。')
-  const grid=$('#mine')
-  grid.replaceChildren()
-  for(const name of only?watched:films.map(f=>f[0])){
-    const i=films.findIndex(f=>f[0]===name)
-    const b=document.createElement('button'),poster=document.createElement('div')
-    poster.className='poster';poster.setAttribute('aria-hidden','true');poster.innerHTML=covers[i]||fallback
-    b.append(poster,name);b.setAttribute('aria-pressed',watched.has(name))
-    b.onclick=()=>{const index=[...grid.children].indexOf(b);if(!watched.delete(name))watched.add(name);save();(grid.children[index]||grid.lastChild||$('#seen')).focus({preventScroll:true})}
-    grid.append(b)
-  }
-}
-$('#all').onclick=()=>{only=false;render()}
-$('#seen').onclick=()=>{only=true;render()}
-$('#add').onclick=()=>$('#edit').showModal()
-$('form').onsubmit=e=>{
-  const t=$('textarea'),names=t.value.split(/[、\n]/).map(x=>x.trim()).filter(Boolean)
-  if(!names.length){e.preventDefault();return}
-  names.forEach(n=>watched.add(n));t.value='';only=true;save()
-}
-$('#copy').onclick=async()=>{
-  const list=[...watched].join('、')
-  try{await navigator.clipboard.writeText(list);$('#notice').textContent='片单已复制。'}catch{prompt('请复制片单',list)}
-}
-$('#pick').onclick=$('#again').onclick=()=>{
-  let pool=films.filter(f=>!watched.has(f[0]))
-  if(!pool.length)pool=films
-  if(pool.length>1)pool=pool.filter(f=>f!==last)
-  last=pool[Math.floor(Math.random()*pool.length)]
-  $('#selected').textContent=last[0];$('#synopsis').textContent=last[4]
-  $('#mark').hidden=watched.has(last[0])
-  if(!$('#choice').open)$('#choice').showModal()
-}
-$('#mark').onclick=()=>{watched.add(last[0]);save();$('#choice').close()}
-render()
+try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.dataset.theme='night'}catch{}
+document.documentElement.classList.add('js')
 </script>
-
-<script src="catalog.js?v=posters1"></script>
-</body></html>
+<link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=s2">
+<link rel="stylesheet" href="archive.css?v=s2">
+<noscript><style>.interactive{display:none!important}</style></noscript>
+<script src="assets/site.js?v=s2" defer></script>
+<script src="catalog.js?v=s2" defer></script>
+</head>
+<body class="movies">
+<a class="skip" href="#content">跳至正文</a>
+<header class="top" id="top">
+ <div class="wrap bar">
+  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg" alt=""><span>Sihan Li</span></a>
+  <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html">博客</a><a href="projects.html">项目</a><a href="movies.html" aria-current="page">电影</a><a href="games.html">游戏</a></nav>
+  <div class="actions">
+   <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
+   <button class="icon-btn theme interactive" aria-label="切换到夜间模式" title="切换日夜"><svg class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.4 7.4 0 0 0 10 10Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+   <a class="icon-btn gh" href="https://github.com/li-si-han" target="_blank" rel="noopener" aria-label="GitHub 主页（新窗口）"><svg class="ico i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8A11.4 11.4 0 0 0 8.4 23c.57.11.78-.25.78-.55v-2.1c-3.16.69-3.83-1.34-3.83-1.34-.52-1.31-1.27-1.66-1.27-1.66-1.03-.71.08-.69.08-.69 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.52-.29-5.18-1.26-5.18-5.62 0-1.24.45-2.26 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.8 10.8 0 0 1 5.7 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.23 2.73.12 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.66 5.32-5.2 5.6.41.36.78 1.05.78 2.11v3.1c0 .3.21.67.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg></a>
+  </div>
+ </div>
+</header>
+<main id="content" tabindex="-1"><div class="wrap archive">
+ <section class="banner" id="screen">
+  <img class="hero-art" src="posters/shawshank.jpg" alt="《肖申克的救赎》雨中的安迪" fetchpriority="high">
+  <div class="bill">
+   <span class="eyebrow">CINEMA</span>
+   <h1>电影放映室</h1>
+   <a class="source" href="https://movie.douban.com/subject/1292052/" target="_blank" rel="noopener">肖申克的救赎 · 1994 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+   <button class="glass interactive" id="rewatch"><svg class="ico i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h3c7 0 7 12 14 12h2m-3-3 3 3-3 3M2 18h3q3 0 5-4m4-5q2-3 5-3h2m-3-3 3 3-3 3"/></svg> 随机重温</button>
+  </div>
+ </section>
+ <section id="collection">
+  <div class="archive-head"><h2>看过的影视</h2><button class="outline interactive" id="open-list"><svg class="ico i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z"/></svg> 本地片单 <span id="savedCount"></span></button></div>
+  <div class="toolbar interactive">
+   <div class="switches" id="categories"><button aria-pressed="true">电影 <span>440</span></button><button aria-pressed="false">电视剧 <span>218</span></button></div>
+   <label class="field"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="搜索片名或年份" aria-label="搜索片名或年份"></label>
+   <select id="era" aria-label="年代"><option value="">全部年代</option></select>
+   <select id="order" aria-label="按年份排序"><option value="new">从新到旧</option><option value="old">从旧到新</option></select>
+  </div>
+  <div class="result-line"><span role="status" id="total"></span><button id="reset" class="reset" hidden>重置筛选</button></div>
+  <div id="shelf" class="posters"><a href="https://movie.douban.com/subject/35275131/" target="_blank" rel="noopener">去你的岛 ↗</a><a href="https://movie.douban.com/subject/35464353/" target="_blank" rel="noopener">大唐妖探 ↗</a><a href="https://movie.douban.com/subject/35811064/" target="_blank" rel="noopener">欢迎来龙餐馆 ↗</a><a href="https://movie.douban.com/subject/35840408/" target="_blank" rel="noopener">老江湖 ↗</a><a href="https://movie.douban.com/subject/35875462/" target="_blank" rel="noopener">群星闪耀时 ↗</a><a href="https://movie.douban.com/subject/36238849/" target="_blank" rel="noopener">玩具总动员5 ↗</a><a href="https://movie.douban.com/subject/36246195/" target="_blank" rel="noopener">蜘蛛侠：崭新之日 ↗</a><a href="https://movie.douban.com/subject/36452545/" target="_blank" rel="noopener">功夫女足 ↗</a><a href="https://movie.douban.com/subject/36474027/" target="_blank" rel="noopener">镖人：风起大漠 ↗</a><a href="https://movie.douban.com/subject/36808876/" target="_blank" rel="noopener">奥德赛 ↗</a><a href="https://movie.douban.com/subject/36850814/" target="_blank" rel="noopener">年会不能停！2 ↗</a><a href="https://movie.douban.com/subject/36857924/" target="_blank" rel="noopener">寒战1994 ↗</a><a href="https://movie.douban.com/subject/36882191/" target="_blank" rel="noopener">八仙！ ↗</a><a href="https://movie.douban.com/subject/36931140/" target="_blank" rel="noopener">数到三 ↗</a><a href="https://movie.douban.com/subject/36962219/" target="_blank" rel="noopener">小黄人与大怪兽 ↗</a><a href="https://movie.douban.com/subject/37116446/" target="_blank" rel="noopener">给阿嬷的情书 ↗</a><a href="https://movie.douban.com/subject/37242440/" target="_blank" rel="noopener">惊蛰无声 ↗</a><a href="https://movie.douban.com/subject/37247814/" target="_blank" rel="noopener">神探之痕迹 ↗</a><a href="https://movie.douban.com/subject/37263769/" target="_blank" rel="noopener">完美世界剧场版 九劫焚天 ↗</a><a href="https://movie.douban.com/subject/37311135/" target="_blank" rel="noopener">飞驰人生3 ↗</a><a href="https://movie.douban.com/subject/37332150/" target="_blank" rel="noopener">名侦探柯南：高速公路的堕天使 ↗</a><a href="https://movie.douban.com/subject/37403222/" target="_blank" rel="noopener">重生2 ↗</a><a href="https://movie.douban.com/subject/37427493/" target="_blank" rel="noopener">熊出没·年年有熊 ↗</a><a href="https://movie.douban.com/subject/37472453/" target="_blank" rel="noopener">吞噬星空剧场版 决战原始星 ↗</a></div>
+  <button id="nextPage" class="outline interactive">显示更多</button>
+ </section>
+</div>
+<dialog id="lucky" aria-labelledby="luckyTitle">
+ <div class="modal-top"><b>随机重温</b><button class="close icon-btn" aria-label="关闭"><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <div class="random-item"><div id="pick-image"></div><div><span class="eyebrow" id="pick-year"></span><h2 id="luckyTitle"></h2>
+ <a target="_blank" rel="noopener" class="inline-link">豆瓣详情 ↗</a></div></div>
+ <div class="line"><button class="outline" id="roll">再抽一次</button><button class="solid" id="savepick">加入本地片单</button></div>
+</dialog>
+<dialog id="personal" aria-labelledby="privateTitle">
+ <div class="modal-top"><h2 id="privateTitle">本地片单</h2><button class="close icon-btn" aria-label="关闭"><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <p>只保存在当前浏览器。点海报上的书签收藏，也可直接粘贴片名。</p>
+ <form id="edit"><textarea aria-label="片名" placeholder="每行一部，或用顿号分隔" maxlength="8000" required></textarea><button class="solid">添加</button></form>
+ <div class="line"><button class="reset" id="pick">从片单抽一部</button><button class="reset" id="copy">复制片单</button></div>
+ <p role="status" id="notice"></p><ul id="mine"></ul>
+ <details><summary>主题精选 · 时空与远方</summary><div class="quick-add"></div></details>
+</dialog>
+</main>
+<footer>
+ <div class="wrap foot">
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg" alt="">Sihan Li</a>
+  <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
+  <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
+ </div>
+</footer>
+<dialog id="terminal" aria-labelledby="commandTitle">
+ <div class="modal-top"><strong id="commandTitle">全站搜索</strong><button class="close icon-btn" aria-label="关闭搜索"><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <div class="cmd-field"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input autocomplete="off" id="command" type="search" placeholder="搜项目、文章、影视或游戏" aria-label="搜索全站" aria-controls="hits"></div>
+ <div id="hits"></div><div id="cmd-status" role="status"></div>
+ <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
+</dialog>
+</body>
+</html>

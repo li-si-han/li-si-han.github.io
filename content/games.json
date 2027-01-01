@@ -1,0 +1,445 @@
+[
+  {
+    "title": "泰坦陨落2",
+    "image": 0,
+    "category": "射击",
+    "steam": "1237970",
+    "featured": "public/hero.jpg"
+  },
+  {
+    "title": "永劫无间",
+    "image": 1,
+    "category": "动作",
+    "steam": "1203220",
+    "featured": "assets/1203220.webp",
+    "regular": true
+  },
+  {
+    "title": "守望先锋",
+    "image": 2,
+    "category": "射击",
+    "steam": "2357570",
+    "featured": "assets/2357570.webp"
+  },
+  {
+    "title": "Apex英雄",
+    "image": 3,
+    "category": "射击",
+    "steam": "1172470",
+    "regular": true
+  },
+  {
+    "title": "三角洲行动",
+    "image": 4,
+    "category": "射击",
+    "steam": "2507950",
+    "regular": true
+  },
+  {
+    "title": "绝区零",
+    "image": 5,
+    "category": "动作",
+    "regular": true
+  },
+  {
+    "title": "炉石传说",
+    "image": 6,
+    "category": "策略与棋类",
+    "regular": true
+  },
+  {
+    "title": "皇室战争",
+    "image": 7,
+    "category": "策略与棋类",
+    "regular": true
+  },
+  {
+    "title": "CS2／CSGO",
+    "image": 8,
+    "category": "射击",
+    "steam": "730"
+  },
+  {
+    "title": "绝地求生",
+    "image": 9,
+    "category": "射击",
+    "steam": "578080"
+  },
+  {
+    "title": "无畏契约",
+    "image": 10,
+    "category": "射击"
+  },
+  {
+    "title": "和平精英",
+    "image": 11,
+    "category": "射击"
+  },
+  {
+    "title": "穿越火线",
+    "image": 12,
+    "category": "射击"
+  },
+  {
+    "title": "生死狙击",
+    "image": 13,
+    "category": "射击"
+  },
+  {
+    "title": "无主之地3",
+    "image": 14,
+    "category": "射击",
+    "steam": "397540"
+  },
+  {
+    "title": "剑星",
+    "image": 15,
+    "category": "动作",
+    "steam": "3489700"
+  },
+  {
+    "title": "艾尔登法环",
+    "image": 16,
+    "category": "动作",
+    "steam": "1245620"
+  },
+  {
+    "title": "黑神话：悟空",
+    "image": 17,
+    "category": "动作",
+    "steam": "2358720"
+  },
+  {
+    "title": "只狼",
+    "image": 18,
+    "category": "动作",
+    "steam": "814380"
+  },
+  {
+    "title": "空洞骑士",
+    "image": 19,
+    "category": "动作",
+    "steam": "367520"
+  },
+  {
+    "title": "尼尔：机械纪元",
+    "image": 20,
+    "category": "动作",
+    "steam": "524220"
+  },
+  {
+    "title": "火影忍者手游",
+    "image": 21,
+    "category": "动作"
+  },
+  {
+    "title": "拳皇",
+    "image": 22,
+    "category": "动作"
+  },
+  {
+    "title": "合金弹头",
+    "image": 23,
+    "category": "动作"
+  },
+  {
+    "title": "魂斗罗",
+    "image": 24,
+    "category": "动作"
+  },
+  {
+    "title": "火柴人联盟",
+    "image": 25,
+    "category": "动作"
+  },
+  {
+    "title": "GTA5",
+    "image": 26,
+    "category": "冒险与角色扮演",
+    "steam": "271590"
+  },
+  {
+    "title": "赛博朋克2077",
+    "image": 27,
+    "category": "冒险与角色扮演",
+    "steam": "1091500"
+  },
+  {
+    "title": "霍格沃茨之遗",
+    "image": 28,
+    "category": "冒险与角色扮演",
+    "steam": "990080"
+  },
+  {
+    "title": "我的世界",
+    "image": 29,
+    "category": "冒险与角色扮演"
+  },
+  {
+    "title": "燕云十六声",
+    "image": 30,
+    "category": "冒险与角色扮演",
+    "steam": "3564740"
+  },
+  {
+    "title": "消逝的光芒2",
+    "image": 31,
+    "category": "冒险与角色扮演",
+    "steam": "534380"
+  },
+  {
+    "title": "原神",
+    "image": 32,
+    "category": "冒险与角色扮演"
+  },
+  {
+    "title": "鸣潮",
+    "image": 33,
+    "category": "冒险与角色扮演"
+  },
+  {
+    "title": "崩坏：星穹铁道",
+    "image": 34,
+    "category": "冒险与角色扮演"
+  },
+  {
+    "title": "英雄联盟",
+    "image": 35,
+    "category": "竞技"
+  },
+  {
+    "title": "英雄联盟手游",
+    "image": 36,
+    "category": "竞技"
+  },
+  {
+    "title": "王者荣耀",
+    "image": 37,
+    "category": "竞技"
+  },
+  {
+    "title": "云顶之弈",
+    "image": 38,
+    "category": "竞技"
+  },
+  {
+    "title": "金铲铲之战",
+    "image": 39,
+    "category": "竞技"
+  },
+  {
+    "title": "钢铁雄心4",
+    "image": 40,
+    "category": "策略与棋类",
+    "steam": "394360"
+  },
+  {
+    "title": "红色警戒",
+    "image": 41,
+    "category": "策略与棋类"
+  },
+  {
+    "title": "三国杀",
+    "image": 42,
+    "category": "策略与棋类"
+  },
+  {
+    "title": "部落冲突",
+    "image": 43,
+    "category": "策略与棋类"
+  },
+  {
+    "title": "海岛奇兵",
+    "image": 44,
+    "category": "策略与棋类"
+  },
+  {
+    "title": "中国象棋",
+    "image": 45,
+    "category": "策略与棋类"
+  },
+  {
+    "title": "五子棋",
+    "image": 46,
+    "category": "策略与棋类"
+  },
+  {
+    "title": "植物大战僵尸",
+    "image": 47,
+    "category": "策略与棋类"
+  },
+  {
+    "title": "植物大战僵尸2",
+    "image": 48,
+    "category": "策略与棋类"
+  },
+  {
+    "title": "极限竞速：地平线4",
+    "image": 49,
+    "category": "竞速与节奏",
+    "steam": "1293830"
+  },
+  {
+    "title": "极限竞速：地平线5",
+    "image": 50,
+    "category": "竞速与节奏",
+    "steam": "1551360"
+  },
+  {
+    "title": "QQ飞车",
+    "image": 51,
+    "category": "竞速与节奏"
+  },
+  {
+    "title": "QQ炫舞",
+    "image": 52,
+    "category": "竞速与节奏"
+  },
+  {
+    "title": "节奏大师",
+    "image": 53,
+    "category": "竞速与节奏"
+  },
+  {
+    "title": "人类一败涂地",
+    "image": 54,
+    "category": "休闲",
+    "steam": "477160"
+  },
+  {
+    "title": "完蛋！我被美女包围了！",
+    "image": 55,
+    "category": "休闲",
+    "steam": "2322560"
+  },
+  {
+    "title": "蛋仔派对",
+    "image": 56,
+    "category": "休闲"
+  },
+  {
+    "title": "球球大作战",
+    "image": 57,
+    "category": "休闲"
+  },
+  {
+    "title": "贪吃蛇大作战",
+    "image": 58,
+    "category": "休闲"
+  },
+  {
+    "title": "地铁跑酷",
+    "image": 59,
+    "category": "休闲"
+  },
+  {
+    "title": "神庙逃亡",
+    "image": 60,
+    "category": "休闲"
+  },
+  {
+    "title": "开心消消乐",
+    "image": 61,
+    "category": "休闲"
+  },
+  {
+    "title": "保卫萝卜",
+    "image": 62,
+    "category": "休闲"
+  },
+  {
+    "title": "水果忍者",
+    "image": 63,
+    "category": "休闲"
+  },
+  {
+    "title": "愤怒的小鸟",
+    "image": 64,
+    "category": "休闲"
+  },
+  {
+    "title": "会说话的汤姆猫",
+    "image": 65,
+    "category": "休闲"
+  },
+  {
+    "title": "天天酷跑",
+    "image": 66,
+    "category": "休闲"
+  },
+  {
+    "title": "赛尔号",
+    "image": 67,
+    "category": "童年"
+  },
+  {
+    "title": "洛克王国",
+    "image": 68,
+    "category": "童年"
+  },
+  {
+    "title": "摩尔庄园",
+    "image": 69,
+    "category": "童年"
+  },
+  {
+    "title": "奥比岛",
+    "image": 70,
+    "category": "童年"
+  },
+  {
+    "title": "奥拉星",
+    "image": 71,
+    "category": "童年"
+  },
+  {
+    "title": "造梦西游",
+    "image": 72,
+    "category": "童年"
+  },
+  {
+    "title": "奥奇传说",
+    "image": 73,
+    "category": "童年"
+  },
+  {
+    "title": "弹弹堂",
+    "image": 74,
+    "category": "童年"
+  },
+  {
+    "title": "QQ农场",
+    "image": 75,
+    "category": "童年"
+  },
+  {
+    "title": "QQ牧场",
+    "image": 76,
+    "category": "童年"
+  },
+  {
+    "title": "QQ餐厅",
+    "image": 77,
+    "category": "童年"
+  },
+  {
+    "title": "QQ宠物",
+    "image": 78,
+    "category": "童年"
+  },
+  {
+    "title": "黄金矿工",
+    "image": 79,
+    "category": "童年"
+  },
+  {
+    "title": "超级玛丽",
+    "image": 80,
+    "category": "童年"
+  },
+  {
+    "title": "坦克大战",
+    "image": 81,
+    "category": "童年"
+  }
+]

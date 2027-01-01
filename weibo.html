@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社交媒体舆情监测系统 · 李思涵</title>
+<meta name="description" content="把微博文章和评论按 ID 关联，用 BERT 分类评论，再把互动量与情感分布放在一起看。">
+<meta name="theme-color" content="#fafaf8">
+<link rel="canonical" href="https://li-si-han.github.io/weibo.html">
+<link rel="icon" href="assets/mark.svg">
+<meta property="og:title" content="社交媒体舆情监测系统 · 李思涵">
+<meta property="og:description" content="把微博文章和评论按 ID 关联，用 BERT 分类评论，再把互动量与情感分布放在一起看。">
+<meta property="og:url" content="https://li-si-han.github.io/weibo.html">
+<meta property="og:image" content="https://li-si-han.github.io/assets/rooftop.webp">
+<script>
+try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.dataset.theme='night'}catch{}
+document.documentElement.classList.add('js')
+</script>
+<link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=s2">
+<link rel="stylesheet" href="writing.css?v=s2">
+<noscript><style>.interactive{display:none!important}</style></noscript>
+<script src="assets/site.js?v=s2" defer></script>
+<script src="assets/labs.js?v=s2" defer></script>
+</head>
+<body class="weibo">
+<a class="skip" href="#content">跳至正文</a>
+<header class="top" id="top">
+ <div class="wrap bar">
+  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg" alt=""><span>Sihan Li</span></a>
+  <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html">博客</a><a href="projects.html" aria-current="page">项目</a><a href="movies.html">电影</a><a href="games.html">游戏</a></nav>
+  <div class="actions">
+   <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
+   <button class="icon-btn theme interactive" aria-label="切换到夜间模式" title="切换日夜"><svg class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7.4 7.4 0 0 0 10 10Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+   <a class="icon-btn gh" href="https://github.com/li-si-han" target="_blank" rel="noopener" aria-label="GitHub 主页（新窗口）"><svg class="ico i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8A11.4 11.4 0 0 0 8.4 23c.57.11.78-.25.78-.55v-2.1c-3.16.69-3.83-1.34-3.83-1.34-.52-1.31-1.27-1.66-1.27-1.66-1.03-.71.08-.69.08-.69 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.52-.29-5.18-1.26-5.18-5.62 0-1.24.45-2.26 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.8 10.8 0 0 1 5.7 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.23 2.73.12 3.02.73.8 1.17 1.82 1.17 3.06 0 4.37-2.66 5.32-5.2 5.6.41.36.78 1.05.78 2.11v3.1c0 .3.21.67.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg></a>
+  </div>
+ </div>
+</header>
+<main id="content" tabindex="-1"><div class="wrap detail">
+ <a class="crumb" href="projects.html">← 项目与竞赛</a>
+ <div class="caselead">
+  <div><span class="eyebrow">本科毕业设计</span><h1>社交媒体舆情监测系统</h1><p>把微博文章和评论按 ID 关联，用 BERT 分类评论，再把互动量与情感分布放在一起看。</p><div class="stack"><span>Python</span><span>BERT</span><span>MySQL</span><span>Flask</span><span>ECharts</span></div></div>
+  <img class="diagram" src="covers/weibo.svg" alt="舆情系统数据流程" width="720" height="400">
+ </div>
+ <div class="columns">
+  <nav class="toc" aria-label="本页目录"><strong>本页目录</strong>
+    <a href="#approach">01　从微博到看板</a><a href="#lab">02　比较点赞与评论</a><a href="#notes">03　设计取舍</a><a href="#reading">04　延伸阅读</a>
+  </nav>
+  <div class="text">
+  <section id="approach">
+ <span class="eyebrow">01</span><h2>从微博到看板</h2>
+ <p>一条热门微博可以收到很多点赞，也可能引发大量争论。要回答“哪篇文章热度高”和“评论在表达什么态度”，需要分别处理文章和评论两类数据。</p>
+ <ol class="steps">
+  <li><b>建立关联</b><p>以微博 ID 把文章和评论关联起来。每篇文章保留一条互动记录，评论单独统计，避免把同一篇文章的点赞数重复相加。</p></li>
+  <li><b>文本分类</b><p>清洗评论文本，用中文 BERT 分类情感倾向，再按文章汇总。模型处理的是文本，结果会受到反讽和上下文缺失的影响。</p></li>
+  <li><b>展示结果</b><p>MySQL 保存数据。Flask 查询并返回文章类别、点赞排行和评论统计，ECharts 在页面上呈现对比。</p></li>
+ </ol>
+</section>
+<section id="lab">
+ <span class="eyebrow">02</span><h2>比较点赞与评论</h2>
+ <p>切换下面两条样本，看看按点赞数排序和按正向评论占比排序，结果是否相同。</p>
+ <div class="lab" id="sentiment">
+  <div class="line"><b>评论分布</b><small>教学样本 · 非真实微博</small></div>
+  <div class="segment"><button aria-pressed="true">样本 A</button><button aria-pressed="false">样本 B</button></div>
+  <div class="metrics" role="status"></div>
+  <div class="chartbar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="legend"></div>
+  <p id="interpret"></p>
+  <noscript>样本 A 有 1,200 个赞，正向评论占 30%；样本 B 有 420 个赞，正向评论占 70%。</noscript>
+ </div>
+</section>
+<section id="notes">
+ <span class="eyebrow">03</span><h2>设计取舍</h2>
+ <h3>为什么不给文章打一个总分？</h3>
+ <p>点赞量描述互动规模，评论分类描述参与讨论的人说了什么。把两者合并成一个分数，会看不出一篇文章到底是关注度高，还是留言更积极。</p>
+ <h3>如何阅读比例？</h3><p>正向占比的分母是参与分类的评论数。它不能代表所有读者的态度。遇到评论数很少的文章，要同时看样本量。没有有效评论时，比例应标为缺失。</p>
+</section>
+
+  <section id="reading"><span class="eyebrow">04</span><h2>延伸阅读</h2><a class="pick" href="https://sihanli.blog.csdn.net/article/details/161400087" rel="noopener noreferrer" target="_blank"><span><small>深度学习　/　2026.06.05</small><b>拆开一个 Transformer Block</b></span><svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="pick" href="https://sihanli.blog.csdn.net/article/details/164458374" rel="noopener noreferrer" target="_blank"><span><small>Python　/　2026.09.09</small><b>列表、元组、字典和集合怎么选？</b></span><svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="pick" href="https://sihanli.blog.csdn.net/article/details/161330466" rel="noopener noreferrer" target="_blank"><span><small>工程实践　/　2026.06.05</small><b>Linux 服务上线之后</b></span><svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></section>
+  </div>
+ </div>
+ <div class="next-route"><span>另一个项目</span><a href="nemotron.html">Nemotron 推理挑战 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+</div>
+</main>
+<footer>
+ <div class="wrap foot">
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg" alt="">Sihan Li</a>
+  <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
+  <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
+ </div>
+</footer>
+<dialog id="terminal" aria-labelledby="commandTitle">
+ <div class="modal-top"><strong id="commandTitle">全站搜索</strong><button class="close icon-btn" aria-label="关闭搜索"><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <div class="cmd-field"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input autocomplete="off" id="command" type="search" placeholder="搜项目、文章、影视或游戏" aria-label="搜索全站" aria-controls="hits"></div>
+ <div id="hits"></div><div id="cmd-status" role="status"></div>
+ <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
+</dialog>
+</body>
+</html>
