@@ -8,6 +8,10 @@ encode() {
 }
 encode posters/shawshank.jpg 960x 64 thumbs/cinema.jpg
 encode public/hero.jpg 1344x 67 thumbs/arcade.jpg
+encode public/hero.jpg 1080x 55 thumbs/arcade-mobile.jpg
+# Keep a small inline fallback ready for each featured banner.
+encode assets/1203220.webp 224x 42 thumbs/arcade-1-sm.jpg
+encode assets/2357570.webp 224x 42 thumbs/arcade-2-sm.jpg
 for kind in cinema arcade; do
   encode "thumbs/$kind.jpg" 256x 42 "thumbs/$kind-sm.jpg"
 done

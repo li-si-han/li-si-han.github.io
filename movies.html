@@ -467,7 +467,13 @@ async function find(){
  work.forEach(p=>add('项目',p.title,p.id+'.html',p.short+p.tags.join(' ')+p.intro))
  portfolio.forEach(p=>add(p.kind,p.title,'projects.html#'+p.id,[p.subject,p.type,p.summary,...p.notes].join(' ')))
  posts.forEach(a=>add('文章',a.headline,a.local?a.id+'.html':'https://sihanli.blog.csdn.net/article/details/'+a.id,a.title+' '+a.series+' '+a.tag+' '+a.intro))
- games.forEach(g=>add('游戏',g.title,'games.html?q='+encodeURIComponent(g.title)+'#collection',g.category))
+ games.forEach(g=>{
+   const alias=g.alias||''
+   // For short abbreviations prefer whole aliases over fragments of other titles.
+   const short=/^[a-z0-9]{1,3}$/i.test(q)
+   const aliases=short?alias.split(' ').filter(w=>normalize(w)===q).join(' '):alias
+   add('游戏',g.title,'games.html?game='+g.image,[g.category,aliases,...(g.tags||[])].join(' '))
+ })
  cinema.forEach((rows,k)=>rows.forEach(([uid,title,y])=>add(k?'剧集':'电影',title+(y?' · '+y:''),'movies.html?q='+encodeURIComponent(title)+'&type='+(k?'tv':'movie')+'#collection')))
  show([...direct,...more.sort((a,b)=>a[3]-b[3])].slice(0,36))
  if(groups.some(g=>g.status==='rejected'))$('#cmd-status').textContent='部分目录暂未载入。'
@@ -506,24 +512,44 @@ document.addEventListener('keydown',e=>{
 </script>
 <script>// Observe each card's actual bounds, never the 4x3 sheet outside its clipping area.
 const sheets=(()=>{
- const requests=new Map(),waiting=new Set(),failed=new Set()
+ const requests=new Map(),waiting=new Set(),failed=new Set(),broken=new Set()
  const warning=$('.image-warning'),hero=$('.full-art'),small=$('.soft-art')
  let active=0,revision=0
  function notice(){
   for(const node of failed)if(node!==hero&&(!node.isConnected||node.closest('[hidden]')))failed.delete(node)
   warning.hidden=failed.size===0
  }
- function file(url){
-  if(!requests.has(url)){
-   const pending=new Promise((resolve,reject)=>{
-    const img=new Image()
-    img.decoding='async'
-    img.onload=()=>resolve(url)
-    img.onerror=()=>{requests.delete(url);reject(Error(url))}
-    img.src=url
-   })
-   requests.set(url,pending)
+ // Decode once, then reuse the same bytes for all cover positions, including
+ // browsers that re-request a URL when it moves from an Image to a CSS background.
+ async function download(url){
+  let src=url
+  if(location.protocol!=='file:'&&typeof URL.createObjectURL==='function'){
+   const timer=new AbortController()
+   const timeout=setTimeout(()=>timer.abort(),15000)
+   try{
+    const res=await fetch(url,{signal:timer.signal})
+    if(!res.ok)throw Error(url)
+    src=URL.createObjectURL(await res.blob())
+   }finally{clearTimeout(timeout)}
   }
+  const img=new Image()
+  try{
+   await new Promise((resolve,reject)=>{
+    img.onload=resolve
+    img.onerror=()=>reject(Error(url))
+    img.src=src
+   })
+   return src
+  }catch(error){
+   if(src!==url)URL.revokeObjectURL(src)
+   throw error
+  }
+ }
+ function file(url){
+  // One promise per sheet. Retry only clears failures, keeping decoded artwork.
+  if(!requests.has(url))requests.set(url,download(url+(revision?'?retry='+revision:'')).catch(error=>{
+   broken.add(url);throw error
+  }))
   return requests.get(url)
  }
  function visible(node){
@@ -534,12 +560,11 @@ const sheets=(()=>{
  async function fill(node){
   const {pack,back}=node.dataset
   const url='thumbs/'+pack+'.jpg'
-  const suffix=revision?'?retry='+revision:''
   try{
    let src
-   try{src=await file(url+suffix)}
+   try{src=await file(url)}
    catch{
-    src=await file(back+suffix)
+    src=await file(back)
     if(pack.startsWith('game-'))node.classList.add('single')
    }
    node.style.setProperty('--full','url("'+src+'")')
@@ -577,17 +602,24 @@ const sheets=(()=>{
  }
  if(!watch)addEventListener('scroll',scan,{passive:true})
  // Keep the instant inline image visible until a full banner has decoded.
+ const compact=hero.closest('picture')?.querySelector('source')
+ const primary=hero.getAttribute('src'),mobile=compact?.srcset
  function banner(src,back,soft=false){
   failed.delete(hero);notice()
   small.hidden=!soft
   hero.hidden=true
   hero.dataset.main=src
   hero.dataset.back=back
+  if(compact){
+   if(src===primary)compact.srcset=mobile
+   else compact.removeAttribute('srcset')
+  }
   hero.src=src
  }
  hero.onload=()=>{hero.hidden=false;failed.delete(hero);notice()}
  hero.onerror=()=>{
   hero.hidden=true
+  if(compact?.srcset){compact.removeAttribute('srcset');return}
   if(hero.getAttribute('src')!==hero.dataset.back)hero.src=hero.dataset.back
   else{failed.add(hero);notice()}
  }
@@ -595,6 +627,8 @@ const sheets=(()=>{
  if(hero.complete){if(hero.naturalWidth)hero.onload();else hero.onerror()}
  function retry(){
   revision++
+  for(const url of broken)requests.delete(url)
+  broken.clear()
   if(failed.has(hero))banner(hero.dataset.main.split('?')[0]+'?retry='+revision,hero.dataset.back,!small.hidden)
   failed.clear()
   scan()

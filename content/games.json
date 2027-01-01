@@ -4,7 +4,16 @@
     "image": 0,
     "category": "射击",
     "steam": "1237970",
-    "featured": "public/hero.jpg"
+    "featured": "public/hero.jpg",
+    "alias": "Titanfall 2 泰坦2 泰坦天降2",
+    "tags": [
+      "第一人称",
+      "机甲",
+      "跑酷"
+    ],
+    "note": "飞檐走壁的铁驭，重装落地的泰坦。和 BT-7274 并肩作战。",
+    "best": true,
+    "en": "TITANFALL 2"
   },
   {
     "title": "永劫无间",
@@ -12,434 +21,1003 @@
     "category": "动作",
     "steam": "1203220",
     "featured": "assets/1203220.webp",
-    "regular": true
+    "regular": true,
+    "alias": "NARAKA: BLADEPOINT 振刀 劫",
+    "tags": [
+      "武侠",
+      "多人竞技",
+      "生存"
+    ],
+    "note": "飞索越过屋脊，落地便是近身交锋。出刀、蓄力，还是等一次振刀？",
+    "en": "NARAKA: BLADEPOINT"
   },
   {
     "title": "守望先锋",
     "image": 2,
     "category": "射击",
     "steam": "2357570",
-    "featured": "assets/2357570.webp"
+    "featured": "assets/2357570.webp",
+    "alias": "Overwatch 2 OW OW2 守望先锋2",
+    "tags": [
+      "英雄射击",
+      "团队对抗",
+      "第一人称"
+    ],
+    "note": "正面推进、绕后突袭、支援队友。换个英雄，同一张地图就有了新打法。",
+    "en": "OVERWATCH 2"
   },
   {
     "title": "Apex英雄",
     "image": 3,
     "category": "射击",
     "steam": "1172470",
-    "regular": true
+    "regular": true,
+    "alias": "Apex Legends APEX英雄",
+    "tags": [
+      "英雄射击",
+      "生存",
+      "团队对抗"
+    ],
+    "note": "选好传奇，跟小队一起落地搜装备。枪声一响，就得决定是转移还是接战。"
   },
   {
     "title": "三角洲行动",
     "image": 4,
     "category": "射击",
     "steam": "2507950",
-    "regular": true
+    "regular": true,
+    "alias": "Delta Force 三角洲 烽火地带",
+    "tags": [
+      "第一人称",
+      "战术射击",
+      "团队对抗"
+    ],
+    "note": "在全面战场争夺据点，或是带着战利品穿过封锁，赶往撤离点。"
   },
   {
     "title": "绝区零",
     "image": 5,
     "category": "动作",
-    "regular": true
+    "regular": true,
+    "alias": "Zenless Zone Zero ZZZ 绝区零",
+    "tags": [
+      "动作角色扮演",
+      "连招",
+      "都市"
+    ],
+    "note": "在新艾利都接下委托，深入空洞，抓住闪避和换人的时机打出连携技。"
   },
   {
     "title": "炉石传说",
     "image": 6,
     "category": "策略与棋类",
-    "regular": true
+    "regular": true,
+    "alias": "Hearthstone 炉石 HS",
+    "tags": [
+      "卡牌",
+      "回合制",
+      "对战"
+    ],
+    "note": "从一副套牌开始，每个回合都在权衡解场、铺场和直取英雄。"
   },
   {
     "title": "皇室战争",
     "image": 7,
     "category": "策略与棋类",
-    "regular": true
+    "regular": true,
+    "alias": "Clash Royale CR 皇室",
+    "tags": [
+      "卡牌",
+      "即时策略",
+      "对战"
+    ],
+    "note": "手里只有几张牌和慢慢积攒的圣水。桥头施压，还是留费防守？"
   },
   {
     "title": "CS2／CSGO",
     "image": 8,
     "category": "射击",
-    "steam": "730"
+    "steam": "730",
+    "alias": "Counter-Strike 2 Counter Strike Global Offensive CSGO CS:GO 反恐精英",
+    "tags": [
+      "战术射击",
+      "团队对抗",
+      "第一人称"
+    ],
+    "note": "从购买装备到投掷道具，两支队伍围绕爆破点展开攻防。"
   },
   {
     "title": "绝地求生",
     "image": 9,
     "category": "射击",
-    "steam": "578080"
+    "steam": "578080",
+    "alias": "PUBG Battlegrounds 吃鸡 绝地求生大逃杀",
+    "tags": [
+      "生存",
+      "战术射击",
+      "多人竞技"
+    ],
+    "note": "跳伞、搜物资、开车转移。安全区越小，掩体和脚步声就越重要。"
   },
   {
     "title": "无畏契约",
     "image": 10,
-    "category": "射击"
+    "category": "射击",
+    "alias": "VALORANT 瓦罗兰特 瓦",
+    "tags": [
+      "战术射击",
+      "团队对抗",
+      "第一人称"
+    ],
+    "note": "用特工技能封住视线、侦察拐角，再和队友一起进点。"
   },
   {
     "title": "和平精英",
     "image": 11,
-    "category": "射击"
+    "category": "射击",
+    "alias": "Game for Peace 和平 吃鸡",
+    "tags": [
+      "生存",
+      "战术射击",
+      "手游"
+    ],
+    "note": "和队友标记同一处落点，在不断收缩的安全区里寻找下一处掩体。"
   },
   {
     "title": "穿越火线",
     "image": 12,
-    "category": "射击"
+    "category": "射击",
+    "alias": "CrossFire CF 穿火",
+    "tags": [
+      "第一人称",
+      "团队对抗",
+      "生化"
+    ],
+    "note": "在爆破模式里卡点架枪，也能切到生化模式，和队友守住最后一条通道。"
   },
   {
     "title": "生死狙击",
     "image": 13,
-    "category": "射击"
+    "category": "射击",
+    "alias": "生死 狙击",
+    "tags": [
+      "第一人称",
+      "团队对抗",
+      "页游"
+    ],
+    "note": "熟悉地图里的狙击点和绕后路线，在交火间隙抢占有利位置。"
   },
   {
     "title": "无主之地3",
     "image": 14,
     "category": "射击",
-    "steam": "397540"
+    "steam": "397540",
+    "alias": "Borderlands 3 无主3 BL3",
+    "tags": [
+      "第一人称",
+      "合作",
+      "刷装备"
+    ],
+    "note": "选一位秘藏猎人出发，在枪林弹雨里翻找下一把奇特的武器。"
   },
   {
     "title": "剑星",
     "image": 15,
     "category": "动作",
-    "steam": "3489700"
+    "steam": "3489700",
+    "alias": "Stellar Blade 星刃",
+    "tags": [
+      "动作角色扮演",
+      "格挡",
+      "单人"
+    ],
+    "note": "挥剑穿过废墟，读懂敌人的起手，在最后一瞬格挡或闪避。"
   },
   {
     "title": "艾尔登法环",
     "image": 16,
     "category": "动作",
-    "steam": "1245620"
+    "steam": "1245620",
+    "alias": "Elden Ring 老头环 法环",
+    "tags": [
+      "开放世界",
+      "类魂",
+      "探索"
+    ],
+    "note": "骑着灵马穿越交界地。打不过眼前的强敌，也可以先去远处的城堡探路。"
   },
   {
     "title": "黑神话：悟空",
     "image": 17,
     "category": "动作",
-    "steam": "2358720"
+    "steam": "2358720",
+    "alias": "Black Myth Wukong 黑猴 黑神话悟空",
+    "tags": [
+      "神话",
+      "动作角色扮演",
+      "单人"
+    ],
+    "note": "提棍踏上取经旧路，在妖王的招式之间寻找蓄力、闪身和施法的时机。"
   },
   {
     "title": "只狼",
     "image": 18,
     "category": "动作",
-    "steam": "814380"
+    "steam": "814380",
+    "alias": "Sekiro Shadows Die Twice 只狼影逝二度",
+    "tags": [
+      "忍者",
+      "格挡",
+      "单人"
+    ],
+    "note": "用弹刀接住连续的攻势，压住对手的架势，等出一击忍杀的机会。"
   },
   {
     "title": "空洞骑士",
     "image": 19,
     "category": "动作",
-    "steam": "367520"
+    "steam": "367520",
+    "alias": "Hollow Knight 空洞",
+    "tags": [
+      "探索",
+      "银河恶魔城",
+      "平台跳跃"
+    ],
+    "note": "带着骨钉进入圣巢，学会新能力，再回头寻找那些曾经够不到的入口。"
   },
   {
     "title": "尼尔：机械纪元",
     "image": 20,
     "category": "动作",
-    "steam": "524220"
+    "steam": "524220",
+    "alias": "NieR Automata 尼尔机械纪元 2B",
+    "tags": [
+      "动作角色扮演",
+      "科幻",
+      "单人"
+    ],
+    "note": "在人类离去后的地球迎战机械生命体，近战连击和远程射击可以同时进行。"
   },
   {
     "title": "火影忍者手游",
     "image": 21,
-    "category": "动作"
+    "category": "动作",
+    "alias": "火影手游 Naruto",
+    "tags": [
+      "格斗",
+      "对战",
+      "手游"
+    ],
+    "note": "选出忍者阵容，抓住对手交掉替身术的空隙，衔接技能和普攻。"
   },
   {
     "title": "拳皇",
     "image": 22,
-    "category": "动作"
+    "category": "动作",
+    "alias": "The King of Fighters KOF 拳皇97",
+    "tags": [
+      "格斗",
+      "街机",
+      "对战"
+    ],
+    "note": "先定好出场顺序，再靠走位、跳入和连段赢下一轮轮对决。"
   },
   {
     "title": "合金弹头",
     "image": 23,
-    "category": "动作"
+    "category": "动作",
+    "alias": "Metal Slug",
+    "tags": [
+      "横版射击",
+      "街机",
+      "合作"
+    ],
+    "note": "沿途解救人质，拾取武器，跳进载具突破前方的火力网。"
   },
   {
     "title": "魂斗罗",
     "image": 24,
-    "category": "动作"
+    "category": "动作",
+    "alias": "Contra",
+    "tags": [
+      "横版射击",
+      "合作",
+      "闯关"
+    ],
+    "note": "在移动的平台和密集的子弹之间跳跃，拾取强化火力的道具。"
   },
   {
     "title": "火柴人联盟",
     "image": 25,
-    "category": "动作"
+    "category": "动作",
+    "alias": "火柴人",
+    "tags": [
+      "横版动作",
+      "连招",
+      "闯关"
+    ],
+    "note": "操控剪影英雄穿过一波波敌人，把击飞、追击和技能串成连招。"
   },
   {
     "title": "GTA5",
     "image": 26,
     "category": "冒险与角色扮演",
-    "steam": "271590"
+    "steam": "271590",
+    "alias": "Grand Theft Auto V GTA V GTA 5 侠盗猎车手5",
+    "tags": [
+      "开放世界",
+      "驾驶",
+      "剧情"
+    ],
+    "note": "在洛圣都切换三位主角的视角，筹划一场大行动，或者干脆开车去海边。"
   },
   {
     "title": "赛博朋克2077",
     "image": 27,
     "category": "冒险与角色扮演",
-    "steam": "1091500"
+    "steam": "1091500",
+    "alias": "Cyberpunk 2077 赛博朋克 CP2077",
+    "tags": [
+      "开放世界",
+      "科幻",
+      "剧情"
+    ],
+    "note": "走进夜之城，用义体、枪械或黑客能力，为同一份委托找出不同解法。"
   },
   {
     "title": "霍格沃茨之遗",
     "image": 28,
     "category": "冒险与角色扮演",
-    "steam": "990080"
+    "steam": "990080",
+    "alias": "Hogwarts Legacy 哈利波特",
+    "tags": [
+      "开放世界",
+      "魔法",
+      "探索"
+    ],
+    "note": "在霍格沃茨学咒语、解谜题，骑上扫帚去城堡外探索。"
   },
   {
     "title": "我的世界",
     "image": 29,
-    "category": "冒险与角色扮演"
+    "category": "冒险与角色扮演",
+    "alias": "Minecraft MC 麦块",
+    "tags": [
+      "沙盒",
+      "建造",
+      "生存"
+    ],
+    "note": "从第一块木头开始造一间过夜的小屋，也可以在创造模式搭起一座城。"
   },
   {
     "title": "燕云十六声",
     "image": 30,
     "category": "冒险与角色扮演",
-    "steam": "3564740"
+    "steam": "3564740",
+    "alias": "Where Winds Meet 燕云",
+    "tags": [
+      "开放世界",
+      "武侠",
+      "探索"
+    ],
+    "note": "在江湖里访奇人、学武艺，沿着支线故事走进城郭与乡野。"
   },
   {
     "title": "消逝的光芒2",
     "image": 31,
     "category": "冒险与角色扮演",
-    "steam": "534380"
+    "steam": "534380",
+    "alias": "Dying Light 2 消光2",
+    "tags": [
+      "跑酷",
+      "生存",
+      "开放世界"
+    ],
+    "note": "在感染者出没的城市里攀墙、跃过屋顶，赶在夜色里找到安全的落脚点。"
   },
   {
     "title": "原神",
     "image": 32,
-    "category": "冒险与角色扮演"
+    "category": "冒险与角色扮演",
+    "alias": "Genshin Impact 原",
+    "tags": [
+      "开放世界",
+      "元素反应",
+      "探索"
+    ],
+    "note": "在提瓦特攀山滑翔，切换队伍里的角色，让不同元素在战斗中相遇。"
   },
   {
     "title": "鸣潮",
     "image": 33,
-    "category": "冒险与角色扮演"
+    "category": "冒险与角色扮演",
+    "alias": "Wuthering Waves WuWa 鸣潮",
+    "tags": [
+      "开放世界",
+      "动作角色扮演",
+      "探索"
+    ],
+    "note": "越过山崖追踪残象，收集声骸，在闪避和反击间切换角色。"
   },
   {
     "title": "崩坏：星穹铁道",
     "image": 34,
-    "category": "冒险与角色扮演"
+    "category": "冒险与角色扮演",
+    "alias": "Honkai Star Rail HSR 崩铁 星铁 星穹铁道",
+    "tags": [
+      "回合制",
+      "剧情",
+      "科幻"
+    ],
+    "note": "登上星穹列车前往不同星球，在回合制战斗里分配战技点，击破弱点。"
   },
   {
     "title": "英雄联盟",
     "image": 35,
-    "category": "竞技"
+    "category": "竞技",
+    "alias": "League of Legends LOL 英雄联盟端游",
+    "tags": [
+      "MOBA",
+      "团队对抗",
+      "推塔"
+    ],
+    "note": "分路对线、控制视野，再利用地图资源和团战优势推进到对方基地。"
   },
   {
     "title": "英雄联盟手游",
     "image": 36,
-    "category": "竞技"
+    "category": "竞技",
+    "alias": "League of Legends Wild Rift LOL手游 英雄联盟手游",
+    "tags": [
+      "MOBA",
+      "团队对抗",
+      "手游"
+    ],
+    "note": "把峡谷里的补刀、支援和推塔搬到触屏上，和队友抢下关键资源。"
   },
   {
     "title": "王者荣耀",
     "image": 37,
-    "category": "竞技"
+    "category": "竞技",
+    "alias": "Honor of Kings 王者",
+    "tags": [
+      "MOBA",
+      "团队对抗",
+      "手游"
+    ],
+    "note": "沿三路推进，在兵线和野区之间找支援时机，最终摧毁敌方水晶。"
   },
   {
     "title": "云顶之弈",
     "image": 38,
-    "category": "竞技"
+    "category": "竞技",
+    "alias": "Teamfight Tactics TFT 云顶",
+    "tags": [
+      "自走棋",
+      "阵容搭配",
+      "对战"
+    ],
+    "note": "买弈子、凑羁绊、合装备。每一轮商店刷新都可能改变阵容方向。"
   },
   {
     "title": "金铲铲之战",
     "image": 39,
-    "category": "竞技"
+    "category": "竞技",
+    "alias": "金铲铲 铲铲",
+    "tags": [
+      "自走棋",
+      "阵容搭配",
+      "手游"
+    ],
+    "note": "在有限的金币里权衡升级和刷新，再根据对手的站位调整棋盘。"
   },
   {
     "title": "钢铁雄心4",
     "image": 40,
     "category": "策略与棋类",
-    "steam": "394360"
+    "steam": "394360",
+    "alias": "Hearts of Iron IV Hearts of Iron 4 HOI4 钢四 钢铁雄心IV",
+    "tags": [
+      "大战略",
+      "历史",
+      "模拟"
+    ],
+    "note": "安排国策、科研与工业生产。前线能推进多远，也取决于后方的补给。"
   },
   {
     "title": "红色警戒",
     "image": 41,
-    "category": "策略与棋类"
+    "category": "策略与棋类",
+    "alias": "Command and Conquer Red Alert 红警 RA2",
+    "tags": [
+      "即时策略",
+      "建造",
+      "对战"
+    ],
+    "note": "铺电厂、建矿场、出坦克，再在侦察、扩张和防守之间分配资源。"
   },
   {
     "title": "三国杀",
     "image": 42,
-    "category": "策略与棋类"
+    "category": "策略与棋类",
+    "alias": "三国杀",
+    "tags": [
+      "卡牌",
+      "回合制",
+      "对战"
+    ],
+    "note": "观察每个人的出牌与目标，在身份、武将技能和手牌之间寻找胜机。"
   },
   {
     "title": "部落冲突",
     "image": 43,
-    "category": "策略与棋类"
+    "category": "策略与棋类",
+    "alias": "Clash of Clans COC 部落",
+    "tags": [
+      "建造",
+      "策略",
+      "手游"
+    ],
+    "note": "给自己的村庄排好防线，再带着配好的兵种寻找对方阵型的薄弱处。"
   },
   {
     "title": "海岛奇兵",
     "image": 44,
-    "category": "策略与棋类"
+    "category": "策略与棋类",
+    "alias": "Boom Beach 海岛",
+    "tags": [
+      "建造",
+      "策略",
+      "手游"
+    ],
+    "note": "从海滩登陆，用战舰火力和引导信号给部队打开一条进攻路线。"
   },
   {
     "title": "中国象棋",
     "image": 45,
-    "category": "策略与棋类"
+    "category": "策略与棋类",
+    "alias": "象棋 Xiangqi Chinese Chess",
+    "tags": [
+      "棋类",
+      "回合制",
+      "对战"
+    ],
+    "note": "隔着楚河汉界调动车马炮，既要找将军的路线，也得看住自己的九宫。"
   },
   {
     "title": "五子棋",
     "image": 46,
-    "category": "策略与棋类"
+    "category": "策略与棋类",
+    "alias": "Gomoku 五连棋",
+    "tags": [
+      "棋类",
+      "回合制",
+      "对战"
+    ],
+    "note": "在横、竖、斜线上连出五子。一个看似普通的落点，可能同时威胁两条线。"
   },
   {
     "title": "植物大战僵尸",
     "image": 47,
-    "category": "策略与棋类"
+    "category": "策略与棋类",
+    "alias": "Plants vs Zombies PVZ 植物大战僵尸1",
+    "tags": [
+      "塔防",
+      "策略",
+      "单人"
+    ],
+    "note": "攒阳光，铺向日葵，再给每一条草坪安排合适的防线。"
   },
   {
     "title": "植物大战僵尸2",
     "image": 48,
-    "category": "策略与棋类"
+    "category": "策略与棋类",
+    "alias": "Plants vs Zombies 2 PVZ2",
+    "tags": [
+      "塔防",
+      "策略",
+      "手游"
+    ],
+    "note": "把植物带进不同的时空，面对新地形和僵尸，重新安排每一排的阵容。"
   },
   {
     "title": "极限竞速：地平线4",
     "image": 49,
     "category": "竞速与节奏",
-    "steam": "1293830"
+    "steam": "1293830",
+    "alias": "Forza Horizon 4 FH4 地平线4 极限竞速4",
+    "tags": [
+      "竞速",
+      "开放世界",
+      "驾驶"
+    ],
+    "note": "开车穿行英国乡间。季节一换，同一段弯道的抓地力也会跟着变。"
   },
   {
     "title": "极限竞速：地平线5",
     "image": 50,
     "category": "竞速与节奏",
-    "steam": "1551360"
+    "steam": "1551360",
+    "alias": "Forza Horizon 5 FH5 地平线5 极限竞速5",
+    "tags": [
+      "竞速",
+      "开放世界",
+      "驾驶"
+    ],
+    "note": "在墨西哥的公路、沙丘和丛林间换车换路线，找一条自己的赛道。"
   },
   {
     "title": "QQ飞车",
     "image": 51,
-    "category": "竞速与节奏"
+    "category": "竞速与节奏",
+    "alias": "QQ Speed QQ飞车",
+    "tags": [
+      "竞速",
+      "漂移",
+      "对战"
+    ],
+    "note": "贴着弯心漂移，攒下氮气，出弯时再把速度提起来。"
   },
   {
     "title": "QQ炫舞",
     "image": 52,
-    "category": "竞速与节奏"
+    "category": "竞速与节奏",
+    "alias": "QQ炫舞",
+    "tags": [
+      "音乐",
+      "节奏",
+      "多人"
+    ],
+    "note": "跟着音乐输入舞步，在关键拍点完成判定，和舞伴合跳一曲。"
   },
   {
     "title": "节奏大师",
     "image": 53,
-    "category": "竞速与节奏"
+    "category": "竞速与节奏",
+    "alias": "节奏大师 Rhythm Master",
+    "tags": [
+      "音乐",
+      "节奏",
+      "手游"
+    ],
+    "note": "看准下落的音符，把点按、长按和滑动接成一整段旋律。"
   },
   {
     "title": "人类一败涂地",
     "image": 54,
     "category": "休闲",
-    "steam": "477160"
+    "steam": "477160",
+    "alias": "Human Fall Flat 人类一败涂地",
+    "tags": [
+      "物理",
+      "合作",
+      "解谜"
+    ],
+    "note": "伸手抓住平台，拉动机关，和朋友一起用意想不到的姿势过关。"
   },
   {
     "title": "完蛋！我被美女包围了！",
     "image": 55,
     "category": "休闲",
-    "steam": "2322560"
+    "steam": "2322560",
+    "alias": "Love Is All Around 完蛋",
+    "tags": [
+      "互动影像",
+      "剧情",
+      "单人"
+    ],
+    "note": "以第一人称进入真人影像，在对话与行动的选择中走向不同结局。"
   },
   {
     "title": "蛋仔派对",
     "image": 56,
-    "category": "休闲"
+    "category": "休闲",
+    "alias": "Eggy Party 蛋仔",
+    "tags": [
+      "派对",
+      "多人",
+      "闯关"
+    ],
+    "note": "翻滚、跳跃、躲机关，和其他蛋仔一起冲过不断变化的障碍赛道。"
   },
   {
     "title": "球球大作战",
     "image": 57,
-    "category": "休闲"
+    "category": "休闲",
+    "alias": "球球大作战 球球",
+    "tags": [
+      "多人竞技",
+      "生存",
+      "手游"
+    ],
+    "note": "吞下小球扩大体积，分身追击时也要给自己留条合并的退路。"
   },
   {
     "title": "贪吃蛇大作战",
     "image": 58,
-    "category": "休闲"
+    "category": "休闲",
+    "alias": "贪吃蛇 贪吃蛇大作战",
+    "tags": [
+      "多人竞技",
+      "生存",
+      "手游"
+    ],
+    "note": "沿路吃光点让身体变长，再用走位封住其他小蛇的前进路线。"
   },
   {
     "title": "地铁跑酷",
     "image": 59,
-    "category": "休闲"
+    "category": "休闲",
+    "alias": "Subway Surfers 地铁跑酷",
+    "tags": [
+      "跑酷",
+      "手游",
+      "反应"
+    ],
+    "note": "在三条铁轨之间变道，跳过路障，踩着滑板穿过列车。"
   },
   {
     "title": "神庙逃亡",
     "image": 60,
-    "category": "休闲"
+    "category": "休闲",
+    "alias": "Temple Run",
+    "tags": [
+      "跑酷",
+      "手游",
+      "反应"
+    ],
+    "note": "在遗迹小路上转弯、跳跃和滑行，不给身后的追兵追上来的机会。"
   },
   {
     "title": "开心消消乐",
     "image": 61,
-    "category": "休闲"
+    "category": "休闲",
+    "alias": "开心消消乐 消消乐",
+    "tags": [
+      "三消",
+      "解谜",
+      "手游"
+    ],
+    "note": "交换相邻的小动物，利用连锁消除，在有限步数里完成关卡目标。"
   },
   {
     "title": "保卫萝卜",
     "image": 62,
-    "category": "休闲"
+    "category": "休闲",
+    "alias": "Carrot Fantasy 保卫萝卜",
+    "tags": [
+      "塔防",
+      "策略",
+      "休闲"
+    ],
+    "note": "沿怪物的行进路线摆放炮塔，清掉障碍物，守住终点的萝卜。"
   },
   {
     "title": "水果忍者",
     "image": 63,
-    "category": "休闲"
+    "category": "休闲",
+    "alias": "Fruit Ninja",
+    "tags": [
+      "手势",
+      "反应",
+      "手游"
+    ],
+    "note": "看准抛起的水果，一刀划过多个目标，同时避开炸弹。"
   },
   {
     "title": "愤怒的小鸟",
     "image": 64,
-    "category": "休闲"
+    "category": "休闲",
+    "alias": "Angry Birds",
+    "tags": [
+      "物理",
+      "解谜",
+      "弹射"
+    ],
+    "note": "拉开弹弓，瞄准支撑点，借建筑倒塌的连锁反应解决关卡。"
   },
   {
     "title": "会说话的汤姆猫",
     "image": 65,
-    "category": "休闲"
+    "category": "休闲",
+    "alias": "Talking Tom 汤姆猫",
+    "tags": [
+      "互动",
+      "养成",
+      "手游"
+    ],
+    "note": "对着汤姆猫说句话，再听它用变调的声音把原话学一遍。"
   },
   {
     "title": "天天酷跑",
     "image": 66,
-    "category": "休闲"
+    "category": "休闲",
+    "alias": "天天酷跑",
+    "tags": [
+      "跑酷",
+      "横版",
+      "手游"
+    ],
+    "note": "骑上坐骑一路向前，在跳跃和下滑之间躲开障碍，收集沿路的金币。"
   },
   {
     "title": "赛尔号",
     "image": 67,
-    "category": "童年"
+    "category": "童年",
+    "alias": "赛尔号 SEER",
+    "tags": [
+      "精灵",
+      "收集",
+      "页游"
+    ],
+    "note": "乘着赛尔号探索星球，捕捉和培养精灵，按属性安排出战阵容。"
   },
   {
     "title": "洛克王国",
     "image": 68,
-    "category": "童年"
+    "category": "童年",
+    "alias": "洛克王国 Roco Kingdom",
+    "tags": [
+      "宠物",
+      "收集",
+      "页游"
+    ],
+    "note": "在魔法王国探索场景、捕捉宠物，带着培养好的伙伴参加对战。"
   },
   {
     "title": "摩尔庄园",
     "image": 69,
-    "category": "童年"
+    "category": "童年",
+    "alias": "摩尔庄园",
+    "tags": [
+      "经营",
+      "社交",
+      "页游"
+    ],
+    "note": "穿上喜欢的装扮，照顾拉姆，去好友的庄园串串门。"
   },
   {
     "title": "奥比岛",
     "image": 70,
-    "category": "童年"
+    "category": "童年",
+    "alias": "奥比岛",
+    "tags": [
+      "装扮",
+      "社交",
+      "页游"
+    ],
+    "note": "给小屋换套家具，搭配自己的造型，再去岛上的各个场景找朋友。"
   },
   {
     "title": "奥拉星",
     "image": 71,
-    "category": "童年"
+    "category": "童年",
+    "alias": "奥拉星",
+    "tags": [
+      "收集",
+      "回合制",
+      "页游"
+    ],
+    "note": "和亚比一起探索星球，通过培养与进化，准备下一场对战。"
   },
   {
     "title": "造梦西游",
     "image": 72,
-    "category": "童年"
+    "category": "童年",
+    "alias": "造梦西游",
+    "tags": [
+      "横版动作",
+      "闯关",
+      "页游"
+    ],
+    "note": "选一位取经人出发，穿过层层关卡，挑战妖王，收集装备。"
   },
   {
     "title": "奥奇传说",
     "image": 73,
-    "category": "童年"
+    "category": "童年",
+    "alias": "奥奇传说",
+    "tags": [
+      "精灵",
+      "阵容搭配",
+      "页游"
+    ],
+    "note": "收集不同能力的精灵，调整阵型和出手顺序，迎接下一场挑战。"
   },
   {
     "title": "弹弹堂",
     "image": 74,
-    "category": "童年"
+    "category": "童年",
+    "alias": "弹弹堂 DDTank",
+    "tags": [
+      "弹射",
+      "回合制",
+      "页游"
+    ],
+    "note": "读风向、调角度、控制力度。地形被打出缺口，下一发就要重新瞄准。"
   },
   {
     "title": "QQ农场",
     "image": 75,
-    "category": "童年"
+    "category": "童年",
+    "alias": "QQ农场",
+    "tags": [
+      "经营",
+      "社交",
+      "种植"
+    ],
+    "note": "翻地、播种、收菜，等作物成熟的空当，还能去好友的农场看看。"
   },
   {
     "title": "QQ牧场",
     "image": 76,
-    "category": "童年"
+    "category": "童年",
+    "alias": "QQ牧场",
+    "tags": [
+      "经营",
+      "社交",
+      "养成"
+    ],
+    "note": "给牧场里的动物添上饲料，等它们长大，收获农副产品。"
   },
   {
     "title": "QQ餐厅",
     "image": 77,
-    "category": "童年"
+    "category": "童年",
+    "alias": "QQ餐厅",
+    "tags": [
+      "经营",
+      "社交",
+      "模拟"
+    ],
+    "note": "安排桌椅、准备食材、经营餐厅，再把赚来的金币用来扩建店面。"
   },
   {
     "title": "QQ宠物",
     "image": 78,
-    "category": "童年"
+    "category": "童年",
+    "alias": "QQ宠物 Q宠",
+    "tags": [
+      "宠物",
+      "养成",
+      "互动"
+    ],
+    "note": "给桌面上的小企鹅喂食、洗澡，安排学习和娱乐，陪它一点点长大。"
   },
   {
     "title": "黄金矿工",
     "image": 79,
-    "category": "童年"
+    "category": "童年",
+    "alias": "Gold Miner 黄金矿工",
+    "tags": [
+      "街机",
+      "反应",
+      "休闲"
+    ],
+    "note": "等吊钩摆到合适角度再出手，赶在时间耗尽前抓够目标金额。"
   },
   {
     "title": "超级玛丽",
     "image": 80,
-    "category": "童年"
+    "category": "童年",
+    "alias": "Super Mario Bros 超级马里奥 超级玛丽",
+    "tags": [
+      "平台跳跃",
+      "闯关",
+      "横版"
+    ],
+    "note": "跳过水管和沟壑，顶开问号砖块，跑到关卡尽头。"
   },
   {
     "title": "坦克大战",
     "image": 81,
-    "category": "童年"
+    "category": "童年",
+    "alias": "Battle City 坦克大战",
+    "tags": [
+      "射击",
+      "守卫基地",
+      "合作"
+    ],
+    "note": "开着坦克在砖墙间穿行，寻找射击角度，同时守住身后的基地。"
   }
 ]

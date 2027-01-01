@@ -26,6 +26,9 @@ def data(name):
 
 def icon(name):
     lines = {
+        'star':'<path stroke="none" fill="currentColor" d="m12 1 3.25 7 7.75 1-5.65 5.39 1.4 7.61L12 18.3 5.25 22l1.4-7.61L1 9l7.75-1Z"/>',
+        'dice':'<rect width="16" height="16" x="4" y="4" rx="4" transform="rotate(-12 12 12)"/><path stroke-width="3" d="M7.5 9h.01M16.5 15h.01M12 12h.01"/>',
+        'chain':'<path d="M10 14a4 4 0 0 0 5.7 0l4-4a4 4 0 1 0-5.7-5.7l-2 2M14 10a4 4 0 0 0-5.7 0l-4 4a4 4 0 1 0 5.7 5.7l2-2"/>',
         "search":'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
         "arrow":'<path d="M4 12h16m-7-7 7 7-7 7"/>',
         "out":'<path d="M5 19 19 5M6 5h13v13"/>',
@@ -73,7 +76,7 @@ def page(key, title, description, body, *, active=None, script="", image="assets
     # A visit opens usable content immediately, without a fetch of each JSON file.
     inline=''
     for bundle in {'blog':['topics','articles'],'movies':['cinema'],'games':['games'],'projects':['portfolio']}.get(key,[]):
-        payload=json.dumps(data(bundle),ensure_ascii=False,separators=(',',':')).replace('<',r'<')
+        payload=json.dumps(data(bundle),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
         inline+=f'<script type="application/json" id="data-{bundle}">{payload}</script>'
     if key in ('movies','games'):
         head=preload(key)+f'<script src="assets/media.js?v={VERSION}" defer></script>'+head
@@ -95,6 +98,8 @@ def page(key, title, description, body, *, active=None, script="", image="assets
             sections.append('assets/media.js')
         for path in ('assets/site.css','writing.css' if key=='blog' else 'archive.css'):
             css=read(path).replace('url(space.woff)','url(assets/space.woff)')
+            if key=='games' and path=='archive.css':
+                css+='\n'+read('assets/arcade.css')
             html=html.replace(f'<link rel="stylesheet" href="{path}?v={VERSION}">','<style>'+css+'</style>')
         for path in sections+[script]:
             html=html.replace(f'<script src="{path}?v={VERSION}" defer></script>','')
@@ -244,15 +249,40 @@ def sheet(kind,k,title):
     return f'<div class="sheet {"game-art" if game else "poster"}" data-pack="{pack}" data-back="{backup}" style="{style}" aria-hidden="true"><span>{esc(title)}</span></div>'
 
 
+def game_page():
+    features=sorted((g for g in GAMES if g.get('featured')),key=lambda g:not g.get('best'))
+    regular=[g for g in GAMES if g.get('regular')]
+    first=features[0]
+    groups=[g['category'] for g in GAMES]
+    short={'策略与棋类':'策略棋类','竞速与节奏':'竞速节奏','冒险与角色扮演':'冒险角色'}
+    genres=''.join(f'<option value="{esc(s)}">{esc(short.get(s,s))}</option>' for s in dict.fromkeys(groups))
+    def card(g,rail=False):
+        k=g['image']
+        name=esc(g['title'])
+        art=sheet('game',k,g['title'])
+        if rail:
+            return f'<a class="frequent" data-id="{k}" href="public/{k}.jpg">{art}<b>{name}</b></a>'
+        ribbon='个人最佳' if g.get('best') else '神作' if g.get('featured') else '常玩' if g.get('regular') else ''
+        chip=f'<small class="rank">{ribbon}</small>' if ribbon else ''
+        return f'''<a class="tile" data-id="{k}" href="public/{k}.jpg">
+{art}<div class="tile-copy"><div><b>{name}</b>{chip}</div><small>{esc(" · ".join(g["tags"][:2]))}</small></div></a>'''
+    def peek(g):
+        return embedded(f"thumbs/arcade-{g['image']}-sm.jpg") if g!=first else ''
+    choices=''.join(f'''<button class="featured-choice" data-preview="{peek(g)}" aria-pressed="{'true' if i==0 else 'false'}" aria-label="精选游戏 {i+1}，{esc(g["title"])}">{sheet("game",g["image"],g["title"])}</button>''' for i,g in enumerate(features))
+    # Do not immediately repeat all the covers in the two rows above.
+    ordered=sorted(GAMES,key=lambda g:bool(g.get('regular') or g.get('featured')))
+    heading=esc(first['title'])
+    if first.get('best') and heading.endswith('2'):
+        heading=heading[:-1]+'<em>2</em>'
+    page('games','游戏墙 · 李思涵','从泰坦陨落 2 到童年页游，按类型和玩法浏览游戏收藏，看看常玩的六款。',
+         template('games',game_img=first['featured'],edition=first['en'],note=esc(first['note']),game_name=heading,
+                  preview=embedded('thumbs/arcade-sm.jpg'),featured=choices,genres=genres,n_regular=len(regular),
+                  n_best=len(features),n_classics=groups.count('童年'),regulars=''.join(card(g,True) for g in regular),
+                  all_games='\n'.join(map(card,ordered)),**COUNTS),script='assets/games.js',image=first['featured'])
+
+
 def archives():
-    original=next(g for g in GAMES if g.get('featured'))
-    genres=''.join(f'<option>{esc(s)}</option>' for s in dict.fromkeys(g["category"] for g in GAMES))
-    games='\n'.join(f'''<a class="tile" data-genre="{esc(g['category'])}" data-id="{g['image']}" href="public/{g['image']}.jpg">
-{sheet("game",g["image"],g["title"])}<b>{esc(g['title'])}</b></a>''' for g in GAMES)
-    page('games','游戏墙 · 李思涵','搜索游戏收藏，浏览泰坦陨落 2、永劫无间与守望先锋等游戏。',
-         template('games',slide_count=f"{sum(bool(g.get('featured')) for g in GAMES):02d}",game_img=original['featured'],
-                  game_name=esc(original['title']),preview=embedded('thumbs/arcade-sm.jpg'),all_games=games,genres=genres,**COUNTS),
-         script='assets/games.js',image=original['featured'])
+    game_page()
     first=''.join(f'''<div class="movie"><a href="https://movie.douban.com/subject/{uid}/" target="_blank" rel="noopener noreferrer" title="{esc(t)} · 豆瓣详情">{sheet("film",k,t)}<b>{esc(t)}</b><small>{y or "年份未收录"}　↗</small></a></div>''' for uid,t,y,k in MOVIES[:24])
     page('movies','电影放映室 · 李思涵','按片名与年代浏览电影和剧集，随机重温或收藏到浏览器的本地片单。',
          template('movies',first=first,preview=embedded('thumbs/cinema-sm.jpg'),**COUNTS),script='catalog.js',image='posters/shawshank.jpg')
@@ -271,7 +301,13 @@ def check_data():
         date.fromisoformat(a['date'])
         ET.parse(ROOT/f"covers/{a.get('art',a['cover'])}.svg")
     assert len({g['image'] for g in GAMES})==len(GAMES)
+    assert sum(bool(g.get('best')) for g in GAMES)==1
+    assert all(g.get('featured') for g in GAMES if g.get('best'))
     for g in GAMES:
+        assert g['note'] and g['tags'] and g['alias'] and isinstance(g['image'],int)
+        assert len(g['tags'])==len(set(g['tags']))
+        if g.get('featured'):
+            assert g.get('en')
         assert (ROOT/f"public/{g['image']}.jpg").is_file(), g["title"]
         assert (ROOT/f"thumbs/game-{g['image']//8}.jpg").is_file()
         if g.get("featured"):

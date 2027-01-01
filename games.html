@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>游戏墙 · 李思涵</title>
-<meta name="description" content="搜索游戏收藏，浏览泰坦陨落 2、永劫无间与守望先锋等游戏。">
+<meta name="description" content="从泰坦陨落 2 到童年页游，按类型和玩法浏览游戏收藏，看看常玩的六款。">
 <meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="https://li-si-han.github.io/games.html">
 <link rel="icon" href="assets/mark.svg?v=r11">
 <meta property="og:title" content="游戏墙 · 李思涵">
-<meta property="og:description" content="搜索游戏收藏，浏览泰坦陨落 2、永劫无间与守望先锋等游戏。">
+<meta property="og:description" content="从泰坦陨落 2 到童年页游，按类型和玩法浏览游戏收藏，看看常玩的六款。">
 <meta property="og:url" content="https://li-si-han.github.io/games.html">
 <meta property="og:image" content="https://li-si-han.github.io/public/hero.jpg">
 <script>
@@ -263,6 +263,223 @@ textarea{width:100%;resize:vertical;min-height:90px}
  .random-item+div{gap:8px}
 }
 @media(max-width:365px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}.line{gap:8px}.line button{padding:9px}}
+
+/* Wide key art and unobtrusive, manual selection. Keep space for the subject. */
+.arcade,.games #game-view{--gold:#ffbe54;--edge:7px}
+.spotlight{position:relative;isolation:isolate;background:#091422;color:#fff;overflow:hidden;touch-action:pan-y pinch-zoom}
+.feature-art,.feature-art:after,.feature-art img{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+.feature-art{max-width:2050px;margin:auto;z-index:-1}
+.feature-art img{object-fit:cover;object-position:50% 44%}
+.feature-art:after{content:"";background:linear-gradient(90deg,#060f1cf2,#091523bb 24%,#07152625 49%,transparent 75%),linear-gradient(0deg,#050e1cdf,transparent 37%)}
+.spotlight[data-slide="1"] .feature-art:after,.spotlight[data-slide="2"] .feature-art:after{background:linear-gradient(90deg,#060f1cf5,#091325d6 23%,#09132526 60%,transparent 88%),linear-gradient(0deg,#050e1ce0,transparent 44%)}
+.feature-wrap{min-height:clamp(370px,31.4vw,526px);display:flex;flex-direction:column;justify-content:center;align-items:start;position:relative;padding:44px 0 50px}
+.feature-kicker,.feature-actions,.hero-detail,.go-games,.featured-covers,.games-head,.games-head h2,.rail-nav,.shelf-tools,.shelf-options,.shuffle-game,.game-meta,#share-game,.game-step,.game-step button,.filter-report,.tag-buttons{display:flex;align-items:center}
+.feature-kicker{gap:8px;font-size:14px;color:var(--gold)}
+.feature-kicker .ico{width:17px;height:17px}
+.feature-kicker strong{letter-spacing:.08em}
+.feature-kicker span{font:600 13px/1.1 var(--mono);letter-spacing:.16em;margin-left:7px;border-left:1px solid #fff8;padding-left:16px;color:#f4f5f7}
+.feature-text{filter:drop-shadow(0 1px 2px #050f1d70)}
+.feature-text h1{font-size:clamp(59px,5.65vw,98px);line-height:1.18;letter-spacing:-.047em;font-weight:850;margin:12px 0 17px -.04em;white-space:nowrap}
+.feature-text h1 em{font:700 1.13em/.88 var(--font);color:var(--gold);display:inline-block;transform:skewX(-9deg);margin-left:.075em}
+.feature-text p{text-wrap:balance;color:#edf1f6;font-size:clamp(15px,1.17vw,18px);max-width:min(24em,38vw);line-height:1.75;min-height:3.5em;text-shadow:0 1px 6px #030813}
+.feature-actions{margin-top:23px;gap:27px}
+.hero-detail,.go-games{gap:14px;min-height:45px;font-weight:650;font-size:15px}
+.hero-detail{background:var(--gold);color:#131a23;padding:11px 20px;border-radius:5px}
+.hero-detail:hover{background:#ffcf80;color:#071427}
+.go-games{font-size:14px;gap:8px}
+.go-games .ico{transform:rotate(90deg)}
+.go-games:hover{color:var(--gold)}
+.spotlight :focus-visible{outline-color:#fff}
+.spotlight .carousel{position:absolute;right:0;bottom:30px;gap:12px;margin:0}
+.featured-covers{gap:10px}
+.spotlight .carousel button{position:relative;display:flex;padding:0;align-items:center;justify-content:center;color:white;flex:none}
+.spotlight .carousel .turn{border-color:#fff6;background:#030e1e80;width:38px;height:38px;font-size:15px}
+.spotlight .turn:hover{background:#fff;color:#102034}
+.turn:first-child .ico,.rail-nav button:first-child .ico,#prev .ico{transform:rotate(180deg)}
+.spotlight .carousel .featured-choice{width:clamp(96px,8.2vw,130px);height:auto;aspect-ratio:2/1;border-radius:5px;border:1px solid #fff5;background:#091122;transition:transform .18s}
+.featured-choice .game-art{height:100%;width:100%;margin:0;border-radius:4px;opacity:.72}
+.featured-choice:is([aria-pressed=true],:hover) .sheet{opacity:1}
+.spotlight .carousel .featured-choice[aria-pressed=true]{border-color:transparent;box-shadow:0 0 0 2px var(--gold),0 0 0 4px #03101f90}
+.featured-choice:hover{transform:translateY(-3px)}
+/* Six regulars. Use one snap-scrolling strip when all six no longer fit. */
+.regulars{padding:31px 0 32px;border-bottom:1px solid var(--line)}
+.games-head,.shelf-tools,.filter-report,.game-meta,.game-step{justify-content:space-between}
+.games-head{gap:15px;margin-bottom:18px}
+.games-head h2{font-size:clamp(21px,1.72vw,27px);gap:11px}
+.games-head h2>.ico{width:1.17em;height:1.17em;color:var(--signal)}
+.rail-nav{display:none;gap:8px}
+.rail-nav button{width:37px;height:37px;border:1px solid var(--line);border-radius:50%}
+.rail-nav button:disabled{opacity:.38}
+.frequent-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.2vw,19px)}
+.frequent,.games .tile{display:block;min-width:0;line-height:1.42}
+.frequent .sheet,.games .tile .sheet{border-radius:var(--edge);margin-bottom:10px}
+.frequent b{font-size:15px;font-weight:620}
+.frequent .sheet,.games .tile .sheet{transition:transform .2s,box-shadow .2s}
+@media(hover:hover){
+ .frequent:hover .sheet,.games .tile:hover .sheet{transform:translateY(-4px);box-shadow:0 9px 18px -8px #071f4050}
+}
+.arcade :is(.tile,.frequent):focus-visible{border-radius:6px}
+.arcade #collection{padding-top:28px;scroll-margin-top:-9px}
+.library-head h2{font-size:clamp(25px,2.1vw,32px);gap:16px}
+.library-head small{color:var(--muted);font-size:14px;letter-spacing:0;font-weight:460}
+.shuffle-game{font-weight:600;font-size:14px;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);min-height:42px}
+.shuffle-game .ico{height:20px;width:20px}
+.shuffle-game:hover:not(:disabled){color:var(--brand);border-color:var(--brand)}
+.shelf-tools{position:sticky;top:var(--height);z-index:4;padding:9px 0 11px;background:var(--bg);border-bottom:1px solid var(--line);gap:14px;box-shadow:0 -1px var(--bg)}
+.shelf-tools .switches{gap:clamp(18px,2.2vw,36px);width:auto;flex:none}
+.shelf-tools .switches button{font-size:15px;white-space:nowrap;position:relative;min-height:41px;color:var(--muted);padding:7px 0}
+.shelf-tools .switches button:hover{color:var(--brand)}
+.shelf-tools .switches span{font:13px var(--mono);margin-left:3px}
+.shelf-tools .switches [aria-pressed=true]{box-shadow:none;color:var(--ink)}
+.shelf-tools .switches [aria-pressed=true]:after{content:"";position:absolute;bottom:-12px;border-bottom:3px solid var(--signal);inset-inline:0}
+.shelf-options{gap:10px;min-width:0}
+.shelf-options .field{width:min(25vw,330px);min-width:0;border-radius:6px}
+.shelf-options #search{font-size:15px}
+.shelf-options #genre{max-width:165px;border-radius:6px}
+.shelf-options #layout{border:1px solid var(--line);border-radius:6px;width:44px;height:44px;background:var(--paper)}
+#layout[aria-pressed=false] .i-grid,#layout[aria-pressed=true] .i-list{display:none}
+.filter-report{min-height:22px;color:var(--muted);font-size:14px}
+.filter-report:has(button:not([hidden])){padding:6px 0}
+.arcade .game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:29px 20px}
+.tile-copy{min-width:0}
+.tile-copy>div{display:flex;gap:9px;align-items:center}
+.tile-copy b{font-size:16px;font-weight:640}
+.tile-copy small{display:block;margin-top:5px;font-size:13px}
+.tile-copy .rank{margin:0;flex:none;font-size:11px;background:var(--tint);color:var(--brand);padding:2px 6px;border-radius:3px}
+.game-grid.list-view{display:block}
+.list-view .tile{display:flex;align-items:center;gap:22px;padding:13px 0;border-bottom:1px solid var(--line)}
+.games .list-view .tile .sheet{margin:0;width:136px;flex:none}
+.list-view .tile-copy{width:35%}
+.list-view .tile-note{font-size:14px;margin-left:auto;flex:1;color:var(--muted);line-height:1.7}
+.game-grid:not(.list-view) .tile-note{display:none}
+#no-games{padding:35px 0;text-align:center}
+#no-games .tag-buttons{justify-content:center}
+.wall-top{position:fixed;bottom:24px;right:2vw;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;z-index:5;box-shadow:0 5px 20px #07102726;background:var(--ink);color:var(--bg)}
+.wall-top:hover{background:var(--brand);color:var(--bg)}
+.wall-top .ico{transform:rotate(-90deg)}
+/* Detail view keeps a local preview under the full cover. */
+.games #game-view{padding:0;width:min(94vw,652px);border:0;border-radius:14px;max-height:92dvh;overscroll-behavior:contain}
+.games #game-view::backdrop{background:#051020bf;backdrop-filter:blur(7px)}
+.game-shot{position:relative;isolation:isolate;aspect-ratio:460/215;overflow:hidden;touch-action:pan-y pinch-zoom;background:#111e33}
+.game-shot #game-preview,.game-shot img,.games .game-shot .sheet{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.games #game-view .game-shot img,.games .game-shot .sheet{border-radius:0}
+.game-shot img{object-fit:cover;pointer-events:none}
+.game-shot .close{position:absolute;top:14px;right:14px;background:#061323de;border:1px solid #ffffff73;color:#fff}
+.game-shot .close:hover{background:#061323}
+.game-shot .close:focus-visible{outline-color:white}
+.game-body{padding:16px 26px 11px}
+.game-meta,#share-game,.game-related small{font-size:14px;color:var(--muted)}
+#share-game{gap:7px;min-height:38px;color:var(--brand)}
+.game-body h2{font-size:clamp(24px,3vw,32px);margin:2px 0 10px}
+.game-body p{font-size:16px;min-height:3.7em;color:var(--ink)}
+.game-related{margin:14px 0 23px}
+.tag-buttons{gap:8px;margin-top:8px;flex-wrap:wrap}
+.tag-buttons button{font-size:14px;background:var(--tint);color:var(--brand);padding:8px 13px;border-radius:5px;min-height:38px}
+.tag-buttons button:hover{box-shadow:inset 0 0 0 1px}
+.game-step{padding-top:8px;border-top:1px solid var(--line)}
+.game-step button{min-height:45px;gap:9px;font-size:15px;font-weight:550}
+#counter{font:13px var(--mono);color:var(--muted)}
+#share-status:not(:empty){font-size:13px;overflow-wrap:anywhere;user-select:all;padding:8px 0;color:var(--brand)}
+@media(min-width:2050px){.feature-art{mask-image:linear-gradient(90deg,transparent,black 16%,black 84%,transparent)}}
+@media(max-width:1100px){
+ .feature-wrap{min-height:355px;padding:35px 0 43px}
+ .feature-text h1{font-size:53px}
+ .feature-text p{max-width:37vw}
+ .spotlight .carousel{gap:9px;bottom:26px}
+ .spotlight .carousel .featured-choice{width:78px}
+ .spotlight .carousel .turn{width:34px;height:34px}
+ .arcade .game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 16px}
+ .shelf-options #genre{max-width:140px}
+ .shelf-tools .switches{gap:16px}
+ .shelf-options .field{padding:0 11px}
+}
+@media(max-width:940px){
+ .rail-nav{display:flex}
+ .frequent-list{display:flex;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;scrollbar-width:none;padding:5px 4px;margin:-5px -4px}
+ .frequent-list::-webkit-scrollbar{display:none}
+ .frequent{flex:0 0 min(31%,192px);scroll-snap-align:start}
+ .shelf-tools{display:flex;flex-direction:column-reverse;gap:5px}
+ .shelf-options,.shelf-tools .switches{width:100%}
+ .shelf-tools .switches{gap:clamp(22px,5vw,42px)}
+ .shelf-options #genre{max-width:178px}
+ .feature-text p{max-width:40vw;font-size:14px}
+}
+@media(max-width:740px){
+ .feature-wrap{min-height:clamp(397px,78vw,475px);justify-content:end;padding:43vw 0 24px}
+ .feature-art img{height:72%;object-position:53% center}
+ .spotlight .feature-art:after,.spotlight[data-slide] .feature-art:after{background:linear-gradient(0deg,#081421 27%,#081421a8 45%,#07132108 76%)}
+ .feature-text h1{font-size:clamp(40px,9.7vw,57px);margin:7px 0 10px}
+ .feature-text p{max-width:27em;font-size:14px;line-height:1.6;min-height:3.2em}
+ .feature-kicker{font-size:12px;gap:6px}
+ .feature-kicker .ico{width:15px}
+ .feature-kicker span{font-size:11px;letter-spacing:.1em;margin-left:4px;padding-left:10px}
+ .feature-actions{margin-top:18px;gap:19px}
+ .hero-detail{min-height:42px;font-size:14px;gap:9px;padding:8px 15px}
+ .go-games{font-size:13px;min-height:42px}
+ .spotlight .carousel{top:13px;bottom:auto;right:-2px;gap:7px;padding:3px;border-radius:6px;background:#09101dad}
+ .spotlight .carousel .turn{border:0;background:transparent;width:32px;height:32px;border-radius:4px}
+ .spotlight .carousel .turn:hover{color:var(--gold)}
+ .featured-covers{gap:2px}
+ .spotlight .carousel .featured-choice{width:22px;height:30px;border:0;background:transparent;aspect-ratio:auto}
+ .spotlight .carousel .featured-choice[aria-pressed=true]{box-shadow:none}
+ .featured-choice .sheet{display:none}
+ .featured-choice:after{content:"";width:15px;height:3px;background:#ffffff80}
+ .featured-choice[aria-pressed=true]:after{background:var(--gold)}
+ .featured-choice:hover{transform:none}
+ .regulars{padding:19px 0 22px}
+ .games-head{margin-bottom:13px;gap:8px}
+ .games-head h2{font-size:20px;gap:8px}
+ .frequent{flex-basis:42%}
+ .frequent-list{gap:12px}
+ .frequent .sheet,.games .tile .sheet{margin-bottom:7px}
+ .arcade #collection{padding-top:21px}
+ .library-head h2{font-size:23px;gap:11px}
+ .library-head small{font-size:12px}
+ .shuffle-game{font-size:13px;min-height:38px;padding:7px 10px;gap:6px}
+ .shuffle-game .ico{width:17px;height:17px}
+ .shelf-options{gap:7px}
+ .shelf-options .field{gap:6px;padding:0 9px;flex:1 1 0;width:auto}
+ .shelf-options #search{font-size:16px}
+ .shelf-options #search::placeholder{font-size:14px}
+ .shelf-options #genre{width:102px;flex:none;font-size:14px;padding-inline:8px 1px}
+ .shelf-tools{padding:7px 0 4px;gap:6px}
+ .shelf-tools .switches{justify-content:space-between;gap:6px}
+ .shelf-tools .switches button{font-size:14px;min-height:38px}
+ .shelf-tools .switches span{font-size:12px;margin-left:2px}
+ .shelf-tools .switches [aria-pressed=true]:after{bottom:-5px}
+ .arcade .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ .tile-copy b,.frequent b{font-size:14px}
+ .tile-copy small{margin-top:3px;font-size:12px}
+ .tile-copy>div{gap:5px;flex-wrap:wrap}
+ .games .list-view .tile .sheet{width:31%;margin-bottom:0}
+ .list-view .tile{gap:13px;padding:10px 0}
+ .list-view .tile-copy{width:auto}
+ .list-view .tile-note{display:none}
+ .filter-report{min-height:16px}
+ .wall-top{right:14px;bottom:18px}
+ .game-body{padding:10px 17px 7px}
+ .game-meta,#share-game,.game-related small{font-size:13px}
+ .game-body p{font-size:15px;min-height:0}
+ .game-related{margin:15px 0 18px}
+ .tag-buttons{gap:6px}
+ .tag-buttons button{font-size:13px;padding:7px 11px}
+}
+@media(max-width:374px){
+ .shelf-options #genre{width:90px;font-size:13px}
+ .shelf-options .field{padding:0 6px}
+ .shelf-options #search::placeholder{font-size:12px}
+ .shelf-tools .switches button{font-size:13px}
+ .shelf-tools .switches span{font-size:11px}
+ .game-meta{font-size:12px}
+ .feature-text h1{font-size:37px}
+ .shelf-options .field .ico{display:none}
+}
+@media(max-height:570px) and (orientation:landscape){
+ .shelf-tools{position:static}
+ .games #game-view{width:min(560px,92vw)}
+ .game-shot{aspect-ratio:3.6/1}
+ .game-shot img{object-position:50% 40%}
+}
 </style>
 <noscript><style>.interactive{display:none!important}</style></noscript>
 
@@ -281,193 +498,250 @@ textarea{width:100%;resize:vertical;min-height:90px}
   </div>
  </div>
 </header>
-<main id="content" tabindex="-1"><div class="wrap archive">
- <section class="banner" id="arcade">
-  <img class="hero-art soft-art" src="data:image/jpeg;base64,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" alt="">
-  <img id="cover" class="hero-art full-art" src="thumbs/arcade.jpg" data-back="public/hero.jpg" fetchpriority="high" alt="">
-  <div class="bill"><span class="eyebrow">GAME WALL　 /　 个人精选</span>
-  <h1 aria-live="polite">泰坦陨落2</h1>
-  <div class="carousel interactive"><button aria-label="上一个游戏">←</button><span id="slide">01 / 03</span><button aria-label="下一个游戏">→</button></div></div>
- </section>
- <section id="collection">
-  <div class="archive-head"><h2>游戏墙</h2><span class="muted">82 款游戏与系列</span></div>
-  <div class="toolbar interactive">
-   <div class="switches"><button aria-pressed="true">全部</button><button aria-pressed="false">神作</button><button aria-pressed="false">常玩</button></div>
-   <label class="field"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="搜索游戏" aria-label="搜索游戏"></label>
-   <select id="genre" aria-label="游戏类型"><option value="">全部类型</option><option>射击</option><option>动作</option><option>策略与棋类</option><option>冒险与角色扮演</option><option>竞技</option><option>竞速与节奏</option><option>休闲</option><option>童年</option></select>
+<main id="content" tabindex="-1"><div class="arcade">
+ <section id="arcade" class="spotlight" aria-label="三款精选游戏" aria-roledescription="轮播">
+  <div class="feature-art">
+   <img class="hero-art soft-art" src="data:image/jpeg;base64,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" alt="">
+   <picture>
+    <source media="(max-width: 740px)" srcset="thumbs/arcade-mobile.jpg">
+    <img id="cover" class="hero-art full-art" src="thumbs/arcade.jpg" data-back="public/hero.jpg" fetchpriority="high" alt="">
+   </picture>
   </div>
-  <div class="image-warning" role="status" hidden>部分封面暂未载入 <button class="reset" id="retry-art">重试图片</button></div>
-  <div class="result-line"><span id="count" role="status"></span><button class="reset" id="reset" hidden>重置筛选</button></div>
-  <div class="game-grid"><a class="tile" data-genre="射击" data-id="0" href="public/0.jpg">
-<div class="sheet game-art" data-pack="game-0" data-back="public/0.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>泰坦陨落2</span></div><b>泰坦陨落2</b></a>
-<a class="tile" data-genre="动作" data-id="1" href="public/1.jpg">
-<div class="sheet game-art" data-pack="game-0" data-back="public/1.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>永劫无间</span></div><b>永劫无间</b></a>
-<a class="tile" data-genre="射击" data-id="2" href="public/2.jpg">
-<div class="sheet game-art" data-pack="game-0" data-back="public/2.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>守望先锋</span></div><b>守望先锋</b></a>
-<a class="tile" data-genre="射击" data-id="3" href="public/3.jpg">
-<div class="sheet game-art" data-pack="game-0" data-back="public/3.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>Apex英雄</span></div><b>Apex英雄</b></a>
-<a class="tile" data-genre="射击" data-id="4" href="public/4.jpg">
-<div class="sheet game-art" data-pack="game-0" data-back="public/4.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>三角洲行动</span></div><b>三角洲行动</b></a>
-<a class="tile" data-genre="动作" data-id="5" href="public/5.jpg">
-<div class="sheet game-art" data-pack="game-0" data-back="public/5.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>绝区零</span></div><b>绝区零</b></a>
-<a class="tile" data-genre="策略与棋类" data-id="6" href="public/6.jpg">
-<div class="sheet game-art" data-pack="game-0" data-back="public/6.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>炉石传说</span></div><b>炉石传说</b></a>
-<a class="tile" data-genre="策略与棋类" data-id="7" href="public/7.jpg">
-<div class="sheet game-art" data-pack="game-0" data-back="public/7.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>皇室战争</span></div><b>皇室战争</b></a>
-<a class="tile" data-genre="射击" data-id="8" href="public/8.jpg">
-<div class="sheet game-art" data-pack="game-1" data-back="public/8.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>CS2／CSGO</span></div><b>CS2／CSGO</b></a>
-<a class="tile" data-genre="射击" data-id="9" href="public/9.jpg">
-<div class="sheet game-art" data-pack="game-1" data-back="public/9.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>绝地求生</span></div><b>绝地求生</b></a>
-<a class="tile" data-genre="射击" data-id="10" href="public/10.jpg">
-<div class="sheet game-art" data-pack="game-1" data-back="public/10.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>无畏契约</span></div><b>无畏契约</b></a>
-<a class="tile" data-genre="射击" data-id="11" href="public/11.jpg">
-<div class="sheet game-art" data-pack="game-1" data-back="public/11.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>和平精英</span></div><b>和平精英</b></a>
-<a class="tile" data-genre="射击" data-id="12" href="public/12.jpg">
-<div class="sheet game-art" data-pack="game-1" data-back="public/12.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>穿越火线</span></div><b>穿越火线</b></a>
-<a class="tile" data-genre="射击" data-id="13" href="public/13.jpg">
-<div class="sheet game-art" data-pack="game-1" data-back="public/13.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>生死狙击</span></div><b>生死狙击</b></a>
-<a class="tile" data-genre="射击" data-id="14" href="public/14.jpg">
-<div class="sheet game-art" data-pack="game-1" data-back="public/14.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>无主之地3</span></div><b>无主之地3</b></a>
-<a class="tile" data-genre="动作" data-id="15" href="public/15.jpg">
-<div class="sheet game-art" data-pack="game-1" data-back="public/15.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>剑星</span></div><b>剑星</b></a>
-<a class="tile" data-genre="动作" data-id="16" href="public/16.jpg">
-<div class="sheet game-art" data-pack="game-2" data-back="public/16.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>艾尔登法环</span></div><b>艾尔登法环</b></a>
-<a class="tile" data-genre="动作" data-id="17" href="public/17.jpg">
-<div class="sheet game-art" data-pack="game-2" data-back="public/17.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>黑神话：悟空</span></div><b>黑神话：悟空</b></a>
-<a class="tile" data-genre="动作" data-id="18" href="public/18.jpg">
-<div class="sheet game-art" data-pack="game-2" data-back="public/18.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>只狼</span></div><b>只狼</b></a>
-<a class="tile" data-genre="动作" data-id="19" href="public/19.jpg">
-<div class="sheet game-art" data-pack="game-2" data-back="public/19.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>空洞骑士</span></div><b>空洞骑士</b></a>
-<a class="tile" data-genre="动作" data-id="20" href="public/20.jpg">
-<div class="sheet game-art" data-pack="game-2" data-back="public/20.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>尼尔：机械纪元</span></div><b>尼尔：机械纪元</b></a>
-<a class="tile" data-genre="动作" data-id="21" href="public/21.jpg">
-<div class="sheet game-art" data-pack="game-2" data-back="public/21.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>火影忍者手游</span></div><b>火影忍者手游</b></a>
-<a class="tile" data-genre="动作" data-id="22" href="public/22.jpg">
-<div class="sheet game-art" data-pack="game-2" data-back="public/22.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>拳皇</span></div><b>拳皇</b></a>
-<a class="tile" data-genre="动作" data-id="23" href="public/23.jpg">
-<div class="sheet game-art" data-pack="game-2" data-back="public/23.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>合金弹头</span></div><b>合金弹头</b></a>
-<a class="tile" data-genre="动作" data-id="24" href="public/24.jpg">
-<div class="sheet game-art" data-pack="game-3" data-back="public/24.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>魂斗罗</span></div><b>魂斗罗</b></a>
-<a class="tile" data-genre="动作" data-id="25" href="public/25.jpg">
-<div class="sheet game-art" data-pack="game-3" data-back="public/25.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>火柴人联盟</span></div><b>火柴人联盟</b></a>
-<a class="tile" data-genre="冒险与角色扮演" data-id="26" href="public/26.jpg">
-<div class="sheet game-art" data-pack="game-3" data-back="public/26.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>GTA5</span></div><b>GTA5</b></a>
-<a class="tile" data-genre="冒险与角色扮演" data-id="27" href="public/27.jpg">
-<div class="sheet game-art" data-pack="game-3" data-back="public/27.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>赛博朋克2077</span></div><b>赛博朋克2077</b></a>
-<a class="tile" data-genre="冒险与角色扮演" data-id="28" href="public/28.jpg">
-<div class="sheet game-art" data-pack="game-3" data-back="public/28.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>霍格沃茨之遗</span></div><b>霍格沃茨之遗</b></a>
-<a class="tile" data-genre="冒险与角色扮演" data-id="29" href="public/29.jpg">
-<div class="sheet game-art" data-pack="game-3" data-back="public/29.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>我的世界</span></div><b>我的世界</b></a>
-<a class="tile" data-genre="冒险与角色扮演" data-id="30" href="public/30.jpg">
-<div class="sheet game-art" data-pack="game-3" data-back="public/30.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>燕云十六声</span></div><b>燕云十六声</b></a>
-<a class="tile" data-genre="冒险与角色扮演" data-id="31" href="public/31.jpg">
-<div class="sheet game-art" data-pack="game-3" data-back="public/31.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>消逝的光芒2</span></div><b>消逝的光芒2</b></a>
-<a class="tile" data-genre="冒险与角色扮演" data-id="32" href="public/32.jpg">
-<div class="sheet game-art" data-pack="game-4" data-back="public/32.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>原神</span></div><b>原神</b></a>
-<a class="tile" data-genre="冒险与角色扮演" data-id="33" href="public/33.jpg">
-<div class="sheet game-art" data-pack="game-4" data-back="public/33.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>鸣潮</span></div><b>鸣潮</b></a>
-<a class="tile" data-genre="冒险与角色扮演" data-id="34" href="public/34.jpg">
-<div class="sheet game-art" data-pack="game-4" data-back="public/34.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>崩坏：星穹铁道</span></div><b>崩坏：星穹铁道</b></a>
-<a class="tile" data-genre="竞技" data-id="35" href="public/35.jpg">
-<div class="sheet game-art" data-pack="game-4" data-back="public/35.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>英雄联盟</span></div><b>英雄联盟</b></a>
-<a class="tile" data-genre="竞技" data-id="36" href="public/36.jpg">
-<div class="sheet game-art" data-pack="game-4" data-back="public/36.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>英雄联盟手游</span></div><b>英雄联盟手游</b></a>
-<a class="tile" data-genre="竞技" data-id="37" href="public/37.jpg">
-<div class="sheet game-art" data-pack="game-4" data-back="public/37.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>王者荣耀</span></div><b>王者荣耀</b></a>
-<a class="tile" data-genre="竞技" data-id="38" href="public/38.jpg">
-<div class="sheet game-art" data-pack="game-4" data-back="public/38.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>云顶之弈</span></div><b>云顶之弈</b></a>
-<a class="tile" data-genre="竞技" data-id="39" href="public/39.jpg">
-<div class="sheet game-art" data-pack="game-4" data-back="public/39.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>金铲铲之战</span></div><b>金铲铲之战</b></a>
-<a class="tile" data-genre="策略与棋类" data-id="40" href="public/40.jpg">
-<div class="sheet game-art" data-pack="game-5" data-back="public/40.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>钢铁雄心4</span></div><b>钢铁雄心4</b></a>
-<a class="tile" data-genre="策略与棋类" data-id="41" href="public/41.jpg">
-<div class="sheet game-art" data-pack="game-5" data-back="public/41.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>红色警戒</span></div><b>红色警戒</b></a>
-<a class="tile" data-genre="策略与棋类" data-id="42" href="public/42.jpg">
-<div class="sheet game-art" data-pack="game-5" data-back="public/42.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>三国杀</span></div><b>三国杀</b></a>
-<a class="tile" data-genre="策略与棋类" data-id="43" href="public/43.jpg">
-<div class="sheet game-art" data-pack="game-5" data-back="public/43.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>部落冲突</span></div><b>部落冲突</b></a>
-<a class="tile" data-genre="策略与棋类" data-id="44" href="public/44.jpg">
-<div class="sheet game-art" data-pack="game-5" data-back="public/44.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>海岛奇兵</span></div><b>海岛奇兵</b></a>
-<a class="tile" data-genre="策略与棋类" data-id="45" href="public/45.jpg">
-<div class="sheet game-art" data-pack="game-5" data-back="public/45.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>中国象棋</span></div><b>中国象棋</b></a>
-<a class="tile" data-genre="策略与棋类" data-id="46" href="public/46.jpg">
-<div class="sheet game-art" data-pack="game-5" data-back="public/46.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>五子棋</span></div><b>五子棋</b></a>
-<a class="tile" data-genre="策略与棋类" data-id="47" href="public/47.jpg">
-<div class="sheet game-art" data-pack="game-5" data-back="public/47.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>植物大战僵尸</span></div><b>植物大战僵尸</b></a>
-<a class="tile" data-genre="策略与棋类" data-id="48" href="public/48.jpg">
-<div class="sheet game-art" data-pack="game-6" data-back="public/48.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>植物大战僵尸2</span></div><b>植物大战僵尸2</b></a>
-<a class="tile" data-genre="竞速与节奏" data-id="49" href="public/49.jpg">
-<div class="sheet game-art" data-pack="game-6" data-back="public/49.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>极限竞速：地平线4</span></div><b>极限竞速：地平线4</b></a>
-<a class="tile" data-genre="竞速与节奏" data-id="50" href="public/50.jpg">
-<div class="sheet game-art" data-pack="game-6" data-back="public/50.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>极限竞速：地平线5</span></div><b>极限竞速：地平线5</b></a>
-<a class="tile" data-genre="竞速与节奏" data-id="51" href="public/51.jpg">
-<div class="sheet game-art" data-pack="game-6" data-back="public/51.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>QQ飞车</span></div><b>QQ飞车</b></a>
-<a class="tile" data-genre="竞速与节奏" data-id="52" href="public/52.jpg">
-<div class="sheet game-art" data-pack="game-6" data-back="public/52.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>QQ炫舞</span></div><b>QQ炫舞</b></a>
-<a class="tile" data-genre="竞速与节奏" data-id="53" href="public/53.jpg">
-<div class="sheet game-art" data-pack="game-6" data-back="public/53.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>节奏大师</span></div><b>节奏大师</b></a>
-<a class="tile" data-genre="休闲" data-id="54" href="public/54.jpg">
-<div class="sheet game-art" data-pack="game-6" data-back="public/54.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>人类一败涂地</span></div><b>人类一败涂地</b></a>
-<a class="tile" data-genre="休闲" data-id="55" href="public/55.jpg">
-<div class="sheet game-art" data-pack="game-6" data-back="public/55.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>完蛋！我被美女包围了！</span></div><b>完蛋！我被美女包围了！</b></a>
-<a class="tile" data-genre="休闲" data-id="56" href="public/56.jpg">
-<div class="sheet game-art" data-pack="game-7" data-back="public/56.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>蛋仔派对</span></div><b>蛋仔派对</b></a>
-<a class="tile" data-genre="休闲" data-id="57" href="public/57.jpg">
-<div class="sheet game-art" data-pack="game-7" data-back="public/57.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>球球大作战</span></div><b>球球大作战</b></a>
-<a class="tile" data-genre="休闲" data-id="58" href="public/58.jpg">
-<div class="sheet game-art" data-pack="game-7" data-back="public/58.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>贪吃蛇大作战</span></div><b>贪吃蛇大作战</b></a>
-<a class="tile" data-genre="休闲" data-id="59" href="public/59.jpg">
-<div class="sheet game-art" data-pack="game-7" data-back="public/59.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>地铁跑酷</span></div><b>地铁跑酷</b></a>
-<a class="tile" data-genre="休闲" data-id="60" href="public/60.jpg">
-<div class="sheet game-art" data-pack="game-7" data-back="public/60.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>神庙逃亡</span></div><b>神庙逃亡</b></a>
-<a class="tile" data-genre="休闲" data-id="61" href="public/61.jpg">
-<div class="sheet game-art" data-pack="game-7" data-back="public/61.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>开心消消乐</span></div><b>开心消消乐</b></a>
-<a class="tile" data-genre="休闲" data-id="62" href="public/62.jpg">
-<div class="sheet game-art" data-pack="game-7" data-back="public/62.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>保卫萝卜</span></div><b>保卫萝卜</b></a>
-<a class="tile" data-genre="休闲" data-id="63" href="public/63.jpg">
-<div class="sheet game-art" data-pack="game-7" data-back="public/63.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>水果忍者</span></div><b>水果忍者</b></a>
-<a class="tile" data-genre="休闲" data-id="64" href="public/64.jpg">
-<div class="sheet game-art" data-pack="game-8" data-back="public/64.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>愤怒的小鸟</span></div><b>愤怒的小鸟</b></a>
-<a class="tile" data-genre="休闲" data-id="65" href="public/65.jpg">
-<div class="sheet game-art" data-pack="game-8" data-back="public/65.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>会说话的汤姆猫</span></div><b>会说话的汤姆猫</b></a>
-<a class="tile" data-genre="休闲" data-id="66" href="public/66.jpg">
-<div class="sheet game-art" data-pack="game-8" data-back="public/66.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>天天酷跑</span></div><b>天天酷跑</b></a>
-<a class="tile" data-genre="童年" data-id="67" href="public/67.jpg">
-<div class="sheet game-art" data-pack="game-8" data-back="public/67.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>赛尔号</span></div><b>赛尔号</b></a>
-<a class="tile" data-genre="童年" data-id="68" href="public/68.jpg">
-<div class="sheet game-art" data-pack="game-8" data-back="public/68.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>洛克王国</span></div><b>洛克王国</b></a>
-<a class="tile" data-genre="童年" data-id="69" href="public/69.jpg">
-<div class="sheet game-art" data-pack="game-8" data-back="public/69.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>摩尔庄园</span></div><b>摩尔庄园</b></a>
-<a class="tile" data-genre="童年" data-id="70" href="public/70.jpg">
-<div class="sheet game-art" data-pack="game-8" data-back="public/70.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>奥比岛</span></div><b>奥比岛</b></a>
-<a class="tile" data-genre="童年" data-id="71" href="public/71.jpg">
-<div class="sheet game-art" data-pack="game-8" data-back="public/71.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>奥拉星</span></div><b>奥拉星</b></a>
-<a class="tile" data-genre="童年" data-id="72" href="public/72.jpg">
-<div class="sheet game-art" data-pack="game-9" data-back="public/72.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>造梦西游</span></div><b>造梦西游</b></a>
-<a class="tile" data-genre="童年" data-id="73" href="public/73.jpg">
-<div class="sheet game-art" data-pack="game-9" data-back="public/73.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>奥奇传说</span></div><b>奥奇传说</b></a>
-<a class="tile" data-genre="童年" data-id="74" href="public/74.jpg">
-<div class="sheet game-art" data-pack="game-9" data-back="public/74.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>弹弹堂</span></div><b>弹弹堂</b></a>
-<a class="tile" data-genre="童年" data-id="75" href="public/75.jpg">
-<div class="sheet game-art" data-pack="game-9" data-back="public/75.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>QQ农场</span></div><b>QQ农场</b></a>
-<a class="tile" data-genre="童年" data-id="76" href="public/76.jpg">
-<div class="sheet game-art" data-pack="game-9" data-back="public/76.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>QQ牧场</span></div><b>QQ牧场</b></a>
-<a class="tile" data-genre="童年" data-id="77" href="public/77.jpg">
-<div class="sheet game-art" data-pack="game-9" data-back="public/77.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>QQ餐厅</span></div><b>QQ餐厅</b></a>
-<a class="tile" data-genre="童年" data-id="78" href="public/78.jpg">
-<div class="sheet game-art" data-pack="game-9" data-back="public/78.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>QQ宠物</span></div><b>QQ宠物</b></a>
-<a class="tile" data-genre="童年" data-id="79" href="public/79.jpg">
-<div class="sheet game-art" data-pack="game-9" data-back="public/79.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>黄金矿工</span></div><b>黄金矿工</b></a>
-<a class="tile" data-genre="童年" data-id="80" href="public/80.jpg">
-<div class="sheet game-art" data-pack="game-10" data-back="public/80.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-10.jpg)" aria-hidden="true"><span>超级玛丽</span></div><b>超级玛丽</b></a>
-<a class="tile" data-genre="童年" data-id="81" href="public/81.jpg">
-<div class="sheet game-art" data-pack="game-10" data-back="public/81.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-10.jpg)" aria-hidden="true"><span>坦克大战</span></div><b>坦克大战</b></a></div>
+  <div class="wrap feature-wrap">
+   <div class="feature-text" aria-live="polite" aria-atomic="true">
+    <div class="feature-kicker"><svg class="ico i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="m12 1 3.25 7 7.75 1-5.65 5.39 1.4 7.61L12 18.3 5.25 22l1.4-7.61L1 9l7.75-1Z"/></svg><strong id="honor">个人最佳</strong><span id="edition" lang="en">TITANFALL 2</span></div>
+    <h1>泰坦陨落<em>2</em></h1>
+    <p id="feature-note">飞檐走壁的铁驭，重装落地的泰坦。和 BT-7274 并肩作战。</p>
+   </div>
+   <div class="feature-actions">
+    <a href="public/0.jpg" class="hero-detail">查看详情 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a href="#collection" class="go-games">浏览游戏墙 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+   </div>
+   <div class="carousel interactive" role="group" aria-label="切换精选游戏">
+    <button class="turn" aria-label="上一个游戏"><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <div class="featured-covers"><button class="featured-choice" data-preview="" aria-pressed="true" aria-label="精选游戏 1，泰坦陨落2"><div class="sheet game-art" data-pack="game-0" data-back="public/0.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>泰坦陨落2</span></div></button><button class="featured-choice" data-preview="data:image/jpeg;base64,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" aria-pressed="false" aria-label="精选游戏 2，永劫无间"><div class="sheet game-art" data-pack="game-0" data-back="public/1.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>永劫无间</span></div></button><button class="featured-choice" data-preview="data:image/jpeg;base64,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" aria-pressed="false" aria-label="精选游戏 3，守望先锋"><div class="sheet game-art" data-pack="game-0" data-back="public/2.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>守望先锋</span></div></button></div>
+    <button class="turn" aria-label="下一个游戏"><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+   </div>
+  </div>
  </section>
+ <div class="wrap">
+  <section class="regulars" aria-labelledby="frequent-title">
+   <div class="games-head">
+    <h2 id="frequent-title"><svg class="ico i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5c0 3-3 3-5 1l-2-2H9l-2 2c-2 2-5 2-5-1l1-5q1-6 5-6ZM8 9v4m-2-2h4m5 1h.2M18 10h.2"/></svg>常玩游戏</h2>
+    <div class="rail-nav interactive">
+     <button aria-label="常玩游戏向左翻页"><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+     <button aria-label="常玩游戏向右翻页"><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+   </div>
+   <div class="frequent-list"><a class="frequent" data-id="1" href="public/1.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/1.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>永劫无间</span></div><b>永劫无间</b></a><a class="frequent" data-id="3" href="public/3.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/3.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>Apex英雄</span></div><b>Apex英雄</b></a><a class="frequent" data-id="4" href="public/4.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/4.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>三角洲行动</span></div><b>三角洲行动</b></a><a class="frequent" data-id="5" href="public/5.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/5.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>绝区零</span></div><b>绝区零</b></a><a class="frequent" data-id="6" href="public/6.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/6.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>炉石传说</span></div><b>炉石传说</b></a><a class="frequent" data-id="7" href="public/7.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/7.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>皇室战争</span></div><b>皇室战争</b></a></div>
+  </section>
+  <section id="collection" aria-labelledby="library-title">
+   <div class="games-head library-head">
+    <h2 id="library-title">游戏墙 <small>82 款或系列</small></h2>
+    <button class="shuffle-game interactive" id="shuffle"><svg class="ico i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="4" transform="rotate(-12 12 12)"/><path stroke-width="3" d="M7.5 9h.01M16.5 15h.01M12 12h.01"/></svg> 随机一款</button>
+   </div>
+   <div class="shelf-tools interactive">
+    <div class="switches" role="group" aria-label="游戏分组">
+     <button data-group="" aria-pressed="true">全部 <span>82</span></button>
+     <button data-group="神作" aria-pressed="false">神作 <span>3</span></button>
+     <button data-group="常玩" aria-pressed="false">常玩 <span>6</span></button>
+     <button data-group="童年" aria-pressed="false">童年 <span>15</span></button>
+    </div>
+    <div class="shelf-options">
+     <label class="field"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="search" autocomplete="off" placeholder="搜名称、简称或玩法" aria-label="搜名称、简称或玩法"></label>
+     <select id="genre" aria-label="按类型筛选"><option value="">全部类型</option><option value="射击">射击</option><option value="动作">动作</option><option value="策略与棋类">策略棋类</option><option value="冒险与角色扮演">冒险角色</option><option value="竞技">竞技</option><option value="竞速与节奏">竞速节奏</option><option value="休闲">休闲</option><option value="童年">童年</option></select>
+     <button class="icon-btn" id="layout" aria-label="切换到列表视图" title="切换到列表视图" aria-pressed="false"><svg class="ico i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg class="ico i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+    </div>
+   </div>
+   <div class="image-warning" role="status" hidden>部分封面暂未载入 <button class="reset" id="retry-art">重试图片</button></div>
+   <div class="filter-report"><span id="count" role="status"></span><button class="reset" id="reset" hidden>清除筛选</button></div>
+   <div class="game-grid"><a class="tile" data-id="8" href="public/8.jpg">
+<div class="sheet game-art" data-pack="game-1" data-back="public/8.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>CS2／CSGO</span></div><div class="tile-copy"><div><b>CS2／CSGO</b></div><small>战术射击 · 团队对抗</small></div></a>
+<a class="tile" data-id="9" href="public/9.jpg">
+<div class="sheet game-art" data-pack="game-1" data-back="public/9.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>绝地求生</span></div><div class="tile-copy"><div><b>绝地求生</b></div><small>生存 · 战术射击</small></div></a>
+<a class="tile" data-id="10" href="public/10.jpg">
+<div class="sheet game-art" data-pack="game-1" data-back="public/10.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>无畏契约</span></div><div class="tile-copy"><div><b>无畏契约</b></div><small>战术射击 · 团队对抗</small></div></a>
+<a class="tile" data-id="11" href="public/11.jpg">
+<div class="sheet game-art" data-pack="game-1" data-back="public/11.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>和平精英</span></div><div class="tile-copy"><div><b>和平精英</b></div><small>生存 · 战术射击</small></div></a>
+<a class="tile" data-id="12" href="public/12.jpg">
+<div class="sheet game-art" data-pack="game-1" data-back="public/12.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>穿越火线</span></div><div class="tile-copy"><div><b>穿越火线</b></div><small>第一人称 · 团队对抗</small></div></a>
+<a class="tile" data-id="13" href="public/13.jpg">
+<div class="sheet game-art" data-pack="game-1" data-back="public/13.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>生死狙击</span></div><div class="tile-copy"><div><b>生死狙击</b></div><small>第一人称 · 团队对抗</small></div></a>
+<a class="tile" data-id="14" href="public/14.jpg">
+<div class="sheet game-art" data-pack="game-1" data-back="public/14.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>无主之地3</span></div><div class="tile-copy"><div><b>无主之地3</b></div><small>第一人称 · 合作</small></div></a>
+<a class="tile" data-id="15" href="public/15.jpg">
+<div class="sheet game-art" data-pack="game-1" data-back="public/15.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>剑星</span></div><div class="tile-copy"><div><b>剑星</b></div><small>动作角色扮演 · 格挡</small></div></a>
+<a class="tile" data-id="16" href="public/16.jpg">
+<div class="sheet game-art" data-pack="game-2" data-back="public/16.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>艾尔登法环</span></div><div class="tile-copy"><div><b>艾尔登法环</b></div><small>开放世界 · 类魂</small></div></a>
+<a class="tile" data-id="17" href="public/17.jpg">
+<div class="sheet game-art" data-pack="game-2" data-back="public/17.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>黑神话：悟空</span></div><div class="tile-copy"><div><b>黑神话：悟空</b></div><small>神话 · 动作角色扮演</small></div></a>
+<a class="tile" data-id="18" href="public/18.jpg">
+<div class="sheet game-art" data-pack="game-2" data-back="public/18.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>只狼</span></div><div class="tile-copy"><div><b>只狼</b></div><small>忍者 · 格挡</small></div></a>
+<a class="tile" data-id="19" href="public/19.jpg">
+<div class="sheet game-art" data-pack="game-2" data-back="public/19.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>空洞骑士</span></div><div class="tile-copy"><div><b>空洞骑士</b></div><small>探索 · 银河恶魔城</small></div></a>
+<a class="tile" data-id="20" href="public/20.jpg">
+<div class="sheet game-art" data-pack="game-2" data-back="public/20.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>尼尔：机械纪元</span></div><div class="tile-copy"><div><b>尼尔：机械纪元</b></div><small>动作角色扮演 · 科幻</small></div></a>
+<a class="tile" data-id="21" href="public/21.jpg">
+<div class="sheet game-art" data-pack="game-2" data-back="public/21.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>火影忍者手游</span></div><div class="tile-copy"><div><b>火影忍者手游</b></div><small>格斗 · 对战</small></div></a>
+<a class="tile" data-id="22" href="public/22.jpg">
+<div class="sheet game-art" data-pack="game-2" data-back="public/22.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>拳皇</span></div><div class="tile-copy"><div><b>拳皇</b></div><small>格斗 · 街机</small></div></a>
+<a class="tile" data-id="23" href="public/23.jpg">
+<div class="sheet game-art" data-pack="game-2" data-back="public/23.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>合金弹头</span></div><div class="tile-copy"><div><b>合金弹头</b></div><small>横版射击 · 街机</small></div></a>
+<a class="tile" data-id="24" href="public/24.jpg">
+<div class="sheet game-art" data-pack="game-3" data-back="public/24.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>魂斗罗</span></div><div class="tile-copy"><div><b>魂斗罗</b></div><small>横版射击 · 合作</small></div></a>
+<a class="tile" data-id="25" href="public/25.jpg">
+<div class="sheet game-art" data-pack="game-3" data-back="public/25.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>火柴人联盟</span></div><div class="tile-copy"><div><b>火柴人联盟</b></div><small>横版动作 · 连招</small></div></a>
+<a class="tile" data-id="26" href="public/26.jpg">
+<div class="sheet game-art" data-pack="game-3" data-back="public/26.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>GTA5</span></div><div class="tile-copy"><div><b>GTA5</b></div><small>开放世界 · 驾驶</small></div></a>
+<a class="tile" data-id="27" href="public/27.jpg">
+<div class="sheet game-art" data-pack="game-3" data-back="public/27.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>赛博朋克2077</span></div><div class="tile-copy"><div><b>赛博朋克2077</b></div><small>开放世界 · 科幻</small></div></a>
+<a class="tile" data-id="28" href="public/28.jpg">
+<div class="sheet game-art" data-pack="game-3" data-back="public/28.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>霍格沃茨之遗</span></div><div class="tile-copy"><div><b>霍格沃茨之遗</b></div><small>开放世界 · 魔法</small></div></a>
+<a class="tile" data-id="29" href="public/29.jpg">
+<div class="sheet game-art" data-pack="game-3" data-back="public/29.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>我的世界</span></div><div class="tile-copy"><div><b>我的世界</b></div><small>沙盒 · 建造</small></div></a>
+<a class="tile" data-id="30" href="public/30.jpg">
+<div class="sheet game-art" data-pack="game-3" data-back="public/30.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>燕云十六声</span></div><div class="tile-copy"><div><b>燕云十六声</b></div><small>开放世界 · 武侠</small></div></a>
+<a class="tile" data-id="31" href="public/31.jpg">
+<div class="sheet game-art" data-pack="game-3" data-back="public/31.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>消逝的光芒2</span></div><div class="tile-copy"><div><b>消逝的光芒2</b></div><small>跑酷 · 生存</small></div></a>
+<a class="tile" data-id="32" href="public/32.jpg">
+<div class="sheet game-art" data-pack="game-4" data-back="public/32.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>原神</span></div><div class="tile-copy"><div><b>原神</b></div><small>开放世界 · 元素反应</small></div></a>
+<a class="tile" data-id="33" href="public/33.jpg">
+<div class="sheet game-art" data-pack="game-4" data-back="public/33.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>鸣潮</span></div><div class="tile-copy"><div><b>鸣潮</b></div><small>开放世界 · 动作角色扮演</small></div></a>
+<a class="tile" data-id="34" href="public/34.jpg">
+<div class="sheet game-art" data-pack="game-4" data-back="public/34.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>崩坏：星穹铁道</span></div><div class="tile-copy"><div><b>崩坏：星穹铁道</b></div><small>回合制 · 剧情</small></div></a>
+<a class="tile" data-id="35" href="public/35.jpg">
+<div class="sheet game-art" data-pack="game-4" data-back="public/35.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>英雄联盟</span></div><div class="tile-copy"><div><b>英雄联盟</b></div><small>MOBA · 团队对抗</small></div></a>
+<a class="tile" data-id="36" href="public/36.jpg">
+<div class="sheet game-art" data-pack="game-4" data-back="public/36.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>英雄联盟手游</span></div><div class="tile-copy"><div><b>英雄联盟手游</b></div><small>MOBA · 团队对抗</small></div></a>
+<a class="tile" data-id="37" href="public/37.jpg">
+<div class="sheet game-art" data-pack="game-4" data-back="public/37.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>王者荣耀</span></div><div class="tile-copy"><div><b>王者荣耀</b></div><small>MOBA · 团队对抗</small></div></a>
+<a class="tile" data-id="38" href="public/38.jpg">
+<div class="sheet game-art" data-pack="game-4" data-back="public/38.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>云顶之弈</span></div><div class="tile-copy"><div><b>云顶之弈</b></div><small>自走棋 · 阵容搭配</small></div></a>
+<a class="tile" data-id="39" href="public/39.jpg">
+<div class="sheet game-art" data-pack="game-4" data-back="public/39.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>金铲铲之战</span></div><div class="tile-copy"><div><b>金铲铲之战</b></div><small>自走棋 · 阵容搭配</small></div></a>
+<a class="tile" data-id="40" href="public/40.jpg">
+<div class="sheet game-art" data-pack="game-5" data-back="public/40.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>钢铁雄心4</span></div><div class="tile-copy"><div><b>钢铁雄心4</b></div><small>大战略 · 历史</small></div></a>
+<a class="tile" data-id="41" href="public/41.jpg">
+<div class="sheet game-art" data-pack="game-5" data-back="public/41.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>红色警戒</span></div><div class="tile-copy"><div><b>红色警戒</b></div><small>即时策略 · 建造</small></div></a>
+<a class="tile" data-id="42" href="public/42.jpg">
+<div class="sheet game-art" data-pack="game-5" data-back="public/42.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>三国杀</span></div><div class="tile-copy"><div><b>三国杀</b></div><small>卡牌 · 回合制</small></div></a>
+<a class="tile" data-id="43" href="public/43.jpg">
+<div class="sheet game-art" data-pack="game-5" data-back="public/43.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>部落冲突</span></div><div class="tile-copy"><div><b>部落冲突</b></div><small>建造 · 策略</small></div></a>
+<a class="tile" data-id="44" href="public/44.jpg">
+<div class="sheet game-art" data-pack="game-5" data-back="public/44.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>海岛奇兵</span></div><div class="tile-copy"><div><b>海岛奇兵</b></div><small>建造 · 策略</small></div></a>
+<a class="tile" data-id="45" href="public/45.jpg">
+<div class="sheet game-art" data-pack="game-5" data-back="public/45.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>中国象棋</span></div><div class="tile-copy"><div><b>中国象棋</b></div><small>棋类 · 回合制</small></div></a>
+<a class="tile" data-id="46" href="public/46.jpg">
+<div class="sheet game-art" data-pack="game-5" data-back="public/46.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>五子棋</span></div><div class="tile-copy"><div><b>五子棋</b></div><small>棋类 · 回合制</small></div></a>
+<a class="tile" data-id="47" href="public/47.jpg">
+<div class="sheet game-art" data-pack="game-5" data-back="public/47.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>植物大战僵尸</span></div><div class="tile-copy"><div><b>植物大战僵尸</b></div><small>塔防 · 策略</small></div></a>
+<a class="tile" data-id="48" href="public/48.jpg">
+<div class="sheet game-art" data-pack="game-6" data-back="public/48.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>植物大战僵尸2</span></div><div class="tile-copy"><div><b>植物大战僵尸2</b></div><small>塔防 · 策略</small></div></a>
+<a class="tile" data-id="49" href="public/49.jpg">
+<div class="sheet game-art" data-pack="game-6" data-back="public/49.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>极限竞速：地平线4</span></div><div class="tile-copy"><div><b>极限竞速：地平线4</b></div><small>竞速 · 开放世界</small></div></a>
+<a class="tile" data-id="50" href="public/50.jpg">
+<div class="sheet game-art" data-pack="game-6" data-back="public/50.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>极限竞速：地平线5</span></div><div class="tile-copy"><div><b>极限竞速：地平线5</b></div><small>竞速 · 开放世界</small></div></a>
+<a class="tile" data-id="51" href="public/51.jpg">
+<div class="sheet game-art" data-pack="game-6" data-back="public/51.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>QQ飞车</span></div><div class="tile-copy"><div><b>QQ飞车</b></div><small>竞速 · 漂移</small></div></a>
+<a class="tile" data-id="52" href="public/52.jpg">
+<div class="sheet game-art" data-pack="game-6" data-back="public/52.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>QQ炫舞</span></div><div class="tile-copy"><div><b>QQ炫舞</b></div><small>音乐 · 节奏</small></div></a>
+<a class="tile" data-id="53" href="public/53.jpg">
+<div class="sheet game-art" data-pack="game-6" data-back="public/53.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>节奏大师</span></div><div class="tile-copy"><div><b>节奏大师</b></div><small>音乐 · 节奏</small></div></a>
+<a class="tile" data-id="54" href="public/54.jpg">
+<div class="sheet game-art" data-pack="game-6" data-back="public/54.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>人类一败涂地</span></div><div class="tile-copy"><div><b>人类一败涂地</b></div><small>物理 · 合作</small></div></a>
+<a class="tile" data-id="55" href="public/55.jpg">
+<div class="sheet game-art" data-pack="game-6" data-back="public/55.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>完蛋！我被美女包围了！</span></div><div class="tile-copy"><div><b>完蛋！我被美女包围了！</b></div><small>互动影像 · 剧情</small></div></a>
+<a class="tile" data-id="56" href="public/56.jpg">
+<div class="sheet game-art" data-pack="game-7" data-back="public/56.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>蛋仔派对</span></div><div class="tile-copy"><div><b>蛋仔派对</b></div><small>派对 · 多人</small></div></a>
+<a class="tile" data-id="57" href="public/57.jpg">
+<div class="sheet game-art" data-pack="game-7" data-back="public/57.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>球球大作战</span></div><div class="tile-copy"><div><b>球球大作战</b></div><small>多人竞技 · 生存</small></div></a>
+<a class="tile" data-id="58" href="public/58.jpg">
+<div class="sheet game-art" data-pack="game-7" data-back="public/58.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>贪吃蛇大作战</span></div><div class="tile-copy"><div><b>贪吃蛇大作战</b></div><small>多人竞技 · 生存</small></div></a>
+<a class="tile" data-id="59" href="public/59.jpg">
+<div class="sheet game-art" data-pack="game-7" data-back="public/59.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>地铁跑酷</span></div><div class="tile-copy"><div><b>地铁跑酷</b></div><small>跑酷 · 手游</small></div></a>
+<a class="tile" data-id="60" href="public/60.jpg">
+<div class="sheet game-art" data-pack="game-7" data-back="public/60.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>神庙逃亡</span></div><div class="tile-copy"><div><b>神庙逃亡</b></div><small>跑酷 · 手游</small></div></a>
+<a class="tile" data-id="61" href="public/61.jpg">
+<div class="sheet game-art" data-pack="game-7" data-back="public/61.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>开心消消乐</span></div><div class="tile-copy"><div><b>开心消消乐</b></div><small>三消 · 解谜</small></div></a>
+<a class="tile" data-id="62" href="public/62.jpg">
+<div class="sheet game-art" data-pack="game-7" data-back="public/62.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>保卫萝卜</span></div><div class="tile-copy"><div><b>保卫萝卜</b></div><small>塔防 · 策略</small></div></a>
+<a class="tile" data-id="63" href="public/63.jpg">
+<div class="sheet game-art" data-pack="game-7" data-back="public/63.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>水果忍者</span></div><div class="tile-copy"><div><b>水果忍者</b></div><small>手势 · 反应</small></div></a>
+<a class="tile" data-id="64" href="public/64.jpg">
+<div class="sheet game-art" data-pack="game-8" data-back="public/64.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>愤怒的小鸟</span></div><div class="tile-copy"><div><b>愤怒的小鸟</b></div><small>物理 · 解谜</small></div></a>
+<a class="tile" data-id="65" href="public/65.jpg">
+<div class="sheet game-art" data-pack="game-8" data-back="public/65.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>会说话的汤姆猫</span></div><div class="tile-copy"><div><b>会说话的汤姆猫</b></div><small>互动 · 养成</small></div></a>
+<a class="tile" data-id="66" href="public/66.jpg">
+<div class="sheet game-art" data-pack="game-8" data-back="public/66.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>天天酷跑</span></div><div class="tile-copy"><div><b>天天酷跑</b></div><small>跑酷 · 横版</small></div></a>
+<a class="tile" data-id="67" href="public/67.jpg">
+<div class="sheet game-art" data-pack="game-8" data-back="public/67.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>赛尔号</span></div><div class="tile-copy"><div><b>赛尔号</b></div><small>精灵 · 收集</small></div></a>
+<a class="tile" data-id="68" href="public/68.jpg">
+<div class="sheet game-art" data-pack="game-8" data-back="public/68.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>洛克王国</span></div><div class="tile-copy"><div><b>洛克王国</b></div><small>宠物 · 收集</small></div></a>
+<a class="tile" data-id="69" href="public/69.jpg">
+<div class="sheet game-art" data-pack="game-8" data-back="public/69.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>摩尔庄园</span></div><div class="tile-copy"><div><b>摩尔庄园</b></div><small>经营 · 社交</small></div></a>
+<a class="tile" data-id="70" href="public/70.jpg">
+<div class="sheet game-art" data-pack="game-8" data-back="public/70.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>奥比岛</span></div><div class="tile-copy"><div><b>奥比岛</b></div><small>装扮 · 社交</small></div></a>
+<a class="tile" data-id="71" href="public/71.jpg">
+<div class="sheet game-art" data-pack="game-8" data-back="public/71.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>奥拉星</span></div><div class="tile-copy"><div><b>奥拉星</b></div><small>收集 · 回合制</small></div></a>
+<a class="tile" data-id="72" href="public/72.jpg">
+<div class="sheet game-art" data-pack="game-9" data-back="public/72.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>造梦西游</span></div><div class="tile-copy"><div><b>造梦西游</b></div><small>横版动作 · 闯关</small></div></a>
+<a class="tile" data-id="73" href="public/73.jpg">
+<div class="sheet game-art" data-pack="game-9" data-back="public/73.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>奥奇传说</span></div><div class="tile-copy"><div><b>奥奇传说</b></div><small>精灵 · 阵容搭配</small></div></a>
+<a class="tile" data-id="74" href="public/74.jpg">
+<div class="sheet game-art" data-pack="game-9" data-back="public/74.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>弹弹堂</span></div><div class="tile-copy"><div><b>弹弹堂</b></div><small>弹射 · 回合制</small></div></a>
+<a class="tile" data-id="75" href="public/75.jpg">
+<div class="sheet game-art" data-pack="game-9" data-back="public/75.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>QQ农场</span></div><div class="tile-copy"><div><b>QQ农场</b></div><small>经营 · 社交</small></div></a>
+<a class="tile" data-id="76" href="public/76.jpg">
+<div class="sheet game-art" data-pack="game-9" data-back="public/76.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>QQ牧场</span></div><div class="tile-copy"><div><b>QQ牧场</b></div><small>经营 · 社交</small></div></a>
+<a class="tile" data-id="77" href="public/77.jpg">
+<div class="sheet game-art" data-pack="game-9" data-back="public/77.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>QQ餐厅</span></div><div class="tile-copy"><div><b>QQ餐厅</b></div><small>经营 · 社交</small></div></a>
+<a class="tile" data-id="78" href="public/78.jpg">
+<div class="sheet game-art" data-pack="game-9" data-back="public/78.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>QQ宠物</span></div><div class="tile-copy"><div><b>QQ宠物</b></div><small>宠物 · 养成</small></div></a>
+<a class="tile" data-id="79" href="public/79.jpg">
+<div class="sheet game-art" data-pack="game-9" data-back="public/79.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>黄金矿工</span></div><div class="tile-copy"><div><b>黄金矿工</b></div><small>街机 · 反应</small></div></a>
+<a class="tile" data-id="80" href="public/80.jpg">
+<div class="sheet game-art" data-pack="game-10" data-back="public/80.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-10.jpg)" aria-hidden="true"><span>超级玛丽</span></div><div class="tile-copy"><div><b>超级玛丽</b></div><small>平台跳跃 · 闯关</small></div></a>
+<a class="tile" data-id="81" href="public/81.jpg">
+<div class="sheet game-art" data-pack="game-10" data-back="public/81.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-10.jpg)" aria-hidden="true"><span>坦克大战</span></div><div class="tile-copy"><div><b>坦克大战</b></div><small>射击 · 守卫基地</small></div></a>
+<a class="tile" data-id="0" href="public/0.jpg">
+<div class="sheet game-art" data-pack="game-0" data-back="public/0.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>泰坦陨落2</span></div><div class="tile-copy"><div><b>泰坦陨落2</b><small class="rank">个人最佳</small></div><small>第一人称 · 机甲</small></div></a>
+<a class="tile" data-id="1" href="public/1.jpg">
+<div class="sheet game-art" data-pack="game-0" data-back="public/1.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>永劫无间</span></div><div class="tile-copy"><div><b>永劫无间</b><small class="rank">神作</small></div><small>武侠 · 多人竞技</small></div></a>
+<a class="tile" data-id="2" href="public/2.jpg">
+<div class="sheet game-art" data-pack="game-0" data-back="public/2.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>守望先锋</span></div><div class="tile-copy"><div><b>守望先锋</b><small class="rank">神作</small></div><small>英雄射击 · 团队对抗</small></div></a>
+<a class="tile" data-id="3" href="public/3.jpg">
+<div class="sheet game-art" data-pack="game-0" data-back="public/3.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>Apex英雄</span></div><div class="tile-copy"><div><b>Apex英雄</b><small class="rank">常玩</small></div><small>英雄射击 · 生存</small></div></a>
+<a class="tile" data-id="4" href="public/4.jpg">
+<div class="sheet game-art" data-pack="game-0" data-back="public/4.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>三角洲行动</span></div><div class="tile-copy"><div><b>三角洲行动</b><small class="rank">常玩</small></div><small>第一人称 · 战术射击</small></div></a>
+<a class="tile" data-id="5" href="public/5.jpg">
+<div class="sheet game-art" data-pack="game-0" data-back="public/5.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>绝区零</span></div><div class="tile-copy"><div><b>绝区零</b><small class="rank">常玩</small></div><small>动作角色扮演 · 连招</small></div></a>
+<a class="tile" data-id="6" href="public/6.jpg">
+<div class="sheet game-art" data-pack="game-0" data-back="public/6.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>炉石传说</span></div><div class="tile-copy"><div><b>炉石传说</b><small class="rank">常玩</small></div><small>卡牌 · 回合制</small></div></a>
+<a class="tile" data-id="7" href="public/7.jpg">
+<div class="sheet game-art" data-pack="game-0" data-back="public/7.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>皇室战争</span></div><div class="tile-copy"><div><b>皇室战争</b><small class="rank">常玩</small></div><small>卡牌 · 即时策略</small></div></a></div>
+   <div id="no-games" hidden><p>换个关键词，或试试这些玩法。</p><div class="tag-buttons"><button>开放世界</button><button>跑酷</button><button>塔防</button></div></div>
+  </section>
+ </div>
+ <a class="wall-top interactive" href="#top" aria-label="返回页面顶部" hidden><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </div>
-<dialog id="game-view" aria-labelledby="game-title">
- <div class="modal-top"><h2 id="game-title"></h2><button class="close icon-btn" aria-label="关闭"><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
- <img alt=""><div class="line"><span id="game-type"></span><span id="counter"></span></div>
- <div class="line"><button class="outline" id="prev">← 上一个</button><button class="outline" id="next">下一个 →</button></div>
+<dialog id="game-view" aria-labelledby="game-title" aria-describedby="game-note">
+ <div class="game-shot">
+  <div id="game-preview"></div>
+  <img alt="" decoding="async">
+  <button class="close icon-btn" aria-label="关闭游戏详情" autofocus><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+ </div>
+ <div class="game-body">
+  <div class="game-meta"><span id="game-type"></span><button id="share-game"><svg class="ico i-chain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l4-4a4 4 0 1 0-5.7-5.7l-2 2M14 10a4 4 0 0 0-5.7 0l-4 4a4 4 0 1 0 5.7 5.7l2-2"/></svg><span>复制链接</span></button></div>
+  <h2 id="game-title" aria-live="polite"></h2>
+  <p id="game-note"></p>
+  <div class="game-related"><small>按玩法筛选</small><div class="tag-buttons" id="game-tags"></div></div>
+  <div class="game-step">
+   <button id="prev" aria-label="上一款游戏"><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg> 上一款</button>
+   <span id="counter"></span>
+   <button id="next" aria-label="下一款游戏">下一款 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+  <div id="share-status" role="status"></div>
+ </div>
 </dialog>
 </main>
 <footer>
@@ -483,7 +757,7 @@ textarea{width:100%;resize:vertical;min-height:90px}
  <div id="hits"></div><div id="cmd-status" role="status"></div>
  <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
 </dialog>
-<script type="application/json" id="data-games">[{"title":"泰坦陨落2","image":0,"category":"射击","steam":"1237970","featured":"public/hero.jpg"},{"title":"永劫无间","image":1,"category":"动作","steam":"1203220","featured":"assets/1203220.webp","regular":true},{"title":"守望先锋","image":2,"category":"射击","steam":"2357570","featured":"assets/2357570.webp"},{"title":"Apex英雄","image":3,"category":"射击","steam":"1172470","regular":true},{"title":"三角洲行动","image":4,"category":"射击","steam":"2507950","regular":true},{"title":"绝区零","image":5,"category":"动作","regular":true},{"title":"炉石传说","image":6,"category":"策略与棋类","regular":true},{"title":"皇室战争","image":7,"category":"策略与棋类","regular":true},{"title":"CS2／CSGO","image":8,"category":"射击","steam":"730"},{"title":"绝地求生","image":9,"category":"射击","steam":"578080"},{"title":"无畏契约","image":10,"category":"射击"},{"title":"和平精英","image":11,"category":"射击"},{"title":"穿越火线","image":12,"category":"射击"},{"title":"生死狙击","image":13,"category":"射击"},{"title":"无主之地3","image":14,"category":"射击","steam":"397540"},{"title":"剑星","image":15,"category":"动作","steam":"3489700"},{"title":"艾尔登法环","image":16,"category":"动作","steam":"1245620"},{"title":"黑神话：悟空","image":17,"category":"动作","steam":"2358720"},{"title":"只狼","image":18,"category":"动作","steam":"814380"},{"title":"空洞骑士","image":19,"category":"动作","steam":"367520"},{"title":"尼尔：机械纪元","image":20,"category":"动作","steam":"524220"},{"title":"火影忍者手游","image":21,"category":"动作"},{"title":"拳皇","image":22,"category":"动作"},{"title":"合金弹头","image":23,"category":"动作"},{"title":"魂斗罗","image":24,"category":"动作"},{"title":"火柴人联盟","image":25,"category":"动作"},{"title":"GTA5","image":26,"category":"冒险与角色扮演","steam":"271590"},{"title":"赛博朋克2077","image":27,"category":"冒险与角色扮演","steam":"1091500"},{"title":"霍格沃茨之遗","image":28,"category":"冒险与角色扮演","steam":"990080"},{"title":"我的世界","image":29,"category":"冒险与角色扮演"},{"title":"燕云十六声","image":30,"category":"冒险与角色扮演","steam":"3564740"},{"title":"消逝的光芒2","image":31,"category":"冒险与角色扮演","steam":"534380"},{"title":"原神","image":32,"category":"冒险与角色扮演"},{"title":"鸣潮","image":33,"category":"冒险与角色扮演"},{"title":"崩坏：星穹铁道","image":34,"category":"冒险与角色扮演"},{"title":"英雄联盟","image":35,"category":"竞技"},{"title":"英雄联盟手游","image":36,"category":"竞技"},{"title":"王者荣耀","image":37,"category":"竞技"},{"title":"云顶之弈","image":38,"category":"竞技"},{"title":"金铲铲之战","image":39,"category":"竞技"},{"title":"钢铁雄心4","image":40,"category":"策略与棋类","steam":"394360"},{"title":"红色警戒","image":41,"category":"策略与棋类"},{"title":"三国杀","image":42,"category":"策略与棋类"},{"title":"部落冲突","image":43,"category":"策略与棋类"},{"title":"海岛奇兵","image":44,"category":"策略与棋类"},{"title":"中国象棋","image":45,"category":"策略与棋类"},{"title":"五子棋","image":46,"category":"策略与棋类"},{"title":"植物大战僵尸","image":47,"category":"策略与棋类"},{"title":"植物大战僵尸2","image":48,"category":"策略与棋类"},{"title":"极限竞速：地平线4","image":49,"category":"竞速与节奏","steam":"1293830"},{"title":"极限竞速：地平线5","image":50,"category":"竞速与节奏","steam":"1551360"},{"title":"QQ飞车","image":51,"category":"竞速与节奏"},{"title":"QQ炫舞","image":52,"category":"竞速与节奏"},{"title":"节奏大师","image":53,"category":"竞速与节奏"},{"title":"人类一败涂地","image":54,"category":"休闲","steam":"477160"},{"title":"完蛋！我被美女包围了！","image":55,"category":"休闲","steam":"2322560"},{"title":"蛋仔派对","image":56,"category":"休闲"},{"title":"球球大作战","image":57,"category":"休闲"},{"title":"贪吃蛇大作战","image":58,"category":"休闲"},{"title":"地铁跑酷","image":59,"category":"休闲"},{"title":"神庙逃亡","image":60,"category":"休闲"},{"title":"开心消消乐","image":61,"category":"休闲"},{"title":"保卫萝卜","image":62,"category":"休闲"},{"title":"水果忍者","image":63,"category":"休闲"},{"title":"愤怒的小鸟","image":64,"category":"休闲"},{"title":"会说话的汤姆猫","image":65,"category":"休闲"},{"title":"天天酷跑","image":66,"category":"休闲"},{"title":"赛尔号","image":67,"category":"童年"},{"title":"洛克王国","image":68,"category":"童年"},{"title":"摩尔庄园","image":69,"category":"童年"},{"title":"奥比岛","image":70,"category":"童年"},{"title":"奥拉星","image":71,"category":"童年"},{"title":"造梦西游","image":72,"category":"童年"},{"title":"奥奇传说","image":73,"category":"童年"},{"title":"弹弹堂","image":74,"category":"童年"},{"title":"QQ农场","image":75,"category":"童年"},{"title":"QQ牧场","image":76,"category":"童年"},{"title":"QQ餐厅","image":77,"category":"童年"},{"title":"QQ宠物","image":78,"category":"童年"},{"title":"黄金矿工","image":79,"category":"童年"},{"title":"超级玛丽","image":80,"category":"童年"},{"title":"坦克大战","image":81,"category":"童年"}]</script>
+<script type="application/json" id="data-games">[{"title":"泰坦陨落2","image":0,"category":"射击","steam":"1237970","featured":"public/hero.jpg","alias":"Titanfall 2 泰坦2 泰坦天降2","tags":["第一人称","机甲","跑酷"],"note":"飞檐走壁的铁驭，重装落地的泰坦。和 BT-7274 并肩作战。","best":true,"en":"TITANFALL 2"},{"title":"永劫无间","image":1,"category":"动作","steam":"1203220","featured":"assets/1203220.webp","regular":true,"alias":"NARAKA: BLADEPOINT 振刀 劫","tags":["武侠","多人竞技","生存"],"note":"飞索越过屋脊，落地便是近身交锋。出刀、蓄力，还是等一次振刀？","en":"NARAKA: BLADEPOINT"},{"title":"守望先锋","image":2,"category":"射击","steam":"2357570","featured":"assets/2357570.webp","alias":"Overwatch 2 OW OW2 守望先锋2","tags":["英雄射击","团队对抗","第一人称"],"note":"正面推进、绕后突袭、支援队友。换个英雄，同一张地图就有了新打法。","en":"OVERWATCH 2"},{"title":"Apex英雄","image":3,"category":"射击","steam":"1172470","regular":true,"alias":"Apex Legends APEX英雄","tags":["英雄射击","生存","团队对抗"],"note":"选好传奇，跟小队一起落地搜装备。枪声一响，就得决定是转移还是接战。"},{"title":"三角洲行动","image":4,"category":"射击","steam":"2507950","regular":true,"alias":"Delta Force 三角洲 烽火地带","tags":["第一人称","战术射击","团队对抗"],"note":"在全面战场争夺据点，或是带着战利品穿过封锁，赶往撤离点。"},{"title":"绝区零","image":5,"category":"动作","regular":true,"alias":"Zenless Zone Zero ZZZ 绝区零","tags":["动作角色扮演","连招","都市"],"note":"在新艾利都接下委托，深入空洞，抓住闪避和换人的时机打出连携技。"},{"title":"炉石传说","image":6,"category":"策略与棋类","regular":true,"alias":"Hearthstone 炉石 HS","tags":["卡牌","回合制","对战"],"note":"从一副套牌开始，每个回合都在权衡解场、铺场和直取英雄。"},{"title":"皇室战争","image":7,"category":"策略与棋类","regular":true,"alias":"Clash Royale CR 皇室","tags":["卡牌","即时策略","对战"],"note":"手里只有几张牌和慢慢积攒的圣水。桥头施压，还是留费防守？"},{"title":"CS2／CSGO","image":8,"category":"射击","steam":"730","alias":"Counter-Strike 2 Counter Strike Global Offensive CSGO CS:GO 反恐精英","tags":["战术射击","团队对抗","第一人称"],"note":"从购买装备到投掷道具，两支队伍围绕爆破点展开攻防。"},{"title":"绝地求生","image":9,"category":"射击","steam":"578080","alias":"PUBG Battlegrounds 吃鸡 绝地求生大逃杀","tags":["生存","战术射击","多人竞技"],"note":"跳伞、搜物资、开车转移。安全区越小，掩体和脚步声就越重要。"},{"title":"无畏契约","image":10,"category":"射击","alias":"VALORANT 瓦罗兰特 瓦","tags":["战术射击","团队对抗","第一人称"],"note":"用特工技能封住视线、侦察拐角，再和队友一起进点。"},{"title":"和平精英","image":11,"category":"射击","alias":"Game for Peace 和平 吃鸡","tags":["生存","战术射击","手游"],"note":"和队友标记同一处落点，在不断收缩的安全区里寻找下一处掩体。"},{"title":"穿越火线","image":12,"category":"射击","alias":"CrossFire CF 穿火","tags":["第一人称","团队对抗","生化"],"note":"在爆破模式里卡点架枪，也能切到生化模式，和队友守住最后一条通道。"},{"title":"生死狙击","image":13,"category":"射击","alias":"生死 狙击","tags":["第一人称","团队对抗","页游"],"note":"熟悉地图里的狙击点和绕后路线，在交火间隙抢占有利位置。"},{"title":"无主之地3","image":14,"category":"射击","steam":"397540","alias":"Borderlands 3 无主3 BL3","tags":["第一人称","合作","刷装备"],"note":"选一位秘藏猎人出发，在枪林弹雨里翻找下一把奇特的武器。"},{"title":"剑星","image":15,"category":"动作","steam":"3489700","alias":"Stellar Blade 星刃","tags":["动作角色扮演","格挡","单人"],"note":"挥剑穿过废墟，读懂敌人的起手，在最后一瞬格挡或闪避。"},{"title":"艾尔登法环","image":16,"category":"动作","steam":"1245620","alias":"Elden Ring 老头环 法环","tags":["开放世界","类魂","探索"],"note":"骑着灵马穿越交界地。打不过眼前的强敌，也可以先去远处的城堡探路。"},{"title":"黑神话：悟空","image":17,"category":"动作","steam":"2358720","alias":"Black Myth Wukong 黑猴 黑神话悟空","tags":["神话","动作角色扮演","单人"],"note":"提棍踏上取经旧路，在妖王的招式之间寻找蓄力、闪身和施法的时机。"},{"title":"只狼","image":18,"category":"动作","steam":"814380","alias":"Sekiro Shadows Die Twice 只狼影逝二度","tags":["忍者","格挡","单人"],"note":"用弹刀接住连续的攻势，压住对手的架势，等出一击忍杀的机会。"},{"title":"空洞骑士","image":19,"category":"动作","steam":"367520","alias":"Hollow Knight 空洞","tags":["探索","银河恶魔城","平台跳跃"],"note":"带着骨钉进入圣巢，学会新能力，再回头寻找那些曾经够不到的入口。"},{"title":"尼尔：机械纪元","image":20,"category":"动作","steam":"524220","alias":"NieR Automata 尼尔机械纪元 2B","tags":["动作角色扮演","科幻","单人"],"note":"在人类离去后的地球迎战机械生命体，近战连击和远程射击可以同时进行。"},{"title":"火影忍者手游","image":21,"category":"动作","alias":"火影手游 Naruto","tags":["格斗","对战","手游"],"note":"选出忍者阵容，抓住对手交掉替身术的空隙，衔接技能和普攻。"},{"title":"拳皇","image":22,"category":"动作","alias":"The King of Fighters KOF 拳皇97","tags":["格斗","街机","对战"],"note":"先定好出场顺序，再靠走位、跳入和连段赢下一轮轮对决。"},{"title":"合金弹头","image":23,"category":"动作","alias":"Metal Slug","tags":["横版射击","街机","合作"],"note":"沿途解救人质，拾取武器，跳进载具突破前方的火力网。"},{"title":"魂斗罗","image":24,"category":"动作","alias":"Contra","tags":["横版射击","合作","闯关"],"note":"在移动的平台和密集的子弹之间跳跃，拾取强化火力的道具。"},{"title":"火柴人联盟","image":25,"category":"动作","alias":"火柴人","tags":["横版动作","连招","闯关"],"note":"操控剪影英雄穿过一波波敌人，把击飞、追击和技能串成连招。"},{"title":"GTA5","image":26,"category":"冒险与角色扮演","steam":"271590","alias":"Grand Theft Auto V GTA V GTA 5 侠盗猎车手5","tags":["开放世界","驾驶","剧情"],"note":"在洛圣都切换三位主角的视角，筹划一场大行动，或者干脆开车去海边。"},{"title":"赛博朋克2077","image":27,"category":"冒险与角色扮演","steam":"1091500","alias":"Cyberpunk 2077 赛博朋克 CP2077","tags":["开放世界","科幻","剧情"],"note":"走进夜之城，用义体、枪械或黑客能力，为同一份委托找出不同解法。"},{"title":"霍格沃茨之遗","image":28,"category":"冒险与角色扮演","steam":"990080","alias":"Hogwarts Legacy 哈利波特","tags":["开放世界","魔法","探索"],"note":"在霍格沃茨学咒语、解谜题，骑上扫帚去城堡外探索。"},{"title":"我的世界","image":29,"category":"冒险与角色扮演","alias":"Minecraft MC 麦块","tags":["沙盒","建造","生存"],"note":"从第一块木头开始造一间过夜的小屋，也可以在创造模式搭起一座城。"},{"title":"燕云十六声","image":30,"category":"冒险与角色扮演","steam":"3564740","alias":"Where Winds Meet 燕云","tags":["开放世界","武侠","探索"],"note":"在江湖里访奇人、学武艺，沿着支线故事走进城郭与乡野。"},{"title":"消逝的光芒2","image":31,"category":"冒险与角色扮演","steam":"534380","alias":"Dying Light 2 消光2","tags":["跑酷","生存","开放世界"],"note":"在感染者出没的城市里攀墙、跃过屋顶，赶在夜色里找到安全的落脚点。"},{"title":"原神","image":32,"category":"冒险与角色扮演","alias":"Genshin Impact 原","tags":["开放世界","元素反应","探索"],"note":"在提瓦特攀山滑翔，切换队伍里的角色，让不同元素在战斗中相遇。"},{"title":"鸣潮","image":33,"category":"冒险与角色扮演","alias":"Wuthering Waves WuWa 鸣潮","tags":["开放世界","动作角色扮演","探索"],"note":"越过山崖追踪残象，收集声骸，在闪避和反击间切换角色。"},{"title":"崩坏：星穹铁道","image":34,"category":"冒险与角色扮演","alias":"Honkai Star Rail HSR 崩铁 星铁 星穹铁道","tags":["回合制","剧情","科幻"],"note":"登上星穹列车前往不同星球，在回合制战斗里分配战技点，击破弱点。"},{"title":"英雄联盟","image":35,"category":"竞技","alias":"League of Legends LOL 英雄联盟端游","tags":["MOBA","团队对抗","推塔"],"note":"分路对线、控制视野，再利用地图资源和团战优势推进到对方基地。"},{"title":"英雄联盟手游","image":36,"category":"竞技","alias":"League of Legends Wild Rift LOL手游 英雄联盟手游","tags":["MOBA","团队对抗","手游"],"note":"把峡谷里的补刀、支援和推塔搬到触屏上，和队友抢下关键资源。"},{"title":"王者荣耀","image":37,"category":"竞技","alias":"Honor of Kings 王者","tags":["MOBA","团队对抗","手游"],"note":"沿三路推进，在兵线和野区之间找支援时机，最终摧毁敌方水晶。"},{"title":"云顶之弈","image":38,"category":"竞技","alias":"Teamfight Tactics TFT 云顶","tags":["自走棋","阵容搭配","对战"],"note":"买弈子、凑羁绊、合装备。每一轮商店刷新都可能改变阵容方向。"},{"title":"金铲铲之战","image":39,"category":"竞技","alias":"金铲铲 铲铲","tags":["自走棋","阵容搭配","手游"],"note":"在有限的金币里权衡升级和刷新，再根据对手的站位调整棋盘。"},{"title":"钢铁雄心4","image":40,"category":"策略与棋类","steam":"394360","alias":"Hearts of Iron IV Hearts of Iron 4 HOI4 钢四 钢铁雄心IV","tags":["大战略","历史","模拟"],"note":"安排国策、科研与工业生产。前线能推进多远，也取决于后方的补给。"},{"title":"红色警戒","image":41,"category":"策略与棋类","alias":"Command and Conquer Red Alert 红警 RA2","tags":["即时策略","建造","对战"],"note":"铺电厂、建矿场、出坦克，再在侦察、扩张和防守之间分配资源。"},{"title":"三国杀","image":42,"category":"策略与棋类","alias":"三国杀","tags":["卡牌","回合制","对战"],"note":"观察每个人的出牌与目标，在身份、武将技能和手牌之间寻找胜机。"},{"title":"部落冲突","image":43,"category":"策略与棋类","alias":"Clash of Clans COC 部落","tags":["建造","策略","手游"],"note":"给自己的村庄排好防线，再带着配好的兵种寻找对方阵型的薄弱处。"},{"title":"海岛奇兵","image":44,"category":"策略与棋类","alias":"Boom Beach 海岛","tags":["建造","策略","手游"],"note":"从海滩登陆，用战舰火力和引导信号给部队打开一条进攻路线。"},{"title":"中国象棋","image":45,"category":"策略与棋类","alias":"象棋 Xiangqi Chinese Chess","tags":["棋类","回合制","对战"],"note":"隔着楚河汉界调动车马炮，既要找将军的路线，也得看住自己的九宫。"},{"title":"五子棋","image":46,"category":"策略与棋类","alias":"Gomoku 五连棋","tags":["棋类","回合制","对战"],"note":"在横、竖、斜线上连出五子。一个看似普通的落点，可能同时威胁两条线。"},{"title":"植物大战僵尸","image":47,"category":"策略与棋类","alias":"Plants vs Zombies PVZ 植物大战僵尸1","tags":["塔防","策略","单人"],"note":"攒阳光，铺向日葵，再给每一条草坪安排合适的防线。"},{"title":"植物大战僵尸2","image":48,"category":"策略与棋类","alias":"Plants vs Zombies 2 PVZ2","tags":["塔防","策略","手游"],"note":"把植物带进不同的时空，面对新地形和僵尸，重新安排每一排的阵容。"},{"title":"极限竞速：地平线4","image":49,"category":"竞速与节奏","steam":"1293830","alias":"Forza Horizon 4 FH4 地平线4 极限竞速4","tags":["竞速","开放世界","驾驶"],"note":"开车穿行英国乡间。季节一换，同一段弯道的抓地力也会跟着变。"},{"title":"极限竞速：地平线5","image":50,"category":"竞速与节奏","steam":"1551360","alias":"Forza Horizon 5 FH5 地平线5 极限竞速5","tags":["竞速","开放世界","驾驶"],"note":"在墨西哥的公路、沙丘和丛林间换车换路线，找一条自己的赛道。"},{"title":"QQ飞车","image":51,"category":"竞速与节奏","alias":"QQ Speed QQ飞车","tags":["竞速","漂移","对战"],"note":"贴着弯心漂移，攒下氮气，出弯时再把速度提起来。"},{"title":"QQ炫舞","image":52,"category":"竞速与节奏","alias":"QQ炫舞","tags":["音乐","节奏","多人"],"note":"跟着音乐输入舞步，在关键拍点完成判定，和舞伴合跳一曲。"},{"title":"节奏大师","image":53,"category":"竞速与节奏","alias":"节奏大师 Rhythm Master","tags":["音乐","节奏","手游"],"note":"看准下落的音符，把点按、长按和滑动接成一整段旋律。"},{"title":"人类一败涂地","image":54,"category":"休闲","steam":"477160","alias":"Human Fall Flat 人类一败涂地","tags":["物理","合作","解谜"],"note":"伸手抓住平台，拉动机关，和朋友一起用意想不到的姿势过关。"},{"title":"完蛋！我被美女包围了！","image":55,"category":"休闲","steam":"2322560","alias":"Love Is All Around 完蛋","tags":["互动影像","剧情","单人"],"note":"以第一人称进入真人影像，在对话与行动的选择中走向不同结局。"},{"title":"蛋仔派对","image":56,"category":"休闲","alias":"Eggy Party 蛋仔","tags":["派对","多人","闯关"],"note":"翻滚、跳跃、躲机关，和其他蛋仔一起冲过不断变化的障碍赛道。"},{"title":"球球大作战","image":57,"category":"休闲","alias":"球球大作战 球球","tags":["多人竞技","生存","手游"],"note":"吞下小球扩大体积，分身追击时也要给自己留条合并的退路。"},{"title":"贪吃蛇大作战","image":58,"category":"休闲","alias":"贪吃蛇 贪吃蛇大作战","tags":["多人竞技","生存","手游"],"note":"沿路吃光点让身体变长，再用走位封住其他小蛇的前进路线。"},{"title":"地铁跑酷","image":59,"category":"休闲","alias":"Subway Surfers 地铁跑酷","tags":["跑酷","手游","反应"],"note":"在三条铁轨之间变道，跳过路障，踩着滑板穿过列车。"},{"title":"神庙逃亡","image":60,"category":"休闲","alias":"Temple Run","tags":["跑酷","手游","反应"],"note":"在遗迹小路上转弯、跳跃和滑行，不给身后的追兵追上来的机会。"},{"title":"开心消消乐","image":61,"category":"休闲","alias":"开心消消乐 消消乐","tags":["三消","解谜","手游"],"note":"交换相邻的小动物，利用连锁消除，在有限步数里完成关卡目标。"},{"title":"保卫萝卜","image":62,"category":"休闲","alias":"Carrot Fantasy 保卫萝卜","tags":["塔防","策略","休闲"],"note":"沿怪物的行进路线摆放炮塔，清掉障碍物，守住终点的萝卜。"},{"title":"水果忍者","image":63,"category":"休闲","alias":"Fruit Ninja","tags":["手势","反应","手游"],"note":"看准抛起的水果，一刀划过多个目标，同时避开炸弹。"},{"title":"愤怒的小鸟","image":64,"category":"休闲","alias":"Angry Birds","tags":["物理","解谜","弹射"],"note":"拉开弹弓，瞄准支撑点，借建筑倒塌的连锁反应解决关卡。"},{"title":"会说话的汤姆猫","image":65,"category":"休闲","alias":"Talking Tom 汤姆猫","tags":["互动","养成","手游"],"note":"对着汤姆猫说句话，再听它用变调的声音把原话学一遍。"},{"title":"天天酷跑","image":66,"category":"休闲","alias":"天天酷跑","tags":["跑酷","横版","手游"],"note":"骑上坐骑一路向前，在跳跃和下滑之间躲开障碍，收集沿路的金币。"},{"title":"赛尔号","image":67,"category":"童年","alias":"赛尔号 SEER","tags":["精灵","收集","页游"],"note":"乘着赛尔号探索星球，捕捉和培养精灵，按属性安排出战阵容。"},{"title":"洛克王国","image":68,"category":"童年","alias":"洛克王国 Roco Kingdom","tags":["宠物","收集","页游"],"note":"在魔法王国探索场景、捕捉宠物，带着培养好的伙伴参加对战。"},{"title":"摩尔庄园","image":69,"category":"童年","alias":"摩尔庄园","tags":["经营","社交","页游"],"note":"穿上喜欢的装扮，照顾拉姆，去好友的庄园串串门。"},{"title":"奥比岛","image":70,"category":"童年","alias":"奥比岛","tags":["装扮","社交","页游"],"note":"给小屋换套家具，搭配自己的造型，再去岛上的各个场景找朋友。"},{"title":"奥拉星","image":71,"category":"童年","alias":"奥拉星","tags":["收集","回合制","页游"],"note":"和亚比一起探索星球，通过培养与进化，准备下一场对战。"},{"title":"造梦西游","image":72,"category":"童年","alias":"造梦西游","tags":["横版动作","闯关","页游"],"note":"选一位取经人出发，穿过层层关卡，挑战妖王，收集装备。"},{"title":"奥奇传说","image":73,"category":"童年","alias":"奥奇传说","tags":["精灵","阵容搭配","页游"],"note":"收集不同能力的精灵，调整阵型和出手顺序，迎接下一场挑战。"},{"title":"弹弹堂","image":74,"category":"童年","alias":"弹弹堂 DDTank","tags":["弹射","回合制","页游"],"note":"读风向、调角度、控制力度。地形被打出缺口，下一发就要重新瞄准。"},{"title":"QQ农场","image":75,"category":"童年","alias":"QQ农场","tags":["经营","社交","种植"],"note":"翻地、播种、收菜，等作物成熟的空当，还能去好友的农场看看。"},{"title":"QQ牧场","image":76,"category":"童年","alias":"QQ牧场","tags":["经营","社交","养成"],"note":"给牧场里的动物添上饲料，等它们长大，收获农副产品。"},{"title":"QQ餐厅","image":77,"category":"童年","alias":"QQ餐厅","tags":["经营","社交","模拟"],"note":"安排桌椅、准备食材、经营餐厅，再把赚来的金币用来扩建店面。"},{"title":"QQ宠物","image":78,"category":"童年","alias":"QQ宠物 Q宠","tags":["宠物","养成","互动"],"note":"给桌面上的小企鹅喂食、洗澡，安排学习和娱乐，陪它一点点长大。"},{"title":"黄金矿工","image":79,"category":"童年","alias":"Gold Miner 黄金矿工","tags":["街机","反应","休闲"],"note":"等吊钩摆到合适角度再出手，赶在时间耗尽前抓够目标金额。"},{"title":"超级玛丽","image":80,"category":"童年","alias":"Super Mario Bros 超级马里奥 超级玛丽","tags":["平台跳跃","闯关","横版"],"note":"跳过水管和沟壑，顶开问号砖块，跑到关卡尽头。"},{"title":"坦克大战","image":81,"category":"童年","alias":"Battle City 坦克大战","tags":["射击","守卫基地","合作"],"note":"开着坦克在砖墙间穿行，寻找射击角度，同时守住身后的基地。"}]</script>
 <script>const $ = s => document.querySelector(s)
 const $$ = s => [...document.querySelectorAll(s)]
 const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[\s：:/·，。]/g,'')
@@ -616,7 +890,13 @@ async function find(){
  work.forEach(p=>add('项目',p.title,p.id+'.html',p.short+p.tags.join(' ')+p.intro))
  portfolio.forEach(p=>add(p.kind,p.title,'projects.html#'+p.id,[p.subject,p.type,p.summary,...p.notes].join(' ')))
  posts.forEach(a=>add('文章',a.headline,a.local?a.id+'.html':'https://sihanli.blog.csdn.net/article/details/'+a.id,a.title+' '+a.series+' '+a.tag+' '+a.intro))
- games.forEach(g=>add('游戏',g.title,'games.html?q='+encodeURIComponent(g.title)+'#collection',g.category))
+ games.forEach(g=>{
+   const alias=g.alias||''
+   // For short abbreviations prefer whole aliases over fragments of other titles.
+   const short=/^[a-z0-9]{1,3}$/i.test(q)
+   const aliases=short?alias.split(' ').filter(w=>normalize(w)===q).join(' '):alias
+   add('游戏',g.title,'games.html?game='+g.image,[g.category,aliases,...(g.tags||[])].join(' '))
+ })
  cinema.forEach((rows,k)=>rows.forEach(([uid,title,y])=>add(k?'剧集':'电影',title+(y?' · '+y:''),'movies.html?q='+encodeURIComponent(title)+'&type='+(k?'tv':'movie')+'#collection')))
  show([...direct,...more.sort((a,b)=>a[3]-b[3])].slice(0,36))
  if(groups.some(g=>g.status==='rejected'))$('#cmd-status').textContent='部分目录暂未载入。'
@@ -655,24 +935,44 @@ document.addEventListener('keydown',e=>{
 </script>
 <script>// Observe each card's actual bounds, never the 4x3 sheet outside its clipping area.
 const sheets=(()=>{
- const requests=new Map(),waiting=new Set(),failed=new Set()
+ const requests=new Map(),waiting=new Set(),failed=new Set(),broken=new Set()
  const warning=$('.image-warning'),hero=$('.full-art'),small=$('.soft-art')
  let active=0,revision=0
  function notice(){
   for(const node of failed)if(node!==hero&&(!node.isConnected||node.closest('[hidden]')))failed.delete(node)
   warning.hidden=failed.size===0
  }
- function file(url){
-  if(!requests.has(url)){
-   const pending=new Promise((resolve,reject)=>{
-    const img=new Image()
-    img.decoding='async'
-    img.onload=()=>resolve(url)
-    img.onerror=()=>{requests.delete(url);reject(Error(url))}
-    img.src=url
-   })
-   requests.set(url,pending)
+ // Decode once, then reuse the same bytes for all cover positions, including
+ // browsers that re-request a URL when it moves from an Image to a CSS background.
+ async function download(url){
+  let src=url
+  if(location.protocol!=='file:'&&typeof URL.createObjectURL==='function'){
+   const timer=new AbortController()
+   const timeout=setTimeout(()=>timer.abort(),15000)
+   try{
+    const res=await fetch(url,{signal:timer.signal})
+    if(!res.ok)throw Error(url)
+    src=URL.createObjectURL(await res.blob())
+   }finally{clearTimeout(timeout)}
   }
+  const img=new Image()
+  try{
+   await new Promise((resolve,reject)=>{
+    img.onload=resolve
+    img.onerror=()=>reject(Error(url))
+    img.src=src
+   })
+   return src
+  }catch(error){
+   if(src!==url)URL.revokeObjectURL(src)
+   throw error
+  }
+ }
+ function file(url){
+  // One promise per sheet. Retry only clears failures, keeping decoded artwork.
+  if(!requests.has(url))requests.set(url,download(url+(revision?'?retry='+revision:'')).catch(error=>{
+   broken.add(url);throw error
+  }))
   return requests.get(url)
  }
  function visible(node){
@@ -683,12 +983,11 @@ const sheets=(()=>{
  async function fill(node){
   const {pack,back}=node.dataset
   const url='thumbs/'+pack+'.jpg'
-  const suffix=revision?'?retry='+revision:''
   try{
    let src
-   try{src=await file(url+suffix)}
+   try{src=await file(url)}
    catch{
-    src=await file(back+suffix)
+    src=await file(back)
     if(pack.startsWith('game-'))node.classList.add('single')
    }
    node.style.setProperty('--full','url("'+src+'")')
@@ -726,17 +1025,24 @@ const sheets=(()=>{
  }
  if(!watch)addEventListener('scroll',scan,{passive:true})
  // Keep the instant inline image visible until a full banner has decoded.
+ const compact=hero.closest('picture')?.querySelector('source')
+ const primary=hero.getAttribute('src'),mobile=compact?.srcset
  function banner(src,back,soft=false){
   failed.delete(hero);notice()
   small.hidden=!soft
   hero.hidden=true
   hero.dataset.main=src
   hero.dataset.back=back
+  if(compact){
+   if(src===primary)compact.srcset=mobile
+   else compact.removeAttribute('srcset')
+  }
   hero.src=src
  }
  hero.onload=()=>{hero.hidden=false;failed.delete(hero);notice()}
  hero.onerror=()=>{
   hero.hidden=true
+  if(compact?.srcset){compact.removeAttribute('srcset');return}
   if(hero.getAttribute('src')!==hero.dataset.back)hero.src=hero.dataset.back
   else{failed.add(hero);notice()}
  }
@@ -744,6 +1050,8 @@ const sheets=(()=>{
  if(hero.complete){if(hero.naturalWidth)hero.onload();else hero.onerror()}
  function retry(){
   revision++
+  for(const url of broken)requests.delete(url)
+  broken.clear()
   if(failed.has(hero))banner(hero.dataset.main.split('?')[0]+'?retry='+revision,hero.dataset.back,!small.hidden)
   failed.clear()
   scan()
@@ -757,64 +1065,248 @@ const sheets=(()=>{
 </script>
 <script>async function gameWall(){
  const games=await loadData('games')
- const featured=games.filter(g=>g.featured)
- const tiles=$$('.tile'),tabs=$$('.switches button'),q=$('#search'),genre=$('#genre'),modal=$('#game-view')
- const params=new URLSearchParams(location.search)
- let current=0,group=Math.max(0,tabs.findIndex(b=>b.textContent===params.get('group'))),filtered=[],active=0
- q.value=params.get('q')||''
- genre.value=params.get('genre')||''
- if(genre.selectedIndex<0)genre.selectedIndex=0
- const pad=n=>String(n).padStart(2,'0')
- $$('.carousel button').forEach((b,i)=>b.onclick=()=>{
-  current=(current+(i?1:-1)+featured.length)%featured.length
-  const item=featured[current]
-  sheets.banner(current?item.featured:'thumbs/arcade.jpg',current?'public/'+item.image+'.jpg':item.featured,!current)
-  $('h1').textContent=featured[current].title
-  $('#slide').textContent=pad(current+1)+' / '+pad(featured.length)
- })
- function render(){
-   tabs.forEach((t,i)=>t.setAttribute('aria-pressed',group===i))
-   filtered=games.filter((g,i)=>{
-    const show=(!group||(group===1?g.featured:g.regular))&&(!genre.value||g.category===genre.value)&&matches(g.title,q.value)
-    tiles[i].hidden=!show
-    return show
-   })
-   sheets.scan()
-   $('#count').textContent=filtered.length?filtered.length+' / '+games.length+' 款游戏':'没找到游戏，试试其他关键词。'
-   $('#reset').hidden=!(group||q.value||genre.value)
-   updateQuery({group:group?tabs[group].textContent:'',q:q.value,genre:genre.value})
+ const byId=new Map(games.map(g=>[String(g.image),g]))
+ const picks=games.filter(g=>g.featured),regulars=games.filter(g=>g.regular)
+ const tiles=$$('.tile'),tabs=$$('.switches button'),query=$('#search'),genre=$('#genre')
+ const wall=$('#collection'),grid=$('.game-grid'),view=$('#layout'),modal=$('#game-view')
+ const art=new Map(tiles.map(t=>[+t.dataset.id,t.querySelector('.sheet')]))
+ const entry=el=>byId.get(el.dataset.id)
+ let current=0,group='',list=false,filtered=[],pool=[],active=0,lastRandom=-1
+ const wrap=(n,length)=>(n%length+length)%length
+ // Swipe horizontally; leave vertical scrolling and pinch gestures to the browser.
+ function swipe(area,rotate){
+  let start
+  area.addEventListener('touchstart',e=>{
+   start=e.touches.length===1&&!e.target.closest('a,button')?e.touches[0]:null
+  },{passive:true})
+  area.addEventListener('touchend',e=>{
+   if(!start||e.touches.length)return
+   const x=e.changedTouches[0].clientX-start.clientX,y=e.changedTouches[0].clientY-start.clientY
+   start=null
+   if(Math.abs(x)>48&&Math.abs(x)>Math.abs(y)*1.6)rotate(x<0?1:-1)
+  },{passive:true})
+  area.addEventListener('touchcancel',()=>{start=null})
  }
- function showGame(i){
-  active=(i+filtered.length)%filtered.length
-  const g=filtered[active]
-  $('#game-title').textContent=g.title
-  const image=$('#game-view img')
-  image.hidden=false
-  image.onerror=()=>{
-   image.hidden=true
-   const fallback=tiles.find(t=>Number(t.dataset.id)===g.image).querySelector('.sheet').cloneNode(true)
-   delete fallback.dataset.busy
-   image.before(fallback)
-   sheets.scan()
+ const choices=$$('.featured-choice'),blur=$('.soft-art'),firstPreview=blur.src
+ function selectFeature(i){
+  const index=wrap(i,picks.length)
+  if(index===current)return
+  current=index
+  const g=picks[index]
+  const title=$('.feature-text h1')
+  title.textContent=g.title
+  if(g.best&&g.title.endsWith('2')){
+   title.textContent=g.title.slice(0,-1)
+   const n=document.createElement('em');n.textContent='2';title.append(n)
   }
-  modal.querySelector('.sheet')?.remove()
-  image.src='public/'+g.image+'.jpg'
-  $('#game-type').textContent=g.category+(g.regular?'　·　常玩':'')
-  $('#counter').textContent=active+1+' / '+filtered.length
-  $('#prev').disabled=$('#next').disabled=filtered.length===1
-  if(!modal.open)modal.showModal()
+  $('#arcade').dataset.slide=index
+  $('#honor').textContent=g.best?'个人最佳':g.regular?'常玩神作':'个人精选'
+  $('#edition').textContent=g.en
+  $('#feature-note').textContent=g.note
+  $('.hero-detail').href=permalink(g)
+  choices.forEach((b,j)=>b.setAttribute('aria-pressed',index===j))
+  blur.src=choices[index].dataset.preview||firstPreview
+  sheets.banner(index?g.featured:'thumbs/arcade.jpg',index?'public/'+g.image+'.jpg':g.featured,true)
  }
- tiles.forEach((a,i)=>a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();showGame(filtered.indexOf(games[i]))}})
- $('#prev').onclick=()=>showGame(active-1)
- $('#next').onclick=()=>showGame(active+1)
- modal.onkeydown=e=>{if(e.key==='ArrowLeft')showGame(active-1);if(e.key==='ArrowRight')showGame(active+1)}
- tabs.forEach((b,i)=>b.onclick=()=>{group=i;render()})
- q.oninput=genre.onchange=render
- $('#reset').onclick=()=>{q.value='';genre.value='';group=0;render();q.focus()}
- render()
- if(q.value)$('#collection').scrollIntoView()
+ choices.forEach((b,i)=>b.onclick=()=>selectFeature(i))
+ $$('.turn').forEach((b,i)=>b.onclick=()=>selectFeature(current+(i?1:-1)))
+ $('.carousel').onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  selectFeature(current+(e.key==='ArrowRight'?1:-1))
+  choices[current].focus({preventScroll:true})
+ }
+ swipe($('#arcade'),dir=>selectFeature(current+dir))
+
+ const strip=$('.frequent-list'),arrows=$$('.rail-nav button')
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ function bounds(){
+  arrows[0].disabled=strip.scrollLeft<2
+  arrows[1].disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2
+ }
+ arrows.forEach((b,i)=>b.onclick=()=>{
+  const step=strip.children[1].offsetLeft-strip.children[0].offsetLeft
+  strip.scrollBy({left:(i?1:-1)*step*Math.max(1,Math.floor(strip.clientWidth/step)),behavior:motion.matches?'instant':'smooth'})
+ })
+ strip.addEventListener('scroll',bounds,{passive:true})
+ addEventListener('resize',bounds)
+ bounds()
+
+ // An exact short alias (OW, MC, FH5…) wins over substrings in other English names.
+ const clean=s=>normalize(s).replace(/[-!！,.\u2013\u2014]/g,'')
+ const terms=games.map(g=>({
+  g,words:[g.title,...g.alias.split(' '),...g.tags,g.category].map(clean),
+  text:clean([g.title,g.alias,g.category,...g.tags].join('|'))
+ }))
+ function matchingGames(){
+  const words=query.value.trim().split(/\s+/).map(clean).filter(Boolean)
+  const strict=words.map(w=>/^[a-z0-9]{1,3}$/.test(w)&&terms.some(r=>r.words.includes(w)))
+  return new Set(terms.filter(r=>words.every((w,i)=>strict[i]?r.words.includes(w):r.text.includes(w))).map(r=>r.g))
+ }
+ function filtersFromURL(){
+  const params=new URLSearchParams(location.search)
+  group=tabs.find(b=>b.dataset.group===params.get('group'))?.dataset.group||''
+  list=params.get('view')==='list'
+  query.value=params.get('q')||''
+  genre.value=params.get('genre')||''
+  if(genre.selectedIndex<0)genre.selectedIndex=0
+ }
+ function render(sync=true){
+  const found=matchingGames()
+  tabs.forEach(t=>t.setAttribute('aria-pressed',group===t.dataset.group))
+  filtered=[]
+  for(const t of tiles){
+   const g=entry(t)
+   const belongs=!group||(group==='神作'&&g.featured)||(group==='常玩'&&g.regular)||(group==='童年'&&g.category==='童年')
+   t.hidden=!(belongs&&found.has(g)&&(!genre.value||genre.value===g.category))
+   if(!t.hidden)filtered.push(g)
+  }
+  grid.classList.toggle('list-view',list)
+  view.setAttribute('aria-pressed',list)
+  view.title=list?'切换到网格视图':'切换到列表视图'
+  view.setAttribute('aria-label',view.title)
+  const narrowed=!!(query.value||group||genre.value)
+  $('#count').textContent=!filtered.length?'没有匹配的游戏':narrowed?'找到 '+filtered.length+' 款游戏':''
+  $('#no-games').hidden=!!filtered.length
+  $('#reset').hidden=!narrowed
+  $('#shuffle').disabled=!filtered.length
+  if(sync)updateQuery({group,q:query.value,genre:genre.value,view:list?'list':'',game:''})
+  sheets.scan()
+ }
+ function apply(){
+  const deep=wall.getBoundingClientRect().top<0
+  render()
+  if(deep)wall.scrollIntoView()
+ }
+ tabs.forEach(b=>b.onclick=()=>{group=b.dataset.group;apply()})
+ query.oninput=genre.onchange=apply
+ view.onclick=()=>{list=!list;apply()}
+ function filterTag(tag){
+  group='';genre.value='';query.value=tag
+  render()
+  wall.scrollIntoView()
+  if(tag)tiles.find(t=>!t.hidden)?.focus({preventScroll:true})
+  else query.focus({preventScroll:true})
+ }
+ $('#reset').onclick=()=>filterTag('')
+ $$('#no-games button').forEach(b=>b.onclick=()=>filterTag(b.textContent))
+ const top=$('.wall-top')
+ top.onclick=e=>{e.preventDefault();$('.back').click()}
+ function floatTop(){top.hidden=scrollY<innerHeight*1.25}
+ addEventListener('scroll',floatTop,{passive:true});floatTop()
+
+ // Each game has a stable URL. Stepping through a selection creates only one Back stop.
+ function permalink(g){
+  const url=new URL(location.href)
+  url.search='';url.hash='';url.searchParams.set('game',g.image)
+  return url.href
+ }
+ function updateGameURL(g,push){
+  const url=new URL(location.href)
+  url.searchParams.set('game',g.image)
+  url.hash=''
+  if(push)history.pushState({gameView:true},'',url)
+  else history.replaceState(history.state,'',url)
+ }
+ function picture(g){
+  const img=$('.game-shot img'),backup=art.get(g.image).cloneNode(true)
+  delete backup.dataset.busy
+  $('#game-preview').replaceChildren(backup)
+  img.hidden=true
+  img.onload=()=>{img.hidden=false}
+  img.onerror=()=>{img.hidden=true}
+  img.src='public/'+g.image+'.jpg'
+  sheets.scan()
+ }
+ function draw(i){
+  active=wrap(i,pool.length)
+  const g=pool[active]
+  $('#game-title').textContent=g.title
+  $('#game-note').textContent=g.note
+  $('#game-type').textContent=[g.category,g.best?'个人最佳':g.featured?'神作':'',g.regular?'常玩':''].filter(Boolean).join('　/　')
+  $('#game-tags').replaceChildren(...g.tags.map(tag=>{
+   const b=document.createElement('button')
+   b.textContent=tag;b.setAttribute('aria-label',tag+'，筛选游戏')
+   b.onclick=()=>{
+    // This link replaces the open detail with matching games.
+    modal.close()
+    filterTag(tag)
+   }
+   return b
+  }))
+  $('#counter').textContent=(active+1)+' / '+pool.length
+  $('#prev').disabled=$('#next').disabled=pool.length<2
+  $('#share-game span').textContent='复制链接';$('#share-status').textContent=''
+  picture(g)
+  modal.scrollTop=0
+ }
+ function open(g,items,push=true){
+  pool=items.includes(g)?items:games
+  if(push)updateGameURL(g,true)
+  draw(pool.indexOf(g))
+  if(!modal.open)modal.showModal()
+  sheets.scan()
+ }
+ function step(dir){
+  if(pool.length<2)return
+  draw(active+dir);updateGameURL(pool[active],false)
+ }
+ $('#prev').onclick=()=>step(-1)
+ $('#next').onclick=()=>step(1)
+ modal.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+ }
+ swipe($('.game-shot'),step)
+ modal.addEventListener('close',()=>{
+  if(modal.open)return
+  $('#game-preview').replaceChildren()
+  if(new URLSearchParams(location.search).has('game')){
+   if(history.state?.gameView)history.back()
+   else updateQuery({game:''})
+  }
+ })
+ addEventListener('popstate',()=>{
+  const g=byId.get(new URLSearchParams(location.search).get('game'))
+  if(g){open(g,filtered,false);return}
+  if(modal.open)modal.close()
+  filtersFromURL();render(false)
+ })
+ $('#share-game').onclick=async()=>{
+  const g=pool[active],url=permalink(g)
+  try{
+   await navigator.clipboard.writeText(url)
+   if(pool[active]===g)$('#share-game span').textContent='已复制'
+  }catch{if(pool[active]===g)$('#share-status').textContent=url}
+ }
+ function link(a,game,source){
+  a.href=permalink(game())
+  a.setAttribute('aria-haspopup','dialog')
+  a.onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   e.preventDefault();open(game(),source())
+  }
+ }
+ for(const t of tiles){
+  const g=entry(t)
+  const note=document.createElement('span');note.className='tile-note';note.textContent=g.note
+  t.append(note)
+  link(t,()=>g,()=>filtered)
+ }
+ $$('.frequent').forEach(t=>link(t,()=>entry(t),()=>regulars))
+ link($('.hero-detail'),()=>picks[current],()=>picks)
+ $('#shuffle').onclick=()=>{
+  const options=filtered.filter(g=>g.image!==lastRandom)
+  const g=options[Math.floor(Math.random()*options.length)]||filtered[0]
+  if(!g)return
+  lastRandom=g.image
+  open(g,filtered)
+ }
+ filtersFromURL();render(false)
+ const target=byId.get(new URLSearchParams(location.search).get('game'))
+ if(target)open(target,filtered,false)
+ else if(query.value||group||genre.value||location.hash==='#collection')wall.scrollIntoView()
 }
-gameWall().catch(()=>downloadError($('#count')))
+gameWall().catch(e=>{downloadError($('#count'));console.error(e)})
 </script>
 </body>
 </html>

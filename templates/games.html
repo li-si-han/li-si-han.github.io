@@ -1,25 +1,82 @@
-<div class="wrap archive">
- <section class="banner" id="arcade">
-  <img class="hero-art soft-art" src="{{preview}}" alt="">
-  <img id="cover" class="hero-art full-art" src="thumbs/arcade.jpg" data-back="{{game_img}}" fetchpriority="high" alt="">
-  <div class="bill"><span class="eyebrow">GAME WALL　 /　 个人精选</span>
-  <h1 aria-live="polite">{{game_name}}</h1>
-  <div class="carousel interactive"><button aria-label="上一个游戏">←</button><span id="slide">01 / {{slide_count}}</span><button aria-label="下一个游戏">→</button></div></div>
- </section>
- <section id="collection">
-  <div class="archive-head"><h2>游戏墙</h2><span class="muted">{{games}} 款游戏与系列</span></div>
-  <div class="toolbar interactive">
-   <div class="switches"><button aria-pressed="true">全部</button><button aria-pressed="false">神作</button><button aria-pressed="false">常玩</button></div>
-   <label class="field">{{search}}<input type="search" id="search" placeholder="搜索游戏" aria-label="搜索游戏"></label>
-   <select id="genre" aria-label="游戏类型"><option value="">全部类型</option>{{genres}}</select>
+<div class="arcade">
+ <section id="arcade" class="spotlight" aria-label="三款精选游戏" aria-roledescription="轮播">
+  <div class="feature-art">
+   <img class="hero-art soft-art" src="{{preview}}" alt="">
+   <picture>
+    <source media="(max-width: 740px)" srcset="thumbs/arcade-mobile.jpg">
+    <img id="cover" class="hero-art full-art" src="thumbs/arcade.jpg" data-back="{{game_img}}" fetchpriority="high" alt="">
+   </picture>
   </div>
-  <div class="image-warning" role="status" hidden>部分封面暂未载入 <button class="reset" id="retry-art">重试图片</button></div>
-  <div class="result-line"><span id="count" role="status"></span><button class="reset" id="reset" hidden>重置筛选</button></div>
-  <div class="game-grid">{{all_games}}</div>
+  <div class="wrap feature-wrap">
+   <div class="feature-text" aria-live="polite" aria-atomic="true">
+    <div class="feature-kicker">{{star}}<strong id="honor">个人最佳</strong><span id="edition" lang="en">{{edition}}</span></div>
+    <h1>{{game_name}}</h1>
+    <p id="feature-note">{{note}}</p>
+   </div>
+   <div class="feature-actions">
+    <a href="public/0.jpg" class="hero-detail">查看详情 {{out}}</a>
+    <a href="#collection" class="go-games">浏览游戏墙 {{arrow}}</a>
+   </div>
+   <div class="carousel interactive" role="group" aria-label="切换精选游戏">
+    <button class="turn" aria-label="上一个游戏">{{arrow}}</button>
+    <div class="featured-covers">{{featured}}</div>
+    <button class="turn" aria-label="下一个游戏">{{arrow}}</button>
+   </div>
+  </div>
  </section>
+ <div class="wrap">
+  <section class="regulars" aria-labelledby="frequent-title">
+   <div class="games-head">
+    <h2 id="frequent-title">{{game}}常玩游戏</h2>
+    <div class="rail-nav interactive">
+     <button aria-label="常玩游戏向左翻页">{{arrow}}</button>
+     <button aria-label="常玩游戏向右翻页">{{arrow}}</button>
+    </div>
+   </div>
+   <div class="frequent-list">{{regulars}}</div>
+  </section>
+  <section id="collection" aria-labelledby="library-title">
+   <div class="games-head library-head">
+    <h2 id="library-title">游戏墙 <small>{{games}} 款或系列</small></h2>
+    <button class="shuffle-game interactive" id="shuffle">{{dice}} 随机一款</button>
+   </div>
+   <div class="shelf-tools interactive">
+    <div class="switches" role="group" aria-label="游戏分组">
+     <button data-group="" aria-pressed="true">全部 <span>{{games}}</span></button>
+     <button data-group="神作" aria-pressed="false">神作 <span>{{n_best}}</span></button>
+     <button data-group="常玩" aria-pressed="false">常玩 <span>{{n_regular}}</span></button>
+     <button data-group="童年" aria-pressed="false">童年 <span>{{n_classics}}</span></button>
+    </div>
+    <div class="shelf-options">
+     <label class="field">{{search}}<input type="search" id="search" autocomplete="off" placeholder="搜名称、简称或玩法" aria-label="搜名称、简称或玩法"></label>
+     <select id="genre" aria-label="按类型筛选"><option value="">全部类型</option>{{genres}}</select>
+     <button class="icon-btn" id="layout" aria-label="切换到列表视图" title="切换到列表视图" aria-pressed="false">{{list}}{{grid}}</button>
+    </div>
+   </div>
+   <div class="image-warning" role="status" hidden>部分封面暂未载入 <button class="reset" id="retry-art">重试图片</button></div>
+   <div class="filter-report"><span id="count" role="status"></span><button class="reset" id="reset" hidden>清除筛选</button></div>
+   <div class="game-grid">{{all_games}}</div>
+   <div id="no-games" hidden><p>换个关键词，或试试这些玩法。</p><div class="tag-buttons"><button>开放世界</button><button>跑酷</button><button>塔防</button></div></div>
+  </section>
+ </div>
+ <a class="wall-top interactive" href="#top" aria-label="返回页面顶部" hidden>{{arrow}}</a>
 </div>
-<dialog id="game-view" aria-labelledby="game-title">
- <div class="modal-top"><h2 id="game-title"></h2><button class="close icon-btn" aria-label="关闭">{{close}}</button></div>
- <img alt=""><div class="line"><span id="game-type"></span><span id="counter"></span></div>
- <div class="line"><button class="outline" id="prev">← 上一个</button><button class="outline" id="next">下一个 →</button></div>
+<dialog id="game-view" aria-labelledby="game-title" aria-describedby="game-note">
+ <div class="game-shot">
+  <div id="game-preview"></div>
+  <img alt="" decoding="async">
+  <button class="close icon-btn" aria-label="关闭游戏详情" autofocus>{{close}}</button>
+ </div>
+ <div class="game-body">
+  <div class="game-meta"><span id="game-type"></span><button id="share-game">{{chain}}<span>复制链接</span></button></div>
+  <h2 id="game-title" aria-live="polite"></h2>
+  <p id="game-note"></p>
+  <div class="game-related"><small>按玩法筛选</small><div class="tag-buttons" id="game-tags"></div></div>
+  <div class="game-step">
+   <button id="prev" aria-label="上一款游戏">{{arrow}} 上一款</button>
+   <span id="counter"></span>
+   <button id="next" aria-label="下一款游戏">下一款 {{arrow}}</button>
+  </div>
+  <div id="share-status" role="status"></div>
+ </div>
 </dialog>
