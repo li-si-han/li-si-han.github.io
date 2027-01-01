@@ -16,13 +16,22 @@
 <path d="M2-42Q-12-46-19-41T-45-40Q-31-33-19-38T1-38" fill="#b13644"/>
 </g>
 </svg>
-<div class="wrap"><small>SIHAN　 /　 CINEMA</small><h1>电影放映室</h1><button class="primary" id="pick">今晚看什么　↗</button></div>
+<div class="wrap"><small>SIHAN　 /　 CINEMA</small><h1>电影放映室</h1><button class="primary" id="rewatch">随机重温　↗</button></div>
 </section>
-<section class="wrap">
+<section class="wrap" id="collection">
+<div class="row"><h2>看过的影视</h2><input type="search" id="search" aria-label="搜索片名或年份" placeholder="搜索片名或年份"></div>
+<div class="tabs" id="categories"><button aria-pressed="true">电影</button><button aria-pressed="false">电视剧</button></div>
+<p id="total" role="status"></p>
+<div class="grid films" id="shelf"></div>
+<button id="nextPage">显示更多</button>
+</section>
+<dialog id="lucky" aria-labelledby="luckyTitle"><small>SIHAN　/　随机重温</small><h2 id="luckyTitle"></h2><div class="row"><button onclick="this.closest('dialog').close()">关闭</button><button id="roll">再抽一次</button><a target="_blank" rel="noopener noreferrer">豆瓣详情 ↗</a></div></dialog>
+<section class="wrap" id="personal">
+<details><summary>访客工具 · 本地片单</summary><button id="pick">从主题精选随机选片 ↗</button>
 <div class="row"><h2>光影片单</h2><small>VOL. 01　/　时空与远方</small></div>
 <div class="tabs"><button id="all" aria-pressed="true">主题精选</button><button id="seen" aria-pressed="false">已看</button><button id="add">＋ 添加片名</button><button id="copy" hidden>复制片单</button></div>
 <p id="notice" role="status"></p>
-<div class="grid films"></div>
+<div class="grid films" id="mine"></div></details>
 </section></main>
 <dialog id="edit" aria-labelledby="editTitle"><h2 id="editTitle">添加看过的电影</h2><p>每行一部，也可以用顿号分隔。仅保存在当前浏览器。</p><form method="dialog"><textarea aria-label="电影片名" required maxlength="8000" placeholder="输入或粘贴片名"></textarea><div class="row"><button type="button" onclick="this.closest('dialog').close()">取消</button><button class="primary">加入已看</button></div></form></dialog>
 <dialog id="choice" aria-labelledby="selected"><small>TONIGHT　 /　 今晚放映</small><h2 id="selected"></h2><p id="synopsis"></p><div class="row"><button onclick="this.closest('dialog').close()">关闭</button><button id="again">换一部</button><button id="mark" class="primary">标为已看</button></div></dialog>
@@ -88,7 +97,7 @@ function render(){
   $('#seen').setAttribute('aria-pressed',only)
   $('#copy').hidden=!watched.size
   $('#notice').textContent=(only?(watched.size?'点击海报可移出已看。':'还没有记录，可以从主题精选勾选或添加片名。'):'点击海报，勾选你看过的电影。')+(temporary?'浏览器未能保存，请在离开前复制片单。':'记录仅保存在当前浏览器。')
-  const grid=$('.films')
+  const grid=$('#mine')
   grid.replaceChildren()
   for(const name of only?watched:films.map(f=>f[0])){
     const i=films.findIndex(f=>f[0]===name)
@@ -124,4 +133,5 @@ $('#mark').onclick=()=>{watched.add(last[0]);save();$('#choice').close()}
 render()
 </script>
 
+<script src="catalog.js"></script>
 </body></html>
