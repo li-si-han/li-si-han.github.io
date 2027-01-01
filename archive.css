@@ -106,3 +106,6 @@ summary{cursor:pointer;color:var(--accent)}
 .site-foot{display:flex;flex-wrap:wrap;gap:20px;border-top:1px solid var(--line);padding:30px 0 45px;font-size:14px}
 .site-foot span{margin-right:auto}
 @media(max-width:480px){.bar .back{display:none}.bar nav{gap:clamp(12px,5vw,22px)}.site-foot{gap:12px;font-size:12px}}
+
+.skip{position:fixed;top:8px;left:10px;z-index:10;transform:translateY(-180%);background:#fff;color:#111;padding:10px 18px;border-radius:6px}.skip:focus{transform:none}main:focus{outline:none}html{scroll-padding-top:76px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent,#73efdf);outline-offset:3px}summary{cursor:pointer}
+@media(max-width:759px){.back,nav a{min-height:42px;display:inline-flex;align-items:center}.site-foot a{padding:8px 0}.site-foot{align-items:center}}

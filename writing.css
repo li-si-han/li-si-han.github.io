@@ -17,8 +17,8 @@ h1{font:650 clamp(34px,3vw,50px)/1.22 system-ui;letter-spacing:-.04em}
 h2{font:550 clamp(28px,3.3vw,54px)/1.18 system-ui;letter-spacing:-.04em;margin:22px 0 16px}
 .feature p{font-size:16px;line-height:1.8;color:#404759}
 .feature-copy span{display:inline-block;margin-top:30px;color:#183191;font-weight:600}
-canvas{display:block;width:100%;height:auto}
-.feature canvas{height:100%;object-fit:cover}
+.cover{display:block;width:100%;height:auto}
+.feature .cover{height:100%;object-fit:contain;background:#e8edfa}
 section{padding:50px 0 75px}
 .filters{border-bottom:1px solid var(--line);padding-bottom:15px;flex-wrap:wrap}
 .topics{gap:26px;flex-wrap:wrap}
@@ -28,13 +28,13 @@ section{padding:50px 0 75px}
 input{width:175px;border-radius:22px;background:#fff}
 #result{margin:16px 0 20px}
 #stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:46px 24px}
-#stories canvas{border-radius:12px;margin-bottom:18px}
-#stories a:hover canvas{filter:saturate(1.25)}
+#stories .cover{border-radius:12px;margin-bottom:18px}
+#stories a:hover .cover{filter:saturate(1.25)}
 .info{gap:14px;color:#303847;font-weight:600}
 time{font-weight:400;font-variant-numeric:tabular-nums}
 h3{margin:8px 0;font-size:clamp(20px,1.55vw,24px);font-weight:600;letter-spacing:-.025em;line-height:1.4;overflow-wrap:anywhere}
 #stories.list{display:block}
-.list canvas{display:none}
+.list .cover{display:none}
 .list .story{display:grid;align-items:center;grid-template-columns:210px 1fr 23%;gap:20px;padding:19px 0;border-bottom:1px solid var(--line)}
 .list .info{flex-direction:row-reverse;justify-content:flex-end}
 .list h3{font-size:18px}
@@ -46,7 +46,7 @@ h3{margin:8px 0;font-size:clamp(20px,1.55vw,24px);font-weight:600;letter-spacing
 @media(max-width:759px){
  .mast{margin:25px 0 20px}.mast a{font-size:12px}
  .feature{display:flex;flex-direction:column-reverse;align-items:stretch}
- .feature canvas{height:auto;aspect-ratio:2.1}
+ .feature .cover{height:auto;aspect-ratio:1.8}
  .feature-copy{padding:22px}
  h2{margin:12px 0;font-size:30px}
  .feature-copy span{margin-top:14px;font-size:14px}

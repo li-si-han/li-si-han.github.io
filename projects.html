@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e16"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080e16'/%3E%3Cpath d='M5 24L16 6M15 26L26 8' stroke='%2373efdf' stroke-width='5'/%3E%3C/svg%3E"><title>项目 · Sihan Li</title><link rel="stylesheet" href="archive.css?v=nav3"><style>
+main.wrap{max-width:1210px}
+.mast{padding:60px 0 32px}
+h1{margin:6px 0 26px;font-size:clamp(40px,5vw,76px)}
+.jump{display:flex;flex-wrap:wrap;gap:12px 28px;color:#c1d2e8}
+article{scroll-margin-top:72px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:58px 0}
+img{width:100%;height:auto;display:block;border-radius:16px}
+h2{font-size:clamp(24px,2.3vw,36px);margin:10px 0;line-height:1.3}
+p{font-size:16px;color:#c0cddd;line-height:1.85}
+.meta{font:14px/1.7 monospace;color:var(--accent);margin:16px 0}
+summary{cursor:pointer;padding:14px 0}
+details{border-top:1px solid var(--line)}
+details p{margin:0 0 18px}
+.source{color:var(--accent);text-decoration:underline;text-underline-offset:5px}article{scroll-margin-top:4px}.calc{padding:16px 18px;background:#132234;border-radius:12px;margin-bottom:20px}.calc label,.calc output{display:block}.calc input{display:block;accent-color:#73efdf;width:100%;padding:0;margin:12px 0}.calc output{font-size:15px;color:#98f5e3;font-variant-numeric:tabular-nums}.calc b{float:right}.calc span{font-size:14px;color:#b6c9df}.calc input:focus-visible{outline-offset:4px}
+@media(max-width:850px){article{display:block;padding:30px 0}.mast{padding:34px 0 26px}.jump{font-size:14px}img{margin-bottom:24px}}
+</style><meta name="description" content="李思涵的项目与竞赛，了解微博舆情监测系统和 NVIDIA Nemotron 推理挑战，试算 LoRA 参数量。"></head>
+<body><a class="skip" href="#content">跳至正文</a><header><div class="wrap bar"><a class=logo href="./#hero" aria-label="Sihan 首页"><svg viewBox="0 0 32 32" fill="none" stroke="#73efdf" stroke-width="4"><path d="M3 23 14 5h6L9 23zM14 27 26 8h4L19 27z"/></svg>SIHAN</a><nav aria-label="主导航"><a href="./#hero">主页</a><a href="blog.html">博客</a><a aria-current="page" href="projects.html">项目</a><a href="movies.html">电影</a><a href="games.html">游戏</a></nav><a class="back" href="https://github.com/li-si-han" rel="noopener" target="_blank">GitHub ↗</a></div></header><main id="content" tabindex="-1" class="wrap">
+<div class="mast"><small>SIHAN LI　 /　 SELECTED WORK</small><h1>项目与竞赛</h1>
+<div class="jump"><a href="#weibo">01　舆情监测 ↓</a><a href="#nemotron">02　Nemotron ↓</a></div></div>
+<article id="weibo"><img width="720" height="400" src="covers/weibo.svg" alt="微博舆情系统数据流程示意图">
+<div><small>01　/　本科毕业设计</small><h2>社交媒体舆情监测系统</h2>
+<p>把微博文章与评论按微博 ID 关联，分别观察话题分布、互动量和评论情感。文章的点赞数反映互动热度，评论的情感倾向由中文 BERT 分类。</p>
+<div class="meta">Python　BERT　MySQL　Flask　ECharts</div>
+<details><summary>数据如何进入图表？</summary><p>采集文章与评论后，先清洗文本，再关联对应的微博。MySQL 保存数据，Flask 查询并汇总分类和点赞数，ECharts 将结果绘成分类占比图和点赞排行。</p></details>
+<details><summary>为什么分开看热度和情感？</summary><p>高点赞的文章也可能引起争议。把点赞排行和评论分类分开呈现，可以分别回答“哪些内容引发互动”和“评论表达了怎样的态度”。</p></details>
+<a class="source" href="blog.html?topic=深度学习">延伸阅读 · 深度学习文章 →</a></div></article>
+<article id="nemotron"><img width="720" height="400" src="covers/nemotron.svg" alt="LoRA 冻结原权重并训练两个低秩矩阵的原理示意图">
+<div><small>02　/　KAGGLE　 ·　个人得分 0.91</small><h2>NVIDIA Nemotron 推理挑战</h2>
+<p>围绕约束推理任务，研究不同题型的数据构造、推理过程生成和 LoRA 微调。重点是如何组织监督微调样本，以及如何把模型输出整理成比赛要求的提交格式。</p>
+<div class="meta">LLM　LoRA　SFT　BF16</div>
+<div class="calc">
+<label for="rank">LoRA 秩 <b id="r">8</b></label>
+<input type="range" min="1" max="128" value="8" id="rank">
+<output for="rank" id="params">65,536 个可训练参数 · 原矩阵的 0.39%</output>
+<span>以 4096 × 4096 的单层权重为例</span>
+</div>
+<details><summary>LoRA 如何减少可训练参数？</summary><p>冻结原始权重 W₀，训练两个低秩矩阵 A 与 B。每增加一阶，A 增加一行，B 增加一列。上面的示例每阶增加 8,192 个参数，计算时只统计这两个矩阵。</p></details>
+<details><summary>训练脚本里关注哪些设置？</summary><p>比较 BF16 与 FP16 的数值范围，跟踪学习率如何从预热阶段过渡到余弦衰减，再检查推理输出能否正确整理为提交文件。</p></details>
+<a class="source" href="https://www.kaggle.com/competitions/nvidia-nemotron-model-reasoning-challenge" target="_blank" rel="noopener noreferrer">查看 Kaggle 赛题 ↗</a>
+</div></article></main><footer class="wrap site-foot"><span>© Sihan Li</span><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></footer><script>
+const rank=document.querySelector('#rank')
+function calculate(){
+ const n=Number(rank.value)*8192
+ document.querySelector('#r').textContent=rank.value
+ document.querySelector('#params').value=n.toLocaleString('en-US')+' 个可训练参数 · 原矩阵的 '+(100*n/4096**2).toFixed(2)+'%'
+}
+rank.oninput=calculate
+calculate()
+</script></body></html>
