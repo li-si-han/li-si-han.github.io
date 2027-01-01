@@ -7,7 +7,7 @@
 <meta name="description" content="搜索游戏收藏，浏览泰坦陨落 2、永劫无间与守望先锋等游戏。">
 <meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="https://li-si-han.github.io/games.html">
-<link rel="icon" href="assets/mark.svg?v=r10">
+<link rel="icon" href="assets/mark.svg?v=r11">
 <meta property="og:title" content="游戏墙 · 李思涵">
 <meta property="og:description" content="搜索游戏收藏，浏览泰坦陨落 2、永劫无间与守望先锋等游戏。">
 <meta property="og:url" content="https://li-si-han.github.io/games.html">
@@ -17,17 +17,262 @@ try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.da
 document.documentElement.classList.add('js')
 </script>
 <link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=r10">
-<link rel="stylesheet" href="archive.css?v=r10">
+<style>@font-face{font-family:Space;src:url(assets/space.woff) format("woff");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#f6f6ef;--ink:#0e213a;--muted:#56606e;--line:#d3d6d4;--tint:#e7edf4;--brand:#184c99;--paper:#fff;--soft:#f1f2f3;--bg-nav:#f6f6eff5;--accent:#184c99;--height:72px;--signal:#e25017;--font:Space,Arial,sans-serif}
+[data-theme=night]{color-scheme:dark;--bg:#0b1523;--ink:#eff4fc;--muted:#aebcd2;--line:#2d3848;--tint:#182844;--brand:#96baff;--paper:#171f2b;--soft:#1b2533;--bg-nav:#0b1523f5;--accent:#96baff}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--height) + 17px)}
+body,h1,h2,h3,p,figure,ol,ul{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{color:#fff;background:#3155d7}
+h1,h2,h3,strong,b{font-weight:700}
+h1,h2,h3{line-height:1.35;letter-spacing:-.03em;text-wrap:pretty}
+h1{font-size:clamp(40px,4.6vw,72px)}
+h2{font-size:clamp(23px,2vw,32px)}
+h3{font-size:clamp(18px,1.5vw,22px)}
+p{color:var(--muted);line-height:1.85;text-wrap:pretty}
+small,.muted{color:var(--muted);font-size:14px}
+input,textarea,button,select,a{font:inherit;color:inherit}
+button,a,select,summary,input[type=range]{cursor:pointer}
+button{padding:0;border:0;background:none}
+a{text-decoration:none}
+a,button{transition:color .18s,background .18s,border-color .18s}
+a:hover,button:hover,nav [aria-current]{color:var(--brand)}
+input,textarea,select{border:1px solid var(--line);border-radius:9px;background:var(--paper);font-size:15px;padding:10px 13px;min-width:0;max-width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+select{min-height:44px}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+main:focus{outline:none}
+img{width:100%;max-width:100%;height:auto;display:block}
+.ico{flex:none;width:1.2em;height:1.2em;vertical-align:middle}
+[hidden]{display:none!important}
+.skip{position:fixed;transform:translateY(-180%);top:8px;left:8px;padding:10px 16px;background:var(--paper);z-index:30}
+.skip:focus{transform:none}
+.wrap{width:min(88%,1344px);margin:auto}
+.top{position:sticky;top:0;z-index:10;background:var(--bg-nav);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.bar,.line,.cta,.social,.foot,.foot div,.brand,.bar nav,.actions,.section-head,.toolbar,.result-line,.meta,.next-route,.modal-top,.cmd-field{display:flex;align-items:center;gap:16px}
+.bar{height:var(--height);justify-content:space-between;display:grid;grid-template-columns:1fr auto 1fr}
+.brand{font:700 23px/1 var(--font);letter-spacing:-1.3px;white-space:nowrap;gap:10px}
+.brand img{width:32px}
+.bar nav{height:100%;gap:clamp(18px,2.6vw,42px)}
+.bar nav a{font-size:15px;font-weight:550;display:flex;align-items:center;height:100%;position:relative;white-space:nowrap}
+.bar nav [aria-current]:after{content:"";position:absolute;height:3px;bottom:0;left:0;right:0;background:currentColor}
+.actions{justify-content:flex-end;gap:8px}
+.icon-btn,.search-key,.solid,.outline,.inline-link,.section-head a,.next-route a,.back,.reset{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.icon-btn{width:40px;height:40px;border-radius:50%;font-size:18px;flex:none}
+.icon-btn:hover{background:var(--soft)}
+.i-sun,[data-theme=night] .i-moon{display:none}
+[data-theme=night] .i-sun{display:inline-block}
+.search-key{border:1px solid var(--line);padding:0 10px;border-radius:9px;font-size:14px;height:38px;color:var(--muted);gap:7px;white-space:nowrap;background:var(--paper)}
+kbd,.eyebrow{font:600 12px/1.55 ui-monospace,Consolas,monospace}
+kbd{font-size:11px;background:var(--soft);padding:1px 5px;border-radius:4px}
+.eyebrow{letter-spacing:.105em;color:var(--brand)}
+.line,.foot,.section-head,.next-route,.result-line,.modal-top{justify-content:space-between}
+main{min-height:66vh}
+.solid,.outline{border-radius:5px;padding:12px 21px;font-size:15px;font-weight:600;gap:12px;white-space:nowrap}
+.solid{background:var(--ink);color:var(--bg);border:1px solid transparent}
+.solid:hover{background:#1634ad;color:white}
+.outline{background:var(--paper);border:1px solid var(--line)}
+.outline:hover{border-color:var(--brand);color:var(--brand)}
+.cta,.line,.toolbar{flex-wrap:wrap}
+.inline-link,.reset,.section-head a,.next-route a{color:var(--brand);font-weight:550}
+.inline-link:hover,.reset:hover,.section-head a:hover{text-decoration:underline;text-underline-offset:4px}
+.section-head a,.reset{font-size:14px;min-height:40px}
+.next-route{border-top:1px solid var(--line);padding:28px 0 0;flex-wrap:wrap}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:60px 0 42px}
+.mast h1{margin-top:6px;line-height:1.15}
+.mast .outline{font-size:14px}
+.toolbar{gap:10px}
+.field{border:1px solid var(--line);display:flex;align-items:center;gap:10px;min-height:44px;background:var(--paper);border-radius:9px;flex:1;padding:0 14px;color:var(--muted)}
+.field input,.cmd-field input{flex:1;background:none;border:none;padding:9px 0;color:var(--ink);outline:none;width:100%}
+.field:focus-within,.cmd-field:focus-within{outline:2px solid var(--brand);outline-offset:1px}
+.field input,.cmd-field input,textarea{font-size:16px}
+.result-line{margin:15px 0;min-height:32px;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:82px}
+.foot{padding:33px 0 45px}
+.foot a:not(.brand){font-size:14px;color:var(--muted);padding:9px 0}
+.foot a:hover{color:var(--brand)}
+.foot .brand{font-size:18px;letter-spacing:-.6px}
+.foot img{width:25px}
+.foot div{gap:24px}
+dialog{background:var(--paper);border:1px solid var(--line);border-radius:18px;color:var(--ink);padding:24px;width:min(92vw,570px);max-height:85dvh;overscroll-behavior:contain;box-shadow:0 28px 110px #03091e33}
+dialog::backdrop{background:#06101f9e;backdrop-filter:blur(5px)}
+html:has(dialog[open]){overflow:hidden}
+.modal-top{margin-bottom:16px}
+.modal-top h2{font-size:21px}
+.close{background:var(--soft)}
+#terminal{margin:10svh auto auto}
+.cmd-field{border:1px solid var(--line);border-radius:9px;padding:4px 14px}
+#hits{margin:12px -5px 0;max-height:42dvh;overflow:auto}
+#hits a{display:flex;gap:16px;align-items:center;padding:11px;border-radius:7px;font-size:15px}
+#hits a.active,#hits a:hover{background:var(--tint);color:var(--brand)}
+#hits small{font-size:12px;min-width:50px}
+#hits a span{flex:1;overflow-wrap:anywhere}
+.hint,#cmd-status{font-size:13px;color:var(--muted);margin-top:14px}
+.hint{border-top:1px solid var(--line);padding-top:15px}
+.missing{padding:120px 0}.missing p{margin:20px 0}
+@media(max-width:990px){
+ .wrap{width:91%}.search-key{border:0;background:none;color:var(--ink);padding:0;justify-content:center;width:36px;font-size:18px}.search-key :is(span,kbd){display:none}
+ .actions{gap:1px}.bar nav{gap:24px}
+}
+@media(max-width:740px){
+ :root{--height:60px}
+ .wrap{width:90%}
+ .bar{display:flex;gap:6px}
+ .brand img{width:29px}
+ .bar .brand span,.gh{display:none}
+ .bar nav{gap:clamp(12px,4vw,25px)}
+ .bar nav a{font-size:14px}
+ .actions button{width:32px;height:39px;font-size:16px}
+ .mast{margin:34px 0 28px;align-items:end}
+ .mast h1{font-size:34px}
+ .mast .outline{padding:6px 0;background:none;border:0;font-size:13px;gap:4px}
+ .solid,.outline{font-size:14px;padding:11px 16px;gap:8px}
+ .cta{gap:10px}
+ .foot{flex-wrap:wrap;gap:16px}
+ .foot div{order:3;width:100%;gap:24px}
+ footer{margin-top:52px}
+ .toolbar{gap:8px}
+ .field{flex-basis:100%}
+ dialog{padding:18px}
+ .hint{display:none}
+ .next-route{font-size:14px}
+}
+@media(max-width:385px){
+ .bar nav{gap:3.25vw}.bar nav a{font-size:13px}
+ .mast .outline{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+:root{--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+[data-theme=night] .brand img{filter:brightness(2.8) grayscale(.4)}
+[data-theme=night]{--signal:#ff8653}
+.top{backdrop-filter:blur(16px)}
+.brand{gap:12px;font-size:24px;letter-spacing:-1.45px}
+.bar nav [aria-current]{color:var(--ink);font-weight:750}
+.bar nav [aria-current]:after{background:var(--signal)}
+.search-key{border-color:transparent;background:none}
+.search-key:hover{color:var(--ink)}
+kbd{background:transparent;border:1px solid var(--line)}
+.overline{display:flex;align-items:center;gap:11px;color:var(--muted);font:600 12px/1.5 var(--mono);letter-spacing:.09em;margin:0 0 10px}
+.overline:before{content:'';width:7px;height:7px;background:var(--signal)}
+@media(max-width:740px){.brand img{width:26px}.bar nav{gap:clamp(11px,3.8vw,24px)}}
+@media(max-width:385px){.bar nav{gap:3.15vw}}
+body:focus{outline:none}
+.bar .brand{width:fit-content;min-height:42px}
+</style>
+<style>.banner{position:relative;isolation:isolate;overflow:hidden;border-radius:19px;margin:34px 0 46px;color:white;background:#171923}
+.banner img{position:absolute;z-index:0;inset:0;height:100%;object-fit:cover}
+.banner:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0d1320ec 2%,#0d1320c4 27%,transparent 65%),linear-gradient(0deg,#1019267a,transparent 40%)}
+#screen{background:linear-gradient(120deg,#18161c,#472510)}
+#screen img{width:60%;left:auto;object-position:center 15%;mask-image:linear-gradient(90deg,transparent,#000 28%)}
+#screen:after{background:linear-gradient(90deg,#130f16dc 0%,#21121187 36%,transparent 68%)}
+.bill{position:relative;z-index:2;padding:clamp(48px,5vw,85px) 5%;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.bill h1{font-size:clamp(42px,4.3vw,69px);line-height:1.2}
+.bill .eyebrow{color:#bcdffe}
+#screen .eyebrow{color:#ffd0ab}
+.bill .source{font-size:14px;color:#fff4e6;display:flex;align-items:center;gap:8px}
+.bill .source:hover{text-decoration:underline}
+.glass{display:flex;align-items:center;gap:10px;padding:11px 18px;background:#fff2dc;color:#261712;font-weight:600;font-size:15px;border-radius:9px;margin-top:10px}
+.glass:hover{color:#15171d;background:white}
+.carousel{display:flex;align-items:center;gap:16px;font:600 14px ui-monospace,monospace;margin-top:30px}
+.carousel button{height:45px;width:45px;border-radius:50%;font-size:20px;border:1px solid #ffffff9a;background:#0a111e66}
+.carousel button:hover{color:#111521;background:white}
+.archive-head,.switches{display:flex;align-items:center;gap:10px}
+.archive-head{margin-bottom:22px;justify-content:space-between}
+.archive-head .outline{padding:9px 14px}
+.switches{margin-right:auto;gap:26px}
+.switches button{padding:8px 0;min-height:44px}
+.switches button[aria-pressed=true]{box-shadow:inset 0 -3px;font-weight:700;color:var(--brand)}
+.switches span{font-size:.82em;font-weight:500}
+.archive .toolbar{border-bottom:1px solid var(--line);padding-bottom:14px}
+.archive .field{max-width:325px}
+.posters,.game-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 18px}
+.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile,.movie{min-width:0;position:relative}
+.sheet{display:block;overflow:hidden;border-radius:10px;aspect-ratio:460/215;margin-bottom:11px;object-fit:cover;transition:transform .2s;background:var(--soft)}
+.tile:hover .game-art,.movie a:hover .poster{transform:translateY(-3px);box-shadow:0 5px 16px #0002}
+.sheet{position:relative;background:linear-gradient(140deg,#192d47,#324664);isolation:isolate}
+.poster{aspect-ratio:2/3}
+.sheet:after{content:'';position:absolute;inset:0;background-image:var(--full,none),var(--preview,none);background-position:var(--x) var(--y);background-size:400% 300%;background-repeat:no-repeat}
+html:not(.js) .sheet:after{--full:var(--source)}
+.game-art:after{background-size:400% 200%}
+.single:after{background-size:cover;background-position:center}
+.image-warning{font-size:14px;padding:10px 0;color:var(--muted)}
+.image-warning button{margin-left:12px;font-weight:650}
+.soft-art{filter:blur(2px)}
+#game-view .sheet{width:100%}
+.sheet span{line-height:1.4;font-size:14px;overflow-wrap:anywhere}
+
+.sheet span{position:absolute;inset:0;padding:14px;text-align:center;display:grid;place-content:center;color:#fff}
+
+.movie b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.movie small{font-size:13px}
+.pin{position:absolute;right:6px;top:6px;width:35px;height:35px;display:grid;place-items:center;background:#091324b8;color:white;border:1px solid #ffffff62;border-radius:50%}
+.pin[aria-pressed=true],.pin:hover{background:#fff;color:#2142ce;border-color:#fff}
+.pin[aria-pressed=true] svg{fill:currentColor}
+#nextPage{margin:42px auto 24px;display:flex;min-width:160px}
+.random-item{display:flex;gap:24px;align-items:center;margin-bottom:24px}
+.random-item h2{font-size:25px;margin:8px 0 15px;overflow-wrap:anywhere}
+#pick-image{width:34%;flex:none}
+#pick-image .poster{margin:0}
+#personal{width:min(94%,650px)}
+#personal p{font-size:14px}
+#edit{display:flex;gap:12px;align-items:center;margin:14px 0}
+textarea{width:100%;resize:vertical;min-height:90px}
+#mine{list-style:none;margin:12px 0;padding:0;max-height:34vh;overflow:auto}
+#mine li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#mine button{margin-left:auto;flex:none;padding:4px 8px;color:var(--brand)}
+.quick-add{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.quick-add button{padding:8px 12px;background:var(--soft);border-radius:8px}
+.quick-add [aria-pressed=true]{color:var(--brand);background:var(--tint)}
+#game-view{width:min(94vw,680px)}
+#game-view img{border-radius:8px}
+#game-view img+.line{padding:14px 0 22px;color:var(--muted)}
+@media(max-width:1000px){
+ .posters{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .archive .field{max-width:260px}
+}
+@media(max-width:840px){
+ .switches{width:100%}
+ .archive .field{max-width:none}
+}
+@media(max-width:740px){
+ .banner{margin:22px 0 32px;border-radius:14px}
+ .banner .hero-art,#screen .hero-art{width:100%;height:52vw;mask-image:linear-gradient(black 61%,transparent)}
+ .banner:after,#screen:after{background:linear-gradient(0deg,#0e121b 15%,transparent 65%)}
+ #screen:after{background:linear-gradient(0deg,#231618 10%,transparent 62%)}
+ .bill{padding:42vw 6% 25px;gap:7px}
+ .bill h1{font-size:clamp(30px,8.9vw,48px)}
+ .bill .eyebrow{font-size:11px}
+ .carousel{margin-top:9px}
+ .archive-head{margin-bottom:12px}
+ .archive-head .outline{font-size:13px;padding:7px 9px}
+ .posters{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
+ .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .movie b,.tile b{font-size:14px}
+ .pin{width:30px;height:30px;font-size:14px;right:4px;top:4px}
+ .sheet{margin-bottom:6px}
+ .archive .toolbar select{flex:1}
+ .archive .toolbar{padding-bottom:10px}
+ .result-line{margin:11px 0}
+ .random-item{gap:14px}
+ .random-item h2{font-size:20px}
+ .random-item+div{gap:8px}
+}
+@media(max-width:365px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}.line{gap:8px}.line button{padding:9px}}
+</style>
 <noscript><style>.interactive{display:none!important}</style></noscript>
-<script src="assets/site.js?v=r10" defer></script>
-<script src="assets/games.js?v=r10" defer></script>
+
+<style>[data-pack="game-0"]{--preview:url("data:image/jpeg;base64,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")}[data-pack="game-1"]{--preview:url("data:image/jpeg;base64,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")}</style>
 </head>
-<body class="games">
+<body class="games" id="top" tabindex="-1">
 <a class="skip" href="#content">跳至正文</a>
-<header class="top" id="top">
+<header class="top">
  <div class="wrap bar">
-  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg?v=r10" alt=""><span>Sihan Li</span></a>
+  <a class="brand" href="./" aria-label="返回主页"><img width="32" height="32" src="assets/mark.svg?v=r11" alt=""></a>
   <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html">博客</a><a href="projects.html">项目</a><a href="movies.html">电影</a><a href="games.html" aria-current="page">游戏</a></nav>
   <div class="actions">
    <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
@@ -38,7 +283,8 @@ document.documentElement.classList.add('js')
 </header>
 <main id="content" tabindex="-1"><div class="wrap archive">
  <section class="banner" id="arcade">
-  <img id="cover" class="hero-art" src="public/hero.jpg" fetchpriority="high" alt="">
+  <img class="hero-art soft-art" src="data:image/jpeg;base64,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" alt="">
+  <img id="cover" class="hero-art full-art" src="thumbs/arcade.jpg" data-back="public/hero.jpg" fetchpriority="high" alt="">
   <div class="bill"><span class="eyebrow">GAME WALL　 /　 个人精选</span>
   <h1 aria-live="polite">泰坦陨落2</h1>
   <div class="carousel interactive"><button aria-label="上一个游戏">←</button><span id="slide">01 / 03</span><button aria-label="下一个游戏">→</button></div></div>
@@ -50,182 +296,183 @@ document.documentElement.classList.add('js')
    <label class="field"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="搜索游戏" aria-label="搜索游戏"></label>
    <select id="genre" aria-label="游戏类型"><option value="">全部类型</option><option>射击</option><option>动作</option><option>策略与棋类</option><option>冒险与角色扮演</option><option>竞技</option><option>竞速与节奏</option><option>休闲</option><option>童年</option></select>
   </div>
+  <div class="image-warning" role="status" hidden>部分封面暂未载入 <button class="reset" id="retry-art">重试图片</button></div>
   <div class="result-line"><span id="count" role="status"></span><button class="reset" id="reset" hidden>重置筛选</button></div>
   <div class="game-grid"><a class="tile" data-genre="射击" data-id="0" href="public/0.jpg">
-<img src="public/0.jpg" width="460" height="215" loading="lazy" alt=""><b>泰坦陨落2</b></a>
+<div class="sheet game-art" data-pack="game-0" data-back="public/0.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>泰坦陨落2</span></div><b>泰坦陨落2</b></a>
 <a class="tile" data-genre="动作" data-id="1" href="public/1.jpg">
-<img src="public/1.jpg" width="460" height="215" loading="lazy" alt=""><b>永劫无间</b></a>
+<div class="sheet game-art" data-pack="game-0" data-back="public/1.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>永劫无间</span></div><b>永劫无间</b></a>
 <a class="tile" data-genre="射击" data-id="2" href="public/2.jpg">
-<img src="public/2.jpg" width="460" height="215" loading="lazy" alt=""><b>守望先锋</b></a>
+<div class="sheet game-art" data-pack="game-0" data-back="public/2.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>守望先锋</span></div><b>守望先锋</b></a>
 <a class="tile" data-genre="射击" data-id="3" href="public/3.jpg">
-<img src="public/3.jpg" width="460" height="215" loading="lazy" alt=""><b>Apex英雄</b></a>
+<div class="sheet game-art" data-pack="game-0" data-back="public/3.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>Apex英雄</span></div><b>Apex英雄</b></a>
 <a class="tile" data-genre="射击" data-id="4" href="public/4.jpg">
-<img src="public/4.jpg" width="460" height="215" loading="lazy" alt=""><b>三角洲行动</b></a>
+<div class="sheet game-art" data-pack="game-0" data-back="public/4.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>三角洲行动</span></div><b>三角洲行动</b></a>
 <a class="tile" data-genre="动作" data-id="5" href="public/5.jpg">
-<img src="public/5.jpg" width="460" height="215" loading="lazy" alt=""><b>绝区零</b></a>
+<div class="sheet game-art" data-pack="game-0" data-back="public/5.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>绝区零</span></div><b>绝区零</b></a>
 <a class="tile" data-genre="策略与棋类" data-id="6" href="public/6.jpg">
-<img src="public/6.jpg" width="460" height="215" loading="lazy" alt=""><b>炉石传说</b></a>
+<div class="sheet game-art" data-pack="game-0" data-back="public/6.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>炉石传说</span></div><b>炉石传说</b></a>
 <a class="tile" data-genre="策略与棋类" data-id="7" href="public/7.jpg">
-<img src="public/7.jpg" width="460" height="215" loading="lazy" alt=""><b>皇室战争</b></a>
+<div class="sheet game-art" data-pack="game-0" data-back="public/7.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>皇室战争</span></div><b>皇室战争</b></a>
 <a class="tile" data-genre="射击" data-id="8" href="public/8.jpg">
-<img src="public/8.jpg" width="460" height="215" loading="lazy" alt=""><b>CS2／CSGO</b></a>
+<div class="sheet game-art" data-pack="game-1" data-back="public/8.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>CS2／CSGO</span></div><b>CS2／CSGO</b></a>
 <a class="tile" data-genre="射击" data-id="9" href="public/9.jpg">
-<img src="public/9.jpg" width="460" height="215" loading="lazy" alt=""><b>绝地求生</b></a>
+<div class="sheet game-art" data-pack="game-1" data-back="public/9.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>绝地求生</span></div><b>绝地求生</b></a>
 <a class="tile" data-genre="射击" data-id="10" href="public/10.jpg">
-<img src="public/10.jpg" width="460" height="215" loading="lazy" alt=""><b>无畏契约</b></a>
+<div class="sheet game-art" data-pack="game-1" data-back="public/10.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>无畏契约</span></div><b>无畏契约</b></a>
 <a class="tile" data-genre="射击" data-id="11" href="public/11.jpg">
-<img src="public/11.jpg" width="460" height="215" loading="lazy" alt=""><b>和平精英</b></a>
+<div class="sheet game-art" data-pack="game-1" data-back="public/11.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>和平精英</span></div><b>和平精英</b></a>
 <a class="tile" data-genre="射击" data-id="12" href="public/12.jpg">
-<img src="public/12.jpg" width="460" height="215" loading="lazy" alt=""><b>穿越火线</b></a>
+<div class="sheet game-art" data-pack="game-1" data-back="public/12.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>穿越火线</span></div><b>穿越火线</b></a>
 <a class="tile" data-genre="射击" data-id="13" href="public/13.jpg">
-<img src="public/13.jpg" width="460" height="215" loading="lazy" alt=""><b>生死狙击</b></a>
+<div class="sheet game-art" data-pack="game-1" data-back="public/13.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>生死狙击</span></div><b>生死狙击</b></a>
 <a class="tile" data-genre="射击" data-id="14" href="public/14.jpg">
-<img src="public/14.jpg" width="460" height="215" loading="lazy" alt=""><b>无主之地3</b></a>
+<div class="sheet game-art" data-pack="game-1" data-back="public/14.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>无主之地3</span></div><b>无主之地3</b></a>
 <a class="tile" data-genre="动作" data-id="15" href="public/15.jpg">
-<img src="public/15.jpg" width="460" height="215" loading="lazy" alt=""><b>剑星</b></a>
+<div class="sheet game-art" data-pack="game-1" data-back="public/15.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-1.jpg)" aria-hidden="true"><span>剑星</span></div><b>剑星</b></a>
 <a class="tile" data-genre="动作" data-id="16" href="public/16.jpg">
-<img src="public/16.jpg" width="460" height="215" loading="lazy" alt=""><b>艾尔登法环</b></a>
+<div class="sheet game-art" data-pack="game-2" data-back="public/16.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>艾尔登法环</span></div><b>艾尔登法环</b></a>
 <a class="tile" data-genre="动作" data-id="17" href="public/17.jpg">
-<img src="public/17.jpg" width="460" height="215" loading="lazy" alt=""><b>黑神话：悟空</b></a>
+<div class="sheet game-art" data-pack="game-2" data-back="public/17.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>黑神话：悟空</span></div><b>黑神话：悟空</b></a>
 <a class="tile" data-genre="动作" data-id="18" href="public/18.jpg">
-<img src="public/18.jpg" width="460" height="215" loading="lazy" alt=""><b>只狼</b></a>
+<div class="sheet game-art" data-pack="game-2" data-back="public/18.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>只狼</span></div><b>只狼</b></a>
 <a class="tile" data-genre="动作" data-id="19" href="public/19.jpg">
-<img src="public/19.jpg" width="460" height="215" loading="lazy" alt=""><b>空洞骑士</b></a>
+<div class="sheet game-art" data-pack="game-2" data-back="public/19.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>空洞骑士</span></div><b>空洞骑士</b></a>
 <a class="tile" data-genre="动作" data-id="20" href="public/20.jpg">
-<img src="public/20.jpg" width="460" height="215" loading="lazy" alt=""><b>尼尔：机械纪元</b></a>
+<div class="sheet game-art" data-pack="game-2" data-back="public/20.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>尼尔：机械纪元</span></div><b>尼尔：机械纪元</b></a>
 <a class="tile" data-genre="动作" data-id="21" href="public/21.jpg">
-<img src="public/21.jpg" width="460" height="215" loading="lazy" alt=""><b>火影忍者手游</b></a>
+<div class="sheet game-art" data-pack="game-2" data-back="public/21.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>火影忍者手游</span></div><b>火影忍者手游</b></a>
 <a class="tile" data-genre="动作" data-id="22" href="public/22.jpg">
-<img src="public/22.jpg" width="460" height="215" loading="lazy" alt=""><b>拳皇</b></a>
+<div class="sheet game-art" data-pack="game-2" data-back="public/22.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>拳皇</span></div><b>拳皇</b></a>
 <a class="tile" data-genre="动作" data-id="23" href="public/23.jpg">
-<img src="public/23.jpg" width="460" height="215" loading="lazy" alt=""><b>合金弹头</b></a>
+<div class="sheet game-art" data-pack="game-2" data-back="public/23.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-2.jpg)" aria-hidden="true"><span>合金弹头</span></div><b>合金弹头</b></a>
 <a class="tile" data-genre="动作" data-id="24" href="public/24.jpg">
-<img src="public/24.jpg" width="460" height="215" loading="lazy" alt=""><b>魂斗罗</b></a>
+<div class="sheet game-art" data-pack="game-3" data-back="public/24.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>魂斗罗</span></div><b>魂斗罗</b></a>
 <a class="tile" data-genre="动作" data-id="25" href="public/25.jpg">
-<img src="public/25.jpg" width="460" height="215" loading="lazy" alt=""><b>火柴人联盟</b></a>
+<div class="sheet game-art" data-pack="game-3" data-back="public/25.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>火柴人联盟</span></div><b>火柴人联盟</b></a>
 <a class="tile" data-genre="冒险与角色扮演" data-id="26" href="public/26.jpg">
-<img src="public/26.jpg" width="460" height="215" loading="lazy" alt=""><b>GTA5</b></a>
+<div class="sheet game-art" data-pack="game-3" data-back="public/26.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>GTA5</span></div><b>GTA5</b></a>
 <a class="tile" data-genre="冒险与角色扮演" data-id="27" href="public/27.jpg">
-<img src="public/27.jpg" width="460" height="215" loading="lazy" alt=""><b>赛博朋克2077</b></a>
+<div class="sheet game-art" data-pack="game-3" data-back="public/27.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>赛博朋克2077</span></div><b>赛博朋克2077</b></a>
 <a class="tile" data-genre="冒险与角色扮演" data-id="28" href="public/28.jpg">
-<img src="public/28.jpg" width="460" height="215" loading="lazy" alt=""><b>霍格沃茨之遗</b></a>
+<div class="sheet game-art" data-pack="game-3" data-back="public/28.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>霍格沃茨之遗</span></div><b>霍格沃茨之遗</b></a>
 <a class="tile" data-genre="冒险与角色扮演" data-id="29" href="public/29.jpg">
-<img src="public/29.jpg" width="460" height="215" loading="lazy" alt=""><b>我的世界</b></a>
+<div class="sheet game-art" data-pack="game-3" data-back="public/29.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>我的世界</span></div><b>我的世界</b></a>
 <a class="tile" data-genre="冒险与角色扮演" data-id="30" href="public/30.jpg">
-<img src="public/30.jpg" width="460" height="215" loading="lazy" alt=""><b>燕云十六声</b></a>
+<div class="sheet game-art" data-pack="game-3" data-back="public/30.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>燕云十六声</span></div><b>燕云十六声</b></a>
 <a class="tile" data-genre="冒险与角色扮演" data-id="31" href="public/31.jpg">
-<img src="public/31.jpg" width="460" height="215" loading="lazy" alt=""><b>消逝的光芒2</b></a>
+<div class="sheet game-art" data-pack="game-3" data-back="public/31.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-3.jpg)" aria-hidden="true"><span>消逝的光芒2</span></div><b>消逝的光芒2</b></a>
 <a class="tile" data-genre="冒险与角色扮演" data-id="32" href="public/32.jpg">
-<img src="public/32.jpg" width="460" height="215" loading="lazy" alt=""><b>原神</b></a>
+<div class="sheet game-art" data-pack="game-4" data-back="public/32.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>原神</span></div><b>原神</b></a>
 <a class="tile" data-genre="冒险与角色扮演" data-id="33" href="public/33.jpg">
-<img src="public/33.jpg" width="460" height="215" loading="lazy" alt=""><b>鸣潮</b></a>
+<div class="sheet game-art" data-pack="game-4" data-back="public/33.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>鸣潮</span></div><b>鸣潮</b></a>
 <a class="tile" data-genre="冒险与角色扮演" data-id="34" href="public/34.jpg">
-<img src="public/34.jpg" width="460" height="215" loading="lazy" alt=""><b>崩坏：星穹铁道</b></a>
+<div class="sheet game-art" data-pack="game-4" data-back="public/34.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>崩坏：星穹铁道</span></div><b>崩坏：星穹铁道</b></a>
 <a class="tile" data-genre="竞技" data-id="35" href="public/35.jpg">
-<img src="public/35.jpg" width="460" height="215" loading="lazy" alt=""><b>英雄联盟</b></a>
+<div class="sheet game-art" data-pack="game-4" data-back="public/35.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>英雄联盟</span></div><b>英雄联盟</b></a>
 <a class="tile" data-genre="竞技" data-id="36" href="public/36.jpg">
-<img src="public/36.jpg" width="460" height="215" loading="lazy" alt=""><b>英雄联盟手游</b></a>
+<div class="sheet game-art" data-pack="game-4" data-back="public/36.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>英雄联盟手游</span></div><b>英雄联盟手游</b></a>
 <a class="tile" data-genre="竞技" data-id="37" href="public/37.jpg">
-<img src="public/37.jpg" width="460" height="215" loading="lazy" alt=""><b>王者荣耀</b></a>
+<div class="sheet game-art" data-pack="game-4" data-back="public/37.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>王者荣耀</span></div><b>王者荣耀</b></a>
 <a class="tile" data-genre="竞技" data-id="38" href="public/38.jpg">
-<img src="public/38.jpg" width="460" height="215" loading="lazy" alt=""><b>云顶之弈</b></a>
+<div class="sheet game-art" data-pack="game-4" data-back="public/38.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>云顶之弈</span></div><b>云顶之弈</b></a>
 <a class="tile" data-genre="竞技" data-id="39" href="public/39.jpg">
-<img src="public/39.jpg" width="460" height="215" loading="lazy" alt=""><b>金铲铲之战</b></a>
+<div class="sheet game-art" data-pack="game-4" data-back="public/39.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-4.jpg)" aria-hidden="true"><span>金铲铲之战</span></div><b>金铲铲之战</b></a>
 <a class="tile" data-genre="策略与棋类" data-id="40" href="public/40.jpg">
-<img src="public/40.jpg" width="460" height="215" loading="lazy" alt=""><b>钢铁雄心4</b></a>
+<div class="sheet game-art" data-pack="game-5" data-back="public/40.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>钢铁雄心4</span></div><b>钢铁雄心4</b></a>
 <a class="tile" data-genre="策略与棋类" data-id="41" href="public/41.jpg">
-<img src="public/41.jpg" width="460" height="215" loading="lazy" alt=""><b>红色警戒</b></a>
+<div class="sheet game-art" data-pack="game-5" data-back="public/41.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>红色警戒</span></div><b>红色警戒</b></a>
 <a class="tile" data-genre="策略与棋类" data-id="42" href="public/42.jpg">
-<img src="public/42.jpg" width="460" height="215" loading="lazy" alt=""><b>三国杀</b></a>
+<div class="sheet game-art" data-pack="game-5" data-back="public/42.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>三国杀</span></div><b>三国杀</b></a>
 <a class="tile" data-genre="策略与棋类" data-id="43" href="public/43.jpg">
-<img src="public/43.jpg" width="460" height="215" loading="lazy" alt=""><b>部落冲突</b></a>
+<div class="sheet game-art" data-pack="game-5" data-back="public/43.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>部落冲突</span></div><b>部落冲突</b></a>
 <a class="tile" data-genre="策略与棋类" data-id="44" href="public/44.jpg">
-<img src="public/44.jpg" width="460" height="215" loading="lazy" alt=""><b>海岛奇兵</b></a>
+<div class="sheet game-art" data-pack="game-5" data-back="public/44.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>海岛奇兵</span></div><b>海岛奇兵</b></a>
 <a class="tile" data-genre="策略与棋类" data-id="45" href="public/45.jpg">
-<img src="public/45.jpg" width="460" height="215" loading="lazy" alt=""><b>中国象棋</b></a>
+<div class="sheet game-art" data-pack="game-5" data-back="public/45.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>中国象棋</span></div><b>中国象棋</b></a>
 <a class="tile" data-genre="策略与棋类" data-id="46" href="public/46.jpg">
-<img src="public/46.jpg" width="460" height="215" loading="lazy" alt=""><b>五子棋</b></a>
+<div class="sheet game-art" data-pack="game-5" data-back="public/46.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>五子棋</span></div><b>五子棋</b></a>
 <a class="tile" data-genre="策略与棋类" data-id="47" href="public/47.jpg">
-<img src="public/47.jpg" width="460" height="215" loading="lazy" alt=""><b>植物大战僵尸</b></a>
+<div class="sheet game-art" data-pack="game-5" data-back="public/47.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-5.jpg)" aria-hidden="true"><span>植物大战僵尸</span></div><b>植物大战僵尸</b></a>
 <a class="tile" data-genre="策略与棋类" data-id="48" href="public/48.jpg">
-<img src="public/48.jpg" width="460" height="215" loading="lazy" alt=""><b>植物大战僵尸2</b></a>
+<div class="sheet game-art" data-pack="game-6" data-back="public/48.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>植物大战僵尸2</span></div><b>植物大战僵尸2</b></a>
 <a class="tile" data-genre="竞速与节奏" data-id="49" href="public/49.jpg">
-<img src="public/49.jpg" width="460" height="215" loading="lazy" alt=""><b>极限竞速：地平线4</b></a>
+<div class="sheet game-art" data-pack="game-6" data-back="public/49.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>极限竞速：地平线4</span></div><b>极限竞速：地平线4</b></a>
 <a class="tile" data-genre="竞速与节奏" data-id="50" href="public/50.jpg">
-<img src="public/50.jpg" width="460" height="215" loading="lazy" alt=""><b>极限竞速：地平线5</b></a>
+<div class="sheet game-art" data-pack="game-6" data-back="public/50.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>极限竞速：地平线5</span></div><b>极限竞速：地平线5</b></a>
 <a class="tile" data-genre="竞速与节奏" data-id="51" href="public/51.jpg">
-<img src="public/51.jpg" width="460" height="215" loading="lazy" alt=""><b>QQ飞车</b></a>
+<div class="sheet game-art" data-pack="game-6" data-back="public/51.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>QQ飞车</span></div><b>QQ飞车</b></a>
 <a class="tile" data-genre="竞速与节奏" data-id="52" href="public/52.jpg">
-<img src="public/52.jpg" width="460" height="215" loading="lazy" alt=""><b>QQ炫舞</b></a>
+<div class="sheet game-art" data-pack="game-6" data-back="public/52.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>QQ炫舞</span></div><b>QQ炫舞</b></a>
 <a class="tile" data-genre="竞速与节奏" data-id="53" href="public/53.jpg">
-<img src="public/53.jpg" width="460" height="215" loading="lazy" alt=""><b>节奏大师</b></a>
+<div class="sheet game-art" data-pack="game-6" data-back="public/53.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>节奏大师</span></div><b>节奏大师</b></a>
 <a class="tile" data-genre="休闲" data-id="54" href="public/54.jpg">
-<img src="public/54.jpg" width="460" height="215" loading="lazy" alt=""><b>人类一败涂地</b></a>
+<div class="sheet game-art" data-pack="game-6" data-back="public/54.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>人类一败涂地</span></div><b>人类一败涂地</b></a>
 <a class="tile" data-genre="休闲" data-id="55" href="public/55.jpg">
-<img src="public/55.jpg" width="460" height="215" loading="lazy" alt=""><b>完蛋！我被美女包围了！</b></a>
+<div class="sheet game-art" data-pack="game-6" data-back="public/55.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-6.jpg)" aria-hidden="true"><span>完蛋！我被美女包围了！</span></div><b>完蛋！我被美女包围了！</b></a>
 <a class="tile" data-genre="休闲" data-id="56" href="public/56.jpg">
-<img src="public/56.jpg" width="460" height="215" loading="lazy" alt=""><b>蛋仔派对</b></a>
+<div class="sheet game-art" data-pack="game-7" data-back="public/56.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>蛋仔派对</span></div><b>蛋仔派对</b></a>
 <a class="tile" data-genre="休闲" data-id="57" href="public/57.jpg">
-<img src="public/57.jpg" width="460" height="215" loading="lazy" alt=""><b>球球大作战</b></a>
+<div class="sheet game-art" data-pack="game-7" data-back="public/57.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>球球大作战</span></div><b>球球大作战</b></a>
 <a class="tile" data-genre="休闲" data-id="58" href="public/58.jpg">
-<img src="public/58.jpg" width="460" height="215" loading="lazy" alt=""><b>贪吃蛇大作战</b></a>
+<div class="sheet game-art" data-pack="game-7" data-back="public/58.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>贪吃蛇大作战</span></div><b>贪吃蛇大作战</b></a>
 <a class="tile" data-genre="休闲" data-id="59" href="public/59.jpg">
-<img src="public/59.jpg" width="460" height="215" loading="lazy" alt=""><b>地铁跑酷</b></a>
+<div class="sheet game-art" data-pack="game-7" data-back="public/59.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>地铁跑酷</span></div><b>地铁跑酷</b></a>
 <a class="tile" data-genre="休闲" data-id="60" href="public/60.jpg">
-<img src="public/60.jpg" width="460" height="215" loading="lazy" alt=""><b>神庙逃亡</b></a>
+<div class="sheet game-art" data-pack="game-7" data-back="public/60.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>神庙逃亡</span></div><b>神庙逃亡</b></a>
 <a class="tile" data-genre="休闲" data-id="61" href="public/61.jpg">
-<img src="public/61.jpg" width="460" height="215" loading="lazy" alt=""><b>开心消消乐</b></a>
+<div class="sheet game-art" data-pack="game-7" data-back="public/61.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>开心消消乐</span></div><b>开心消消乐</b></a>
 <a class="tile" data-genre="休闲" data-id="62" href="public/62.jpg">
-<img src="public/62.jpg" width="460" height="215" loading="lazy" alt=""><b>保卫萝卜</b></a>
+<div class="sheet game-art" data-pack="game-7" data-back="public/62.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>保卫萝卜</span></div><b>保卫萝卜</b></a>
 <a class="tile" data-genre="休闲" data-id="63" href="public/63.jpg">
-<img src="public/63.jpg" width="460" height="215" loading="lazy" alt=""><b>水果忍者</b></a>
+<div class="sheet game-art" data-pack="game-7" data-back="public/63.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-7.jpg)" aria-hidden="true"><span>水果忍者</span></div><b>水果忍者</b></a>
 <a class="tile" data-genre="休闲" data-id="64" href="public/64.jpg">
-<img src="public/64.jpg" width="460" height="215" loading="lazy" alt=""><b>愤怒的小鸟</b></a>
+<div class="sheet game-art" data-pack="game-8" data-back="public/64.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>愤怒的小鸟</span></div><b>愤怒的小鸟</b></a>
 <a class="tile" data-genre="休闲" data-id="65" href="public/65.jpg">
-<img src="public/65.jpg" width="460" height="215" loading="lazy" alt=""><b>会说话的汤姆猫</b></a>
+<div class="sheet game-art" data-pack="game-8" data-back="public/65.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>会说话的汤姆猫</span></div><b>会说话的汤姆猫</b></a>
 <a class="tile" data-genre="休闲" data-id="66" href="public/66.jpg">
-<img src="public/66.jpg" width="460" height="215" loading="lazy" alt=""><b>天天酷跑</b></a>
+<div class="sheet game-art" data-pack="game-8" data-back="public/66.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>天天酷跑</span></div><b>天天酷跑</b></a>
 <a class="tile" data-genre="童年" data-id="67" href="public/67.jpg">
-<img src="public/67.jpg" width="460" height="215" loading="lazy" alt=""><b>赛尔号</b></a>
+<div class="sheet game-art" data-pack="game-8" data-back="public/67.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>赛尔号</span></div><b>赛尔号</b></a>
 <a class="tile" data-genre="童年" data-id="68" href="public/68.jpg">
-<img src="public/68.jpg" width="460" height="215" loading="lazy" alt=""><b>洛克王国</b></a>
+<div class="sheet game-art" data-pack="game-8" data-back="public/68.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>洛克王国</span></div><b>洛克王国</b></a>
 <a class="tile" data-genre="童年" data-id="69" href="public/69.jpg">
-<img src="public/69.jpg" width="460" height="215" loading="lazy" alt=""><b>摩尔庄园</b></a>
+<div class="sheet game-art" data-pack="game-8" data-back="public/69.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>摩尔庄园</span></div><b>摩尔庄园</b></a>
 <a class="tile" data-genre="童年" data-id="70" href="public/70.jpg">
-<img src="public/70.jpg" width="460" height="215" loading="lazy" alt=""><b>奥比岛</b></a>
+<div class="sheet game-art" data-pack="game-8" data-back="public/70.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>奥比岛</span></div><b>奥比岛</b></a>
 <a class="tile" data-genre="童年" data-id="71" href="public/71.jpg">
-<img src="public/71.jpg" width="460" height="215" loading="lazy" alt=""><b>奥拉星</b></a>
+<div class="sheet game-art" data-pack="game-8" data-back="public/71.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-8.jpg)" aria-hidden="true"><span>奥拉星</span></div><b>奥拉星</b></a>
 <a class="tile" data-genre="童年" data-id="72" href="public/72.jpg">
-<img src="public/72.jpg" width="460" height="215" loading="lazy" alt=""><b>造梦西游</b></a>
+<div class="sheet game-art" data-pack="game-9" data-back="public/72.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>造梦西游</span></div><b>造梦西游</b></a>
 <a class="tile" data-genre="童年" data-id="73" href="public/73.jpg">
-<img src="public/73.jpg" width="460" height="215" loading="lazy" alt=""><b>奥奇传说</b></a>
+<div class="sheet game-art" data-pack="game-9" data-back="public/73.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>奥奇传说</span></div><b>奥奇传说</b></a>
 <a class="tile" data-genre="童年" data-id="74" href="public/74.jpg">
-<img src="public/74.jpg" width="460" height="215" loading="lazy" alt=""><b>弹弹堂</b></a>
+<div class="sheet game-art" data-pack="game-9" data-back="public/74.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>弹弹堂</span></div><b>弹弹堂</b></a>
 <a class="tile" data-genre="童年" data-id="75" href="public/75.jpg">
-<img src="public/75.jpg" width="460" height="215" loading="lazy" alt=""><b>QQ农场</b></a>
+<div class="sheet game-art" data-pack="game-9" data-back="public/75.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>QQ农场</span></div><b>QQ农场</b></a>
 <a class="tile" data-genre="童年" data-id="76" href="public/76.jpg">
-<img src="public/76.jpg" width="460" height="215" loading="lazy" alt=""><b>QQ牧场</b></a>
+<div class="sheet game-art" data-pack="game-9" data-back="public/76.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>QQ牧场</span></div><b>QQ牧场</b></a>
 <a class="tile" data-genre="童年" data-id="77" href="public/77.jpg">
-<img src="public/77.jpg" width="460" height="215" loading="lazy" alt=""><b>QQ餐厅</b></a>
+<div class="sheet game-art" data-pack="game-9" data-back="public/77.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>QQ餐厅</span></div><b>QQ餐厅</b></a>
 <a class="tile" data-genre="童年" data-id="78" href="public/78.jpg">
-<img src="public/78.jpg" width="460" height="215" loading="lazy" alt=""><b>QQ宠物</b></a>
+<div class="sheet game-art" data-pack="game-9" data-back="public/78.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>QQ宠物</span></div><b>QQ宠物</b></a>
 <a class="tile" data-genre="童年" data-id="79" href="public/79.jpg">
-<img src="public/79.jpg" width="460" height="215" loading="lazy" alt=""><b>黄金矿工</b></a>
+<div class="sheet game-art" data-pack="game-9" data-back="public/79.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-9.jpg)" aria-hidden="true"><span>黄金矿工</span></div><b>黄金矿工</b></a>
 <a class="tile" data-genre="童年" data-id="80" href="public/80.jpg">
-<img src="public/80.jpg" width="460" height="215" loading="lazy" alt=""><b>超级玛丽</b></a>
+<div class="sheet game-art" data-pack="game-10" data-back="public/80.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-10.jpg)" aria-hidden="true"><span>超级玛丽</span></div><b>超级玛丽</b></a>
 <a class="tile" data-genre="童年" data-id="81" href="public/81.jpg">
-<img src="public/81.jpg" width="460" height="215" loading="lazy" alt=""><b>坦克大战</b></a></div>
+<div class="sheet game-art" data-pack="game-10" data-back="public/81.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-10.jpg)" aria-hidden="true"><span>坦克大战</span></div><b>坦克大战</b></a></div>
  </section>
 </div>
 <dialog id="game-view" aria-labelledby="game-title">
  <div class="modal-top"><h2 id="game-title"></h2><button class="close icon-btn" aria-label="关闭"><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
- <img src="public/0.jpg" loading="lazy" alt=""><div class="line"><span id="game-type"></span><span id="counter"></span></div>
+ <img alt=""><div class="line"><span id="game-type"></span><span id="counter"></span></div>
  <div class="line"><button class="outline" id="prev">← 上一个</button><button class="outline" id="next">下一个 →</button></div>
 </dialog>
 </main>
 <footer>
  <div class="wrap foot">
-  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r10" alt="">Sihan Li</a>
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r11" alt="">Sihan Li</a>
   <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>
@@ -236,5 +483,338 @@ document.documentElement.classList.add('js')
  <div id="hits"></div><div id="cmd-status" role="status"></div>
  <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
 </dialog>
+<script type="application/json" id="data-games">[{"title":"泰坦陨落2","image":0,"category":"射击","steam":"1237970","featured":"public/hero.jpg"},{"title":"永劫无间","image":1,"category":"动作","steam":"1203220","featured":"assets/1203220.webp","regular":true},{"title":"守望先锋","image":2,"category":"射击","steam":"2357570","featured":"assets/2357570.webp"},{"title":"Apex英雄","image":3,"category":"射击","steam":"1172470","regular":true},{"title":"三角洲行动","image":4,"category":"射击","steam":"2507950","regular":true},{"title":"绝区零","image":5,"category":"动作","regular":true},{"title":"炉石传说","image":6,"category":"策略与棋类","regular":true},{"title":"皇室战争","image":7,"category":"策略与棋类","regular":true},{"title":"CS2／CSGO","image":8,"category":"射击","steam":"730"},{"title":"绝地求生","image":9,"category":"射击","steam":"578080"},{"title":"无畏契约","image":10,"category":"射击"},{"title":"和平精英","image":11,"category":"射击"},{"title":"穿越火线","image":12,"category":"射击"},{"title":"生死狙击","image":13,"category":"射击"},{"title":"无主之地3","image":14,"category":"射击","steam":"397540"},{"title":"剑星","image":15,"category":"动作","steam":"3489700"},{"title":"艾尔登法环","image":16,"category":"动作","steam":"1245620"},{"title":"黑神话：悟空","image":17,"category":"动作","steam":"2358720"},{"title":"只狼","image":18,"category":"动作","steam":"814380"},{"title":"空洞骑士","image":19,"category":"动作","steam":"367520"},{"title":"尼尔：机械纪元","image":20,"category":"动作","steam":"524220"},{"title":"火影忍者手游","image":21,"category":"动作"},{"title":"拳皇","image":22,"category":"动作"},{"title":"合金弹头","image":23,"category":"动作"},{"title":"魂斗罗","image":24,"category":"动作"},{"title":"火柴人联盟","image":25,"category":"动作"},{"title":"GTA5","image":26,"category":"冒险与角色扮演","steam":"271590"},{"title":"赛博朋克2077","image":27,"category":"冒险与角色扮演","steam":"1091500"},{"title":"霍格沃茨之遗","image":28,"category":"冒险与角色扮演","steam":"990080"},{"title":"我的世界","image":29,"category":"冒险与角色扮演"},{"title":"燕云十六声","image":30,"category":"冒险与角色扮演","steam":"3564740"},{"title":"消逝的光芒2","image":31,"category":"冒险与角色扮演","steam":"534380"},{"title":"原神","image":32,"category":"冒险与角色扮演"},{"title":"鸣潮","image":33,"category":"冒险与角色扮演"},{"title":"崩坏：星穹铁道","image":34,"category":"冒险与角色扮演"},{"title":"英雄联盟","image":35,"category":"竞技"},{"title":"英雄联盟手游","image":36,"category":"竞技"},{"title":"王者荣耀","image":37,"category":"竞技"},{"title":"云顶之弈","image":38,"category":"竞技"},{"title":"金铲铲之战","image":39,"category":"竞技"},{"title":"钢铁雄心4","image":40,"category":"策略与棋类","steam":"394360"},{"title":"红色警戒","image":41,"category":"策略与棋类"},{"title":"三国杀","image":42,"category":"策略与棋类"},{"title":"部落冲突","image":43,"category":"策略与棋类"},{"title":"海岛奇兵","image":44,"category":"策略与棋类"},{"title":"中国象棋","image":45,"category":"策略与棋类"},{"title":"五子棋","image":46,"category":"策略与棋类"},{"title":"植物大战僵尸","image":47,"category":"策略与棋类"},{"title":"植物大战僵尸2","image":48,"category":"策略与棋类"},{"title":"极限竞速：地平线4","image":49,"category":"竞速与节奏","steam":"1293830"},{"title":"极限竞速：地平线5","image":50,"category":"竞速与节奏","steam":"1551360"},{"title":"QQ飞车","image":51,"category":"竞速与节奏"},{"title":"QQ炫舞","image":52,"category":"竞速与节奏"},{"title":"节奏大师","image":53,"category":"竞速与节奏"},{"title":"人类一败涂地","image":54,"category":"休闲","steam":"477160"},{"title":"完蛋！我被美女包围了！","image":55,"category":"休闲","steam":"2322560"},{"title":"蛋仔派对","image":56,"category":"休闲"},{"title":"球球大作战","image":57,"category":"休闲"},{"title":"贪吃蛇大作战","image":58,"category":"休闲"},{"title":"地铁跑酷","image":59,"category":"休闲"},{"title":"神庙逃亡","image":60,"category":"休闲"},{"title":"开心消消乐","image":61,"category":"休闲"},{"title":"保卫萝卜","image":62,"category":"休闲"},{"title":"水果忍者","image":63,"category":"休闲"},{"title":"愤怒的小鸟","image":64,"category":"休闲"},{"title":"会说话的汤姆猫","image":65,"category":"休闲"},{"title":"天天酷跑","image":66,"category":"休闲"},{"title":"赛尔号","image":67,"category":"童年"},{"title":"洛克王国","image":68,"category":"童年"},{"title":"摩尔庄园","image":69,"category":"童年"},{"title":"奥比岛","image":70,"category":"童年"},{"title":"奥拉星","image":71,"category":"童年"},{"title":"造梦西游","image":72,"category":"童年"},{"title":"奥奇传说","image":73,"category":"童年"},{"title":"弹弹堂","image":74,"category":"童年"},{"title":"QQ农场","image":75,"category":"童年"},{"title":"QQ牧场","image":76,"category":"童年"},{"title":"QQ餐厅","image":77,"category":"童年"},{"title":"QQ宠物","image":78,"category":"童年"},{"title":"黄金矿工","image":79,"category":"童年"},{"title":"超级玛丽","image":80,"category":"童年"},{"title":"坦克大战","image":81,"category":"童年"}]</script>
+<script>const $ = s => document.querySelector(s)
+const $$ = s => [...document.querySelectorAll(s)]
+const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[\s：:/·，。]/g,'')
+const matches = (text,q) => q.trim().split(/\s+/).every(w=>normalize(text).includes(normalize(w)))
+const dataCache = new Map()
+function loadData(file) {
+ const embedded=document.getElementById('data-'+file)
+ if(embedded&&!dataCache.has(file)) dataCache.set(file,Promise.resolve(JSON.parse(embedded.textContent)))
+ if(!dataCache.has(file)) dataCache.set(file,fetch('content/'+file+'.json').then(r=>{
+   if(!r.ok) throw new Error(file)
+   return r.json()
+ }).catch(err=>{dataCache.delete(file);throw err}))
+ return dataCache.get(file)
+}
+function updateQuery(values,hash) {
+ const url=new URL(location.href)
+ for(const [k,v] of Object.entries(values)){
+   if(v)url.searchParams.set(k,v)
+   else url.searchParams.delete(k)
+ }
+ if(hash!==undefined)url.hash=hash
+ history.replaceState(null,'',url)
+}
+// The masthead sticks to the viewport. Target the document origin instead.
+$('.back').addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+ event.preventDefault()
+ document.body.focus({preventScroll:true})
+ window.scrollTo({top:0,left:0,behavior:'instant'})
+ if(location.hash)updateQuery({},'')
+})
+// Prefetch only a small, self-contained document on an unmetered, fast connection.
+if(document.body.classList.contains('index')&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
+ const hints=new Set()
+ function warm(){
+  if(hints.has('blog'))return
+  const hint=document.createElement('link')
+  hint.rel='prefetch';hint.as='document';hint.href='blog.html'
+  document.head.append(hint);hints.add('blog')
+ }
+ $$('a[href="blog.html"]').forEach(a=>['pointerenter','focus','touchstart'].forEach(type=>a.addEventListener(type,warm,{once:true,passive:true})))
+ if(document.visibilityState==='visible') (window.requestIdleCallback||window.setTimeout)(warm)
+}
+function downloadError(target) {
+ target.textContent='暂时无法载入，请刷新重试。'
+}
+function theme(night) {
+ document.documentElement.dataset.theme=night?'night':'day'
+ document.querySelector('meta[name=theme-color]').content=night?'#0b1523':'#f6f6ef'
+ $('.theme').setAttribute('aria-label',night?'切换到日间模式':'切换到夜间模式')
+ if($('.panorama')){
+   const img=$('.panorama img'),source=$('.panorama source')
+   source.srcset=night?'public/skyline.webp':'assets/rooftop-sm.webp'
+   img.src=night?'public/skyline.webp':'assets/rooftop.webp'
+   img.alt=night?'城市夜景插画':'江边天台上，戴眼镜的青年和橘猫坐在电脑旁'
+   $('.scene-switch span').textContent=night?'切换日景':'切换夜景'
+   $('.scene-switch').setAttribute('aria-label',night?'切换日景':'切换夜景')
+ }
+}
+function toggleTheme(){
+ const night=document.documentElement.dataset.theme!=='night'
+ theme(night)
+ try{localStorage.setItem('sihan.theme',night?'night':'day')}catch{}
+}
+theme(document.documentElement.dataset.theme==='night')
+$$('.scene-switch,.theme').forEach(b=>b.onclick=toggleTheme)
+window.addEventListener('pageshow',e=>{
+ if(e.persisted){try{theme(localStorage.getItem('sihan.theme')==='night')}catch{}}
+})
+$$('dialog').forEach(d=>{
+ d.querySelector('.close').onclick=()=>d.close()
+ d.addEventListener('click',e=>{
+  if(e.target!==d)return
+  const r=d.getBoundingClientRect()
+  if(e.x<r.left||e.x>r.right||e.y<r.top||e.y>r.bottom)d.close()
+ })
+})
+
+// Only load the cross-site index on demand. No search terms leave this page.
+const commands=[
+ ['主页','李思涵 · Sihan Li','./','home'],
+ ['博客','技术博客','blog.html','blog'],
+ ['项目','项目与竞赛','projects.html','projects'],
+ ['实验','手写数字实验室 · CNN','digits.html','digits'],
+ ['实验','LoRA 低秩微调与遗忘','adapt.html','lora'],
+ ['电影','电影放映室','movies.html','movies'],
+ ['游戏','游戏墙','games.html','games'],
+ ['关于','关于我','./#about','about']
+]
+const terminal=$('#terminal'),cmd=$('#command'),hits=$('#hits')
+let selectedHit=0,epoch=0
+function show(rows){
+ hits.replaceChildren()
+ rows.forEach(([kind,title,url],i)=>{
+  const a=document.createElement('a')
+  a.href=url
+  a.innerHTML='<small></small><span></span>↗'
+  a.firstChild.textContent=kind
+  a.children[1].textContent=title
+  if(a.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer'}
+  a.onclick=()=>terminal.close()
+  if(i===0)a.className='active'
+  hits.append(a)
+ })
+ selectedHit=0
+ hits.scrollTop=0
+ $('#cmd-status').textContent=rows.length?'':'没有匹配的结果，试试 RAG、泰坦或沙丘。'
+}
+async function find(){
+ const id=++epoch
+ const raw=cmd.value.trim(),q=raw.toLowerCase()
+ if(!q){show(commands);return}
+ const route=commands.find(r=>q.startsWith(r[3]+' '))
+ if(route&&['movies','games','blog'].includes(route[3])){
+  const arg=raw.slice(route[3].length+1)
+  show([[route[0],'搜索 '+arg,route[2]+'?q='+encodeURIComponent(arg)]])
+  return
+ }
+ const direct=commands.filter(r=>matches(r.join(' '),q))
+ show(direct)
+ $('#cmd-status').textContent='正在搜索…'
+ const groups=await Promise.allSettled(['projects','articles','games','cinema','portfolio'].map(loadData))
+ if(id!==epoch)return
+ const [work,posts,games,cinema,portfolio]=groups.map(r=>r.value||[])
+ const more=[]
+ function add(kind,name,href,terms=''){
+   if(!matches(name+' '+terms,q))return
+   more.push([kind,name,href,normalize(name)===normalize(q)?0:normalize(name).includes(normalize(q))?1:2])
+ }
+ work.forEach(p=>add('项目',p.title,p.id+'.html',p.short+p.tags.join(' ')+p.intro))
+ portfolio.forEach(p=>add(p.kind,p.title,'projects.html#'+p.id,[p.subject,p.type,p.summary,...p.notes].join(' ')))
+ posts.forEach(a=>add('文章',a.headline,a.local?a.id+'.html':'https://sihanli.blog.csdn.net/article/details/'+a.id,a.title+' '+a.series+' '+a.tag+' '+a.intro))
+ games.forEach(g=>add('游戏',g.title,'games.html?q='+encodeURIComponent(g.title)+'#collection',g.category))
+ cinema.forEach((rows,k)=>rows.forEach(([uid,title,y])=>add(k?'剧集':'电影',title+(y?' · '+y:''),'movies.html?q='+encodeURIComponent(title)+'&type='+(k?'tv':'movie')+'#collection')))
+ show([...direct,...more.sort((a,b)=>a[3]-b[3])].slice(0,36))
+ if(groups.some(g=>g.status==='rejected'))$('#cmd-status').textContent='部分目录暂未载入。'
+}
+cmd.oninput=find
+cmd.onkeydown=e=>{
+ if(e.isComposing)return
+ if(e.key==='Enter'){
+  e.preventDefault()
+  if(cmd.value.trim()==='exit')terminal.close()
+  else hits.children[selectedHit]?.click()
+ }else if(['ArrowUp','ArrowDown'].includes(e.key)&&hits.children.length){
+  e.preventDefault()
+  hits.children[selectedHit].classList.remove('active')
+  selectedHit=(selectedHit+(e.key==='ArrowUp'?-1:1)+hits.children.length)%hits.children.length
+  const a=hits.children[selectedHit]
+  a.classList.add('active')
+  a.scrollIntoView({block:'nearest'})
+  $('#cmd-status').textContent=a.children[1].textContent
+ }
+}
+function openSearch(){
+ if($('dialog[open]'))return
+ terminal.showModal();cmd.value='';find();cmd.focus()
+}
+$('#openTerminal').onclick=openSearch
+if($('#find'))$('#find').onclick=openSearch
+$('.search-key kbd').textContent=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'
+$('#openTerminal').setAttribute('aria-label','搜索 '+$('.search-key kbd').textContent+' · 全站搜索和命令')
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||$('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
+ if((e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))||(!e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==='/'||e.key==='\u0060'))){
+  e.preventDefault();openSearch()
+ }
+})
+</script>
+<script>// Observe each card's actual bounds, never the 4x3 sheet outside its clipping area.
+const sheets=(()=>{
+ const requests=new Map(),waiting=new Set(),failed=new Set()
+ const warning=$('.image-warning'),hero=$('.full-art'),small=$('.soft-art')
+ let active=0,revision=0
+ function notice(){
+  for(const node of failed)if(node!==hero&&(!node.isConnected||node.closest('[hidden]')))failed.delete(node)
+  warning.hidden=failed.size===0
+ }
+ function file(url){
+  if(!requests.has(url)){
+   const pending=new Promise((resolve,reject)=>{
+    const img=new Image()
+    img.decoding='async'
+    img.onload=()=>resolve(url)
+    img.onerror=()=>{requests.delete(url);reject(Error(url))}
+    img.src=url
+   })
+   requests.set(url,pending)
+  }
+  return requests.get(url)
+ }
+ function visible(node){
+  if(!node.isConnected||node.closest('[hidden]'))return false
+  const box=node.getBoundingClientRect()
+  return box.height&&box.top<innerHeight+255&&box.bottom>=-255
+ }
+ async function fill(node){
+  const {pack,back}=node.dataset
+  const url='thumbs/'+pack+'.jpg'
+  const suffix=revision?'?retry='+revision:''
+  try{
+   let src
+   try{src=await file(url+suffix)}
+   catch{
+    src=await file(back+suffix)
+    if(pack.startsWith('game-'))node.classList.add('single')
+   }
+   node.style.setProperty('--full','url("'+src+'")')
+   node.classList.add('loaded')
+   failed.delete(node)
+  }catch{if(node.isConnected)failed.add(node)}
+  finally{delete node.dataset.busy;active--;notice();pump()}
+ }
+ function pump(){
+  for(const node of waiting){
+   if(active>=5)return
+   waiting.delete(node)
+   if(!visible(node)||node.dataset.busy||node.classList.contains('loaded'))continue
+   active++;node.dataset.busy='1'
+   fill(node)
+  }
+ }
+ const watch='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   if(isIntersecting)waiting.add(target)
+   else waiting.delete(target)
+  }
+  pump()
+ },{rootMargin:'245px 0px'}):null
+ function scan(){
+  watch?.disconnect();waiting.clear()
+  for(const node of $$('.sheet:not(.loaded)')){
+   if(!node.closest('[hidden]')){
+    if(watch)watch.observe(node)
+    else waiting.add(node)
+   }
+  }
+  if(!watch)pump()
+  notice()
+ }
+ if(!watch)addEventListener('scroll',scan,{passive:true})
+ // Keep the instant inline image visible until a full banner has decoded.
+ function banner(src,back,soft=false){
+  failed.delete(hero);notice()
+  small.hidden=!soft
+  hero.hidden=true
+  hero.dataset.main=src
+  hero.dataset.back=back
+  hero.src=src
+ }
+ hero.onload=()=>{hero.hidden=false;failed.delete(hero);notice()}
+ hero.onerror=()=>{
+  hero.hidden=true
+  if(hero.getAttribute('src')!==hero.dataset.back)hero.src=hero.dataset.back
+  else{failed.add(hero);notice()}
+ }
+ hero.dataset.main=hero.getAttribute('src')
+ if(hero.complete){if(hero.naturalWidth)hero.onload();else hero.onerror()}
+ function retry(){
+  revision++
+  if(failed.has(hero))banner(hero.dataset.main.split('?')[0]+'?retry='+revision,hero.dataset.back,!small.hidden)
+  failed.clear()
+  scan()
+ }
+ $('#retry-art').onclick=retry
+ addEventListener('online',()=>{if(failed.size)retry()})
+ // Boot the static first page even if a later enhancement cannot start.
+ scan()
+ return {scan,banner}
+})()
+</script>
+<script>async function gameWall(){
+ const games=await loadData('games')
+ const featured=games.filter(g=>g.featured)
+ const tiles=$$('.tile'),tabs=$$('.switches button'),q=$('#search'),genre=$('#genre'),modal=$('#game-view')
+ const params=new URLSearchParams(location.search)
+ let current=0,group=Math.max(0,tabs.findIndex(b=>b.textContent===params.get('group'))),filtered=[],active=0
+ q.value=params.get('q')||''
+ genre.value=params.get('genre')||''
+ if(genre.selectedIndex<0)genre.selectedIndex=0
+ const pad=n=>String(n).padStart(2,'0')
+ $$('.carousel button').forEach((b,i)=>b.onclick=()=>{
+  current=(current+(i?1:-1)+featured.length)%featured.length
+  const item=featured[current]
+  sheets.banner(current?item.featured:'thumbs/arcade.jpg',current?'public/'+item.image+'.jpg':item.featured,!current)
+  $('h1').textContent=featured[current].title
+  $('#slide').textContent=pad(current+1)+' / '+pad(featured.length)
+ })
+ function render(){
+   tabs.forEach((t,i)=>t.setAttribute('aria-pressed',group===i))
+   filtered=games.filter((g,i)=>{
+    const show=(!group||(group===1?g.featured:g.regular))&&(!genre.value||g.category===genre.value)&&matches(g.title,q.value)
+    tiles[i].hidden=!show
+    return show
+   })
+   sheets.scan()
+   $('#count').textContent=filtered.length?filtered.length+' / '+games.length+' 款游戏':'没找到游戏，试试其他关键词。'
+   $('#reset').hidden=!(group||q.value||genre.value)
+   updateQuery({group:group?tabs[group].textContent:'',q:q.value,genre:genre.value})
+ }
+ function showGame(i){
+  active=(i+filtered.length)%filtered.length
+  const g=filtered[active]
+  $('#game-title').textContent=g.title
+  const image=$('#game-view img')
+  image.hidden=false
+  image.onerror=()=>{
+   image.hidden=true
+   const fallback=tiles.find(t=>Number(t.dataset.id)===g.image).querySelector('.sheet').cloneNode(true)
+   delete fallback.dataset.busy
+   image.before(fallback)
+   sheets.scan()
+  }
+  modal.querySelector('.sheet')?.remove()
+  image.src='public/'+g.image+'.jpg'
+  $('#game-type').textContent=g.category+(g.regular?'　·　常玩':'')
+  $('#counter').textContent=active+1+' / '+filtered.length
+  $('#prev').disabled=$('#next').disabled=filtered.length===1
+  if(!modal.open)modal.showModal()
+ }
+ tiles.forEach((a,i)=>a.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();showGame(filtered.indexOf(games[i]))}})
+ $('#prev').onclick=()=>showGame(active-1)
+ $('#next').onclick=()=>showGame(active+1)
+ modal.onkeydown=e=>{if(e.key==='ArrowLeft')showGame(active-1);if(e.key==='ArrowRight')showGame(active+1)}
+ tabs.forEach((b,i)=>b.onclick=()=>{group=i;render()})
+ q.oninput=genre.onchange=render
+ $('#reset').onclick=()=>{q.value='';genre.value='';group=0;render();q.focus()}
+ render()
+ if(q.value)$('#collection').scrollIntoView()
+}
+gameWall().catch(()=>downloadError($('#count')))
+</script>
 </body>
 </html>

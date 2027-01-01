@@ -140,3 +140,5 @@ kbd{background:transparent;border:1px solid var(--line)}
 .overline:before{content:'';width:7px;height:7px;background:var(--signal)}
 @media(max-width:740px){.brand img{width:26px}.bar nav{gap:clamp(11px,3.8vw,24px)}}
 @media(max-width:385px){.bar nav{gap:3.15vw}}
+body:focus{outline:none}
+.bar .brand{width:fit-content;min-height:42px}

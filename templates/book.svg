@@ -1,0 +1,21 @@
+<svg class="cover-drawing" viewBox="0 0 720 288" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="ink" x2="1" y2=".1"><stop stop-color="#4288db"/><stop offset=".29" stop-color="#9beaff"/><stop offset=".51" stop-color="#fff2d9"/><stop offset=".77" stop-color="#ff9856"/><stop offset="1" stop-color="#fa5225"/></linearGradient>
+  <linearGradient id="crease"><stop stop-color="#1552a8"/><stop offset=".32" stop-color="#112547"/><stop offset=".5" stop-color="#964138"/><stop offset=".58" stop-color="#4b2932"/><stop offset="1" stop-color="#e5642f"/></linearGradient>
+  <radialGradient id="sunset"><stop stop-color="#ff7351" stop-opacity=".22"/><stop offset="1" stop-color="#ff6c17" stop-opacity="0"/></radialGradient>
+  <path id="leaf" d="M81 145 Q225 66 344 176 Q474 76 603 138 L695 217 Q489 170 357 257 L329 257 Q211 181 11 214Z"/>
+  <path id="tick" d="M0 0h12M6 -6v12" stroke="currentColor"/>
+  <pattern id="papergrid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0h18v18" stroke="#b5c1de" opacity=".28"/></pattern>
+ </defs>
+ <circle cx="489" cy="160" r="222" fill="url(#sunset)"/>
+ <path fill="url(#papergrid)" d="M60 4h660v259H60z" opacity=".6"/>
+ <g color="#c4d6ee" opacity=".6"><use href="#tick" x="72" y="54"/><use href="#tick" x="630" y="54"/><use href="#tick" x="342" y="36"/><use href="#tick" x="630" y="252"/></g>
+ <path d="M342 0v288M126 12v262M558 12v262M40 252h628" stroke="#b7d8ff" stroke-dasharray="2 6" opacity=".5"/>
+ <use href="#leaf" stroke="url(#ink)" stroke-width="4" transform="translate(0 8)" opacity=".7"/>
+ <use href="#leaf" fill="url(#crease)" stroke="url(#ink)" stroke-width="2"/>
+ <g stroke="url(#ink)" stroke-width="1.5">{{pages}}</g>
+ <path d="M342 168v84" stroke="#ffe0c9" stroke-width="1.7"/>
+ <g fill="#ffb468">{{dust}}</g>
+ <g stroke="#ffe1bb" opacity=".9" stroke-width="1.5"><path d="M428 45l6 14 5-14M467 19l-5 6 5 6m9 0 5-6-5-6M575 68h12m-6-6v12"/></g>
+ <g fill="#d4eaff" font-family="monospace" font-size="12"><text x="90" y="48">[ x ]</text><text x="258" y="46">∂L</text><text x="172" y="29">Σ</text></g>
+</svg>

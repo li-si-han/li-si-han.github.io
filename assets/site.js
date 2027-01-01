@@ -4,6 +4,8 @@ const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[\s：:/·，�
 const matches = (text,q) => q.trim().split(/\s+/).every(w=>normalize(text).includes(normalize(w)))
 const dataCache = new Map()
 function loadData(file) {
+ const embedded=document.getElementById('data-'+file)
+ if(embedded&&!dataCache.has(file)) dataCache.set(file,Promise.resolve(JSON.parse(embedded.textContent)))
  if(!dataCache.has(file)) dataCache.set(file,fetch('content/'+file+'.json').then(r=>{
    if(!r.ok) throw new Error(file)
    return r.json()
@@ -18,6 +20,26 @@ function updateQuery(values,hash) {
  }
  if(hash!==undefined)url.hash=hash
  history.replaceState(null,'',url)
+}
+// The masthead sticks to the viewport. Target the document origin instead.
+$('.back').addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+ event.preventDefault()
+ document.body.focus({preventScroll:true})
+ window.scrollTo({top:0,left:0,behavior:'instant'})
+ if(location.hash)updateQuery({},'')
+})
+// Prefetch only a small, self-contained document on an unmetered, fast connection.
+if(document.body.classList.contains('index')&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
+ const hints=new Set()
+ function warm(){
+  if(hints.has('blog'))return
+  const hint=document.createElement('link')
+  hint.rel='prefetch';hint.as='document';hint.href='blog.html'
+  document.head.append(hint);hints.add('blog')
+ }
+ $$('a[href="blog.html"]').forEach(a=>['pointerenter','focus','touchstart'].forEach(type=>a.addEventListener(type,warm,{once:true,passive:true})))
+ if(document.visibilityState==='visible') (window.requestIdleCallback||window.setTimeout)(warm)
 }
 function downloadError(target) {
  target.textContent='暂时无法载入，请刷新重试。'
@@ -97,15 +119,16 @@ async function find(){
  const direct=commands.filter(r=>matches(r.join(' '),q))
  show(direct)
  $('#cmd-status').textContent='正在搜索…'
- const groups=await Promise.allSettled(['projects','articles','games','cinema'].map(loadData))
+ const groups=await Promise.allSettled(['projects','articles','games','cinema','portfolio'].map(loadData))
  if(id!==epoch)return
- const [work,posts,games,cinema]=groups.map(r=>r.value||[])
+ const [work,posts,games,cinema,portfolio]=groups.map(r=>r.value||[])
  const more=[]
  function add(kind,name,href,terms=''){
    if(!matches(name+' '+terms,q))return
    more.push([kind,name,href,normalize(name)===normalize(q)?0:normalize(name).includes(normalize(q))?1:2])
  }
  work.forEach(p=>add('项目',p.title,p.id+'.html',p.short+p.tags.join(' ')+p.intro))
+ portfolio.forEach(p=>add(p.kind,p.title,'projects.html#'+p.id,[p.subject,p.type,p.summary,...p.notes].join(' ')))
  posts.forEach(a=>add('文章',a.headline,a.local?a.id+'.html':'https://sihanli.blog.csdn.net/article/details/'+a.id,a.title+' '+a.series+' '+a.tag+' '+a.intro))
  games.forEach(g=>add('游戏',g.title,'games.html?q='+encodeURIComponent(g.title)+'#collection',g.category))
  cinema.forEach((rows,k)=>rows.forEach(([uid,title,y])=>add(k?'剧集':'电影',title+(y?' · '+y:''),'movies.html?q='+encodeURIComponent(title)+'&type='+(k?'tv':'movie')+'#collection')))

@@ -7,7 +7,7 @@
 <meta name="description" content="按主题阅读 Agent 与 RAG、深度学习、Python、工程实践系列，直达小李同学_LSH 的 CSDN 原文。">
 <meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="https://li-si-han.github.io/blog.html">
-<link rel="icon" href="assets/mark.svg?v=r10">
+<link rel="icon" href="assets/mark.svg?v=r11">
 <meta property="og:title" content="技术博客 · 李思涵">
 <meta property="og:description" content="按主题阅读 Agent 与 RAG、深度学习、Python、工程实践系列，直达小李同学_LSH 的 CSDN 原文。">
 <meta property="og:url" content="https://li-si-han.github.io/blog.html">
@@ -17,17 +17,363 @@ try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.da
 document.documentElement.classList.add('js')
 </script>
 <link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=r10">
-<link rel="stylesheet" href="writing.css?v=r10">
+<style>@font-face{font-family:Space;src:url(assets/space.woff) format("woff");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#f6f6ef;--ink:#0e213a;--muted:#56606e;--line:#d3d6d4;--tint:#e7edf4;--brand:#184c99;--paper:#fff;--soft:#f1f2f3;--bg-nav:#f6f6eff5;--accent:#184c99;--height:72px;--signal:#e25017;--font:Space,Arial,sans-serif}
+[data-theme=night]{color-scheme:dark;--bg:#0b1523;--ink:#eff4fc;--muted:#aebcd2;--line:#2d3848;--tint:#182844;--brand:#96baff;--paper:#171f2b;--soft:#1b2533;--bg-nav:#0b1523f5;--accent:#96baff}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--height) + 17px)}
+body,h1,h2,h3,p,figure,ol,ul{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{color:#fff;background:#3155d7}
+h1,h2,h3,strong,b{font-weight:700}
+h1,h2,h3{line-height:1.35;letter-spacing:-.03em;text-wrap:pretty}
+h1{font-size:clamp(40px,4.6vw,72px)}
+h2{font-size:clamp(23px,2vw,32px)}
+h3{font-size:clamp(18px,1.5vw,22px)}
+p{color:var(--muted);line-height:1.85;text-wrap:pretty}
+small,.muted{color:var(--muted);font-size:14px}
+input,textarea,button,select,a{font:inherit;color:inherit}
+button,a,select,summary,input[type=range]{cursor:pointer}
+button{padding:0;border:0;background:none}
+a{text-decoration:none}
+a,button{transition:color .18s,background .18s,border-color .18s}
+a:hover,button:hover,nav [aria-current]{color:var(--brand)}
+input,textarea,select{border:1px solid var(--line);border-radius:9px;background:var(--paper);font-size:15px;padding:10px 13px;min-width:0;max-width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+select{min-height:44px}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+main:focus{outline:none}
+img{width:100%;max-width:100%;height:auto;display:block}
+.ico{flex:none;width:1.2em;height:1.2em;vertical-align:middle}
+[hidden]{display:none!important}
+.skip{position:fixed;transform:translateY(-180%);top:8px;left:8px;padding:10px 16px;background:var(--paper);z-index:30}
+.skip:focus{transform:none}
+.wrap{width:min(88%,1344px);margin:auto}
+.top{position:sticky;top:0;z-index:10;background:var(--bg-nav);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.bar,.line,.cta,.social,.foot,.foot div,.brand,.bar nav,.actions,.section-head,.toolbar,.result-line,.meta,.next-route,.modal-top,.cmd-field{display:flex;align-items:center;gap:16px}
+.bar{height:var(--height);justify-content:space-between;display:grid;grid-template-columns:1fr auto 1fr}
+.brand{font:700 23px/1 var(--font);letter-spacing:-1.3px;white-space:nowrap;gap:10px}
+.brand img{width:32px}
+.bar nav{height:100%;gap:clamp(18px,2.6vw,42px)}
+.bar nav a{font-size:15px;font-weight:550;display:flex;align-items:center;height:100%;position:relative;white-space:nowrap}
+.bar nav [aria-current]:after{content:"";position:absolute;height:3px;bottom:0;left:0;right:0;background:currentColor}
+.actions{justify-content:flex-end;gap:8px}
+.icon-btn,.search-key,.solid,.outline,.inline-link,.section-head a,.next-route a,.back,.reset{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.icon-btn{width:40px;height:40px;border-radius:50%;font-size:18px;flex:none}
+.icon-btn:hover{background:var(--soft)}
+.i-sun,[data-theme=night] .i-moon{display:none}
+[data-theme=night] .i-sun{display:inline-block}
+.search-key{border:1px solid var(--line);padding:0 10px;border-radius:9px;font-size:14px;height:38px;color:var(--muted);gap:7px;white-space:nowrap;background:var(--paper)}
+kbd,.eyebrow{font:600 12px/1.55 ui-monospace,Consolas,monospace}
+kbd{font-size:11px;background:var(--soft);padding:1px 5px;border-radius:4px}
+.eyebrow{letter-spacing:.105em;color:var(--brand)}
+.line,.foot,.section-head,.next-route,.result-line,.modal-top{justify-content:space-between}
+main{min-height:66vh}
+.solid,.outline{border-radius:5px;padding:12px 21px;font-size:15px;font-weight:600;gap:12px;white-space:nowrap}
+.solid{background:var(--ink);color:var(--bg);border:1px solid transparent}
+.solid:hover{background:#1634ad;color:white}
+.outline{background:var(--paper);border:1px solid var(--line)}
+.outline:hover{border-color:var(--brand);color:var(--brand)}
+.cta,.line,.toolbar{flex-wrap:wrap}
+.inline-link,.reset,.section-head a,.next-route a{color:var(--brand);font-weight:550}
+.inline-link:hover,.reset:hover,.section-head a:hover{text-decoration:underline;text-underline-offset:4px}
+.section-head a,.reset{font-size:14px;min-height:40px}
+.next-route{border-top:1px solid var(--line);padding:28px 0 0;flex-wrap:wrap}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:60px 0 42px}
+.mast h1{margin-top:6px;line-height:1.15}
+.mast .outline{font-size:14px}
+.toolbar{gap:10px}
+.field{border:1px solid var(--line);display:flex;align-items:center;gap:10px;min-height:44px;background:var(--paper);border-radius:9px;flex:1;padding:0 14px;color:var(--muted)}
+.field input,.cmd-field input{flex:1;background:none;border:none;padding:9px 0;color:var(--ink);outline:none;width:100%}
+.field:focus-within,.cmd-field:focus-within{outline:2px solid var(--brand);outline-offset:1px}
+.field input,.cmd-field input,textarea{font-size:16px}
+.result-line{margin:15px 0;min-height:32px;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:82px}
+.foot{padding:33px 0 45px}
+.foot a:not(.brand){font-size:14px;color:var(--muted);padding:9px 0}
+.foot a:hover{color:var(--brand)}
+.foot .brand{font-size:18px;letter-spacing:-.6px}
+.foot img{width:25px}
+.foot div{gap:24px}
+dialog{background:var(--paper);border:1px solid var(--line);border-radius:18px;color:var(--ink);padding:24px;width:min(92vw,570px);max-height:85dvh;overscroll-behavior:contain;box-shadow:0 28px 110px #03091e33}
+dialog::backdrop{background:#06101f9e;backdrop-filter:blur(5px)}
+html:has(dialog[open]){overflow:hidden}
+.modal-top{margin-bottom:16px}
+.modal-top h2{font-size:21px}
+.close{background:var(--soft)}
+#terminal{margin:10svh auto auto}
+.cmd-field{border:1px solid var(--line);border-radius:9px;padding:4px 14px}
+#hits{margin:12px -5px 0;max-height:42dvh;overflow:auto}
+#hits a{display:flex;gap:16px;align-items:center;padding:11px;border-radius:7px;font-size:15px}
+#hits a.active,#hits a:hover{background:var(--tint);color:var(--brand)}
+#hits small{font-size:12px;min-width:50px}
+#hits a span{flex:1;overflow-wrap:anywhere}
+.hint,#cmd-status{font-size:13px;color:var(--muted);margin-top:14px}
+.hint{border-top:1px solid var(--line);padding-top:15px}
+.missing{padding:120px 0}.missing p{margin:20px 0}
+@media(max-width:990px){
+ .wrap{width:91%}.search-key{border:0;background:none;color:var(--ink);padding:0;justify-content:center;width:36px;font-size:18px}.search-key :is(span,kbd){display:none}
+ .actions{gap:1px}.bar nav{gap:24px}
+}
+@media(max-width:740px){
+ :root{--height:60px}
+ .wrap{width:90%}
+ .bar{display:flex;gap:6px}
+ .brand img{width:29px}
+ .bar .brand span,.gh{display:none}
+ .bar nav{gap:clamp(12px,4vw,25px)}
+ .bar nav a{font-size:14px}
+ .actions button{width:32px;height:39px;font-size:16px}
+ .mast{margin:34px 0 28px;align-items:end}
+ .mast h1{font-size:34px}
+ .mast .outline{padding:6px 0;background:none;border:0;font-size:13px;gap:4px}
+ .solid,.outline{font-size:14px;padding:11px 16px;gap:8px}
+ .cta{gap:10px}
+ .foot{flex-wrap:wrap;gap:16px}
+ .foot div{order:3;width:100%;gap:24px}
+ footer{margin-top:52px}
+ .toolbar{gap:8px}
+ .field{flex-basis:100%}
+ dialog{padding:18px}
+ .hint{display:none}
+ .next-route{font-size:14px}
+}
+@media(max-width:385px){
+ .bar nav{gap:3.25vw}.bar nav a{font-size:13px}
+ .mast .outline{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+:root{--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+[data-theme=night] .brand img{filter:brightness(2.8) grayscale(.4)}
+[data-theme=night]{--signal:#ff8653}
+.top{backdrop-filter:blur(16px)}
+.brand{gap:12px;font-size:24px;letter-spacing:-1.45px}
+.bar nav [aria-current]{color:var(--ink);font-weight:750}
+.bar nav [aria-current]:after{background:var(--signal)}
+.search-key{border-color:transparent;background:none}
+.search-key:hover{color:var(--ink)}
+kbd{background:transparent;border:1px solid var(--line)}
+.overline{display:flex;align-items:center;gap:11px;color:var(--muted);font:600 12px/1.5 var(--mono);letter-spacing:.09em;margin:0 0 10px}
+.overline:before{content:'';width:7px;height:7px;background:var(--signal)}
+@media(max-width:740px){.brand img{width:26px}.bar nav{gap:clamp(11px,3.8vw,24px)}}
+@media(max-width:385px){.bar nav{gap:3.15vw}}
+body:focus{outline:none}
+.bar .brand{width:fit-content;min-height:42px}
+</style>
+<style>.highlights,.about{display:grid;grid-template-columns:1.07fr 1fr;gap:7%;margin-top:42px}
+.section-head{margin-bottom:10px}
+.mini-work,.pick,.interests a{display:flex;align-items:center;gap:20px;padding:20px 0}
+.mini-work+.mini-work,.pick+.pick,.interests a+a{border-top:1px solid var(--line)}
+.mini-work .diagram{width:34%;border-radius:10px}
+.mini-work small,.pick small{font-size:13px;display:block;margin:0 0 4px}
+.mini-work div span{font-size:13px;color:var(--muted);display:block;margin-top:5px}
+.pick b{font-size:clamp(16px,1.27vw,20px);line-height:1.5;font-weight:650}
+.mini-work .ico,.pick .ico,.interests .ico:last-child{margin-left:auto;color:var(--muted)}
+.mini-work:hover .ico,.pick:hover .ico,.interests a:hover .ico{color:var(--brand)}
+.about{border-top:1px solid var(--line);padding-top:44px}
+.about p{margin:20px 0;max-width:510px}
+.social{gap:26px;color:var(--brand)}
+.interests h2{margin-bottom:8px}
+.interests a{gap:13px}
+.interests span{font-size:14px;color:var(--muted)}
+/* Project index and case notes */
+.case,.caselead{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;border-top:1px solid var(--line);padding:46px 0}
+.case h2{margin:12px 0}
+.case .cta{margin-top:24px}
+.visual{display:block}
+.diagram{border-radius:15px;background:var(--tint)}
+.stack{display:flex;gap:8px 17px;flex-wrap:wrap;font:600 14px/1.6 ui-monospace,monospace;color:var(--muted);margin-top:18px}
+.crumb{display:inline-block;margin-top:36px;color:var(--muted);font-size:15px}
+.caselead{border:none}
+.caselead h1{font-size:clamp(32px,3.5vw,54px);margin:12px 0 18px}
+.columns{display:grid;grid-template-columns:23% 1fr;gap:7%;border-top:1px solid var(--line);padding:46px 0}
+.toc,.library aside{position:sticky;top:calc(var(--height) + 30px);align-self:start}
+.toc a{display:block;padding:10px 0;color:var(--muted);font-size:15px}
+.toc strong{display:block;margin-bottom:12px}
+.toc a:hover,.toc a[aria-current]{color:var(--brand)}
+.text{max-width:760px}
+.text h2{margin:6px 0 22px}
+.text h3{margin:24px 0 8px}
+.text section+section{border-top:1px solid var(--line);padding-top:40px;margin-top:46px}
+.text p{line-height:1.95;color:var(--ink)}
+.steps{padding-left:21px;margin:24px 0}
+.steps li{padding:5px 0 8px 7px}
+.steps li::marker{font-weight:700;color:var(--brand)}
+.steps p,.lab p{color:var(--muted)}
+.lab{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,3vw,36px);border-radius:16px;margin-top:24px}
+.lab .line{margin-bottom:20px}
+.lab select{margin-left:12px}
+.lab label:last-of-type{display:block;margin-top:20px}
+.lab input{display:block;width:100%;accent-color:var(--brand);padding:0;margin:16px 0 24px}
+.lab #r{color:var(--brand);float:right}
+.lab output{font-weight:650;font-size:19px;font-variant-numeric:tabular-nums}
+.chartbar{height:14px;display:flex;overflow:hidden;background:var(--soft);border-radius:10px;margin:22px 0 14px}
+.chartbar i,.legend i{background:var(--brand)}
+.chartbar i{min-width:2px;transition:width .18s}
+.segment{display:flex;gap:10px}
+.segment button{border:1px solid var(--line);border-radius:8px;padding:7px 14px;font-size:14px}
+.segment [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.metrics,.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}
+.metrics b{font:700 28px/1 var(--font);display:block}
+.metrics span{flex:1;font-size:14px}
+.legend{font-size:14px;margin:0 0 18px;gap:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.chartbar i:nth-child(2),.legend span:nth-child(2) i{background:#8992a1}
+.chartbar i:nth-child(3),.legend span:nth-child(3) i{background:#e96e45}
+#math{font-family:ui-monospace,monospace}
+/* Writing */
+.library{display:grid;grid-template-columns:clamp(178px,17vw,240px) 1fr;gap:5%;border-top:1px solid var(--line);padding-top:40px}
+.library aside h2{font-size:17px;margin:0 0 14px 13px}
+#topics a{display:flex;padding:11px 13px;justify-content:space-between;border-radius:8px;margin:3px 0;font-size:15px;gap:8px;align-items:center}
+#topics a[aria-current]{background:var(--tint);color:var(--brand);font-weight:650}
+#topics span{font-size:13px}
+.connector{margin:22px 0 0 12px;border-top:1px solid var(--line);padding-top:21px}
+.connector a{display:flex;align-items:center;margin-top:7px;font-size:15px;gap:8px}
+.journal{min-width:0}
+#guide{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;background:var(--tint);padding:clamp(26px,2.6vw,44px);border-radius:16px;margin-bottom:30px}
+#guide h2{margin:10px 0}
+#guide img{border-radius:12px}
+#guide p{font-size:15px;line-height:1.75}
+#guide-action{display:inline-flex;gap:10px;align-items:center;margin-top:18px;color:var(--brand);font-weight:600}
+#layout{border:1px solid var(--line);background:var(--paper);border-radius:9px;height:44px;width:44px}
+#layout[aria-pressed=true] .i-grid,#layout:not([aria-pressed=true]) .i-list{display:none}
+.story{display:flex;gap:26px;align-items:center;padding:25px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.story .cover{width:26%;flex:none;border-radius:10px}
+.story small{font-size:13px;display:flex;flex-wrap:wrap;gap:3px 12px;justify-content:space-between}
+.story h3{margin:7px 0}
+.story h3 .ico{width:16px;height:16px;color:var(--muted)}
+.story p{font-size:15px;line-height:1.75}
+#stories.tiles{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.tiles .story{display:block;border:none;padding:0}
+.tiles .cover{width:100%;margin-bottom:15px}
+@media(max-width:1030px){
+ .highlights,.about{gap:4%}
+ .mini-work{gap:12px}.mini-work div span{font-size:12px}
+ .mini-work .ico{display:none}
+ .case,.caselead{gap:4%}
+ .library{gap:3%}
+ #guide{grid-template-columns:1fr .95fr;padding:20px}
+ .story{gap:16px}.story p{font-size:14px}
+}
+@media(max-width:850px){
+ .highlights,.about{grid-template-columns:1fr;gap:38px}
+ .mini-work .ico{display:block}
+ .mini-work .diagram{max-width:206px}
+ .case,.caselead{grid-template-columns:1fr;gap:24px;padding:32px 0}
+ .columns,.library{display:block;padding-top:25px}
+ .library aside,.toc{position:static}
+ .toc{display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 18px;margin-bottom:32px}
+ .toc a{padding:5px 0;font-size:14px;margin-right:10px}
+ .toc strong,.connector,.library aside h2{display:none}
+ #topics{display:flex;gap:6px 4px;flex-wrap:wrap;margin-bottom:20px}
+ #topics a{padding:7px 11px;margin:0;font-size:14px}
+}
+@media(max-width:740px){
+ .highlights,.about{margin-top:26px;gap:34px}
+ .mini-work{padding:14px 0}
+ .mini-work .diagram{width:30%;border-radius:6px}
+ .mini-work h3{font-size:17px}
+ .mini-work small,.mini-work div span{font-size:12px}
+ .pick{padding:15px 0}
+ .section-head{margin:0}
+ .about{padding-top:28px}
+ .about p{margin-top:12px}
+ .case .cta{gap:15px;font-size:14px}
+ .case h2{font-size:23px}.case .stack{font-size:13px}
+ .caselead h1{font-size:32px}
+ .columns{padding-bottom:24px}
+ .text p{font-size:15px}
+ .metrics{gap:10px}.metrics b{font-size:22px}.metrics span{font-size:13px}
+ #topics span{display:none}
+ #topics a{font-size:13px;padding:8px 7px}
+ #guide{grid-template-columns:1fr;gap:16px}
+ #guide img{grid-row:1;max-width:380px;justify-self:center}
+ #guide h2{margin:4px 0 8px}
+ #guide-action{margin-top:12px}
+ .story{align-items:start;gap:13px;padding:18px 0}
+ .story .cover{width:31%;border-radius:6px;margin-top:4px}
+ .story h3{font-size:16px}
+ .story small{font-size:12px}
+ .story time,.story p{display:none}
+ #stories.tiles{grid-template-columns:1fr}
+ .tiles .cover{width:100%}
+ .tiles time,.tiles p{display:block}
+}
+@media(max-width:385px){
+ .mini-work .ico{display:none}.intro p{font-size:14px}
+ .interests a{gap:7px;font-size:15px}.interests span{font-size:12px}
+}
+.follow{display:flex;gap:18px;align-items:center;padding:20px 0;flex-wrap:wrap}
+.follow span{color:var(--muted);font-size:14px}
+.follow strong{display:flex;align-items:center;margin-left:auto;gap:10px;font-size:15px;color:var(--brand)}
+@media(max-width:740px){.follow{gap:6px;display:block}.follow b{display:block;font-size:15px;margin:4px 0 8px}.follow strong{font-size:14px}.follow span{font-size:12px}}
+.essay.wrap{max-width:760px}
+.essay header{margin:44px 0 26px}
+.essay h1{font-size:clamp(32px,3.8vw,52px);line-height:1.3;letter-spacing:-.05em}
+.essay header p{font-size:clamp(17px,1.55vw,21px);margin-top:18px}
+.essay .hero-plot img{border-radius:6px}
+.essay figcaption,.essay caption{font-size:14px;color:var(--muted);margin-top:12px;text-align:left}
+.essay section{margin:44px 0}
+.essay :is(p,figcaption,aside,table) a{color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+.essay section p{font-size:17px;color:var(--ink);line-height:2;margin:18px 0}
+.essay table{width:100%;border-collapse:collapse;text-align:right;font:15px/1.7 var(--mono)}
+.essay caption{font-family:system-ui;padding-bottom:12px}
+.essay th,.essay td{border-bottom:1px solid var(--line);padding:12px 6px}
+.essay thead{background:var(--soft);font-family:system-ui}
+.essay :is(th,td):first-child{text-align:left}
+.essay pre{background:#101f34;color:#cdf3ff;border-radius:5px;line-height:1.9;padding:22px 24px;overflow:auto;font-size:15px}
+.essay aside{font-size:15px;color:var(--muted);background:var(--tint);padding:20px 24px;line-height:1.9}
+.essay .cta{margin:26px 0}
+@media(max-width:600px){.essay header{margin-top:26px}.essay section p{font-size:16px}.essay pre{font-size:12px;padding:14px}.essay th,.essay td{padding:11px 3px;font-size:12px}.essay .cta{gap:9px}.essay .cta a{padding:10px}.essay h2{font-size:22px}}
+.bias{border-top:1px solid var(--line);margin-top:24px}
+.bias table{width:100%;border-collapse:collapse;margin:20px 0;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+.bias th,.bias td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.bias tbody tr:last-child{background:var(--soft)}
+.bias th:first-child{text-align:left}
+.bias td b{display:inline-block;min-width:60px;color:var(--brand)}
+.correction{padding:20px 22px;margin:20px 0;background:var(--tint);border-radius:8px}
+.lab .correction label{font-weight:600;margin:0 0 14px}
+.correction .line{font-size:14px;margin-bottom:0}
+.lab .correction input{margin:10px 0 18px}
+.sim{display:flex;align-items:center;gap:16px;margin-bottom:7px}
+.sim span{flex:1;height:10px;background:var(--line);border-radius:2px}
+.sim i{display:block;height:100%;background:var(--brand);border-radius:2px}
+.sim+.sim i{background:var(--signal)}
+.lab .sim output{font:600 15px var(--mono);min-width:56px;text-align:right}
+#gap{margin-top:12px;color:var(--ink)}
+@media(max-width:550px){.bias td b{display:block;min-width:0}.bias table{font-size:14px}.correction{padding:16px}.sim{gap:8px}}
+
+/* Drawn in the document so the masthead has no image or font dependency. */
+.mast.panorama-head{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;padding:clamp(27px,3vw,44px) 5%;min-height:clamp(218px,20vw,295px);margin:30px 0 35px;color:#fff;background:radial-gradient(ellipse at 67% 87%,#193868,transparent 52%),linear-gradient(115deg,#0b1a33,#1a2b48 59%,#131a30);border-radius:17px}
+.projects .panorama-head{background:radial-gradient(ellipse at 68% 76%,#134765,transparent 50%),linear-gradient(117deg,#071b2a,#092838 55%,#052031)}
+.cover-drawing{position:absolute;right:0;top:0;height:100%;width:60%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 13%)}
+.panorama-head .eyebrow{font:600 13px/1.4 var(--mono);letter-spacing:.1em;color:#aadaff}
+.panorama-head h1{font-size:clamp(40px,4.1vw,68px);letter-spacing:-.035em;margin:9px 0 21px}
+.panorama-head .outline{background:transparent;color:#f7fbff;border:1px solid #b9d0e476;padding:7px 13px;border-radius:5px;font-size:14px;font-weight:500;min-height:40px}
+.panorama-head .outline:hover,.panorama-head .outline:focus-visible{border-color:white;background:#fff2;color:#fff;outline-color:white}
+.caselead,.digit-detail .digit-head,.adapt-report .tune-head,.essay header{background-color:var(--tint);background-image:linear-gradient(100deg,var(--tint) 30%,transparent),radial-gradient(color-mix(in srgb,var(--brand) 25%,transparent) 1px,transparent 1px);background-size:auto,15px 15px;border-radius:16px;padding:clamp(22px,3.2vw,45px);margin-block:24px 35px}
+.caselead .diagram{box-shadow:0 12px 32px -14px #1123386b}
+@media(max-width:740px){
+ .mast.panorama-head{min-height:172px;padding:21px 5%;border-radius:13px;margin:19px 0 25px;background-position:center}
+ .cover-drawing{width:85%;height:auto;top:50%;right:-16%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,#000 39%)}
+ .panorama-head h1{font-size:clamp(26px,7.1vw,38px);margin:8px 0 17px;text-shadow:0 1px 9px #09132c}
+ .panorama-head .eyebrow{font-size:11px}
+ .panorama-head .outline{font-size:12px;padding:5px 9px;min-height:35px;background:#081c32ac}
+ .panorama-head .outline .handle{display:none}
+ .caselead,.digit-detail .digit-head,.adapt-report .tune-head,.essay header{padding:20px;margin-block:16px 24px}
+}
+</style>
 <noscript><style>.interactive{display:none!important}</style></noscript>
-<script src="assets/site.js?v=r10" defer></script>
-<script src="writing.js?v=r10" defer></script>
+
+
 </head>
-<body class="blog">
+<body class="blog" id="top" tabindex="-1">
 <a class="skip" href="#content">跳至正文</a>
-<header class="top" id="top">
+<header class="top">
  <div class="wrap bar">
-  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg?v=r10" alt=""><span>Sihan Li</span></a>
+  <a class="brand" href="./" aria-label="返回主页"><img width="32" height="32" src="assets/mark.svg?v=r11" alt=""></a>
   <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html" aria-current="page">博客</a><a href="projects.html">项目</a><a href="movies.html">电影</a><a href="games.html">游戏</a></nav>
   <div class="actions">
    <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
@@ -37,20 +383,41 @@ document.documentElement.classList.add('js')
  </div>
 </header>
 <main id="content" tabindex="-1"><div class="wrap">
- <div class="mast"><div><span class="eyebrow">WRITING</span><h1>技术博客</h1></div><a class="outline" href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">小李同学_LSH · CSDN <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ <div class="mast panorama-head"><svg class="cover-drawing" viewBox="0 0 720 288" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="ink" x2="1" y2=".1"><stop stop-color="#4288db"/><stop offset=".29" stop-color="#9beaff"/><stop offset=".51" stop-color="#fff2d9"/><stop offset=".77" stop-color="#ff9856"/><stop offset="1" stop-color="#fa5225"/></linearGradient>
+  <linearGradient id="crease"><stop stop-color="#1552a8"/><stop offset=".32" stop-color="#112547"/><stop offset=".5" stop-color="#964138"/><stop offset=".58" stop-color="#4b2932"/><stop offset="1" stop-color="#e5642f"/></linearGradient>
+  <radialGradient id="sunset"><stop stop-color="#ff7351" stop-opacity=".22"/><stop offset="1" stop-color="#ff6c17" stop-opacity="0"/></radialGradient>
+  <path id="leaf" d="M81 145 Q225 66 344 176 Q474 76 603 138 L695 217 Q489 170 357 257 L329 257 Q211 181 11 214Z"/>
+  <path id="tick" d="M0 0h12M6 -6v12" stroke="currentColor"/>
+  <pattern id="papergrid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0h18v18" stroke="#b5c1de" opacity=".28"/></pattern>
+ </defs>
+ <circle cx="489" cy="160" r="222" fill="url(#sunset)"/>
+ <path fill="url(#papergrid)" d="M60 4h660v259H60z" opacity=".6"/>
+ <g color="#c4d6ee" opacity=".6"><use href="#tick" x="72" y="54"/><use href="#tick" x="630" y="54"/><use href="#tick" x="342" y="36"/><use href="#tick" x="630" y="252"/></g>
+ <path d="M342 0v288M126 12v262M558 12v262M40 252h628" stroke="#b7d8ff" stroke-dasharray="2 6" opacity=".5"/>
+ <use href="#leaf" stroke="url(#ink)" stroke-width="4" transform="translate(0 8)" opacity=".7"/>
+ <use href="#leaf" fill="url(#crease)" stroke="url(#ink)" stroke-width="2"/>
+ <g stroke="url(#ink)" stroke-width="1.5"><path d="M85 73Q149 -12 342 164.0 Q541 -28 603 70"/><path d="M82 78Q145 -6 342 167.5 Q545 -22 606 75"/><path d="M79 83Q141 0 342 171.0 Q549 -16 609 80"/><path d="M76 88Q137 6 342 174.5 Q553 -10 612 85"/><path d="M73 93Q133 12 342 178.0 Q557 -4 615 90"/><path d="M70 98Q129 18 342 181.5 Q561 2 618 95"/><path d="M67 103Q125 24 342 185.0 Q565 8 621 100"/><path d="M64 108Q121 30 342 188.5 Q569 14 624 105"/><path d="M61 113Q117 36 342 192.0 Q573 20 627 110"/><path d="M58 118Q113 42 342 195.5 Q577 26 630 115"/><path d="M55 123Q109 48 342 199.0 Q581 32 633 120"/><path d="M52 128Q105 54 342 202.5 Q585 38 636 125"/><path d="M49 133Q101 60 342 206.0 Q589 44 639 130"/><path d="M46 138Q97 66 342 209.5 Q593 50 642 135"/><path d="M43 143Q93 72 342 213.0 Q597 56 645 140"/><path d="M40 148Q89 78 342 216.5 Q601 62 648 145"/><path d="M37 153Q85 84 342 220.0 Q605 68 651 150"/><path d="M34 158Q81 90 342 223.5 Q609 74 654 155"/><path d="M31 163Q77 96 342 227.0 Q613 80 657 160"/><path d="M28 168Q73 102 342 230.5 Q617 86 660 165"/><path d="M25 173Q69 108 342 234.0 Q621 92 663 170"/><path d="M22 178Q65 114 342 237.5 Q625 98 666 175"/><path d="M19 183Q61 120 342 241.0 Q629 104 669 180"/><path d="M16 188Q57 126 342 244.5 Q633 110 672 185"/><path d="M13 193Q53 132 342 248.0 Q637 116 675 190"/><path d="M10 198Q49 138 342 251.5 Q641 122 678 195"/></g>
+ <path d="M342 168v84" stroke="#ffe0c9" stroke-width="1.7"/>
+ <g fill="#ffb468"><rect x="420" y="9" width="1" height="1" opacity=".2"/><rect x="517" y="35" width="2" height="2" opacity=".3"/><rect x="614" y="75" width="3" height="3" opacity=".4"/><rect x="516" y="59" width="4" height="4" opacity=".5"/><rect x="613" y="57" width="1" height="1" opacity=".6"/><rect x="515" y="69" width="2" height="2" opacity=".7"/><rect x="612" y="25" width="3" height="3" opacity=".8"/><rect x="514" y="65" width="4" height="4" opacity=".9"/><rect x="611" y="49" width="1" height="1" opacity=".2"/><rect x="513" y="47" width="2" height="2" opacity=".3"/><rect x="610" y="59" width="3" height="3" opacity=".4"/><rect x="512" y="15" width="4" height="4" opacity=".5"/><rect x="609" y="55" width="1" height="1" opacity=".6"/><rect x="511" y="39" width="2" height="2" opacity=".7"/><rect x="608" y="37" width="3" height="3" opacity=".8"/><rect x="510" y="49" width="4" height="4" opacity=".9"/><rect x="607" y="75" width="1" height="1" opacity=".2"/><rect x="509" y="45" width="2" height="2" opacity=".3"/><rect x="606" y="29" width="3" height="3" opacity=".4"/><rect x="508" y="27" width="4" height="4" opacity=".5"/><rect x="605" y="39" width="1" height="1" opacity=".6"/><rect x="507" y="65" width="2" height="2" opacity=".7"/><rect x="604" y="35" width="3" height="3" opacity=".8"/><rect x="506" y="19" width="4" height="4" opacity=".9"/><rect x="603" y="17" width="1" height="1" opacity=".2"/><rect x="505" y="29" width="2" height="2" opacity=".3"/><rect x="602" y="55" width="3" height="3" opacity=".4"/></g>
+ <g stroke="#ffe1bb" opacity=".9" stroke-width="1.5"><path d="M428 45l6 14 5-14M467 19l-5 6 5 6m9 0 5-6-5-6M575 68h12m-6-6v12"/></g>
+ <g fill="#d4eaff" font-family="monospace" font-size="12"><text x="90" y="48">[ x ]</text><text x="258" y="46">∂L</text><text x="172" y="29">Σ</text></g>
+</svg>
+<div><span class="eyebrow">WRITING　/　19 篇</span><h1>技术博客</h1><a class="outline" href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener"><span class="handle">小李同学_LSH · </span>CSDN <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
  <div class="library">
   <aside>
    <h2>按主题阅读</h2>
    <div id="topics"><a href="blog.html" data-topic="">全部文章 <span>19</span></a><a href="blog.html?topic=Agent 与 RAG" data-topic="Agent 与 RAG">Agent 与 RAG <span>4</span></a><a href="blog.html?topic=深度学习" data-topic="深度学习">深度学习 <span>6</span></a><a href="blog.html?topic=Python" data-topic="Python">Python <span>7</span></a><a href="blog.html?topic=工程实践" data-topic="工程实践">工程实践 <span>2</span></a></div>
-   <div class="connector"><small>配套项目</small><a id="case-link" href="weibo.html">微博舆情监测 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+   <div class="connector"><small>配套项目</small><a id="case-link" href="adapt.html">微调与遗忘实验 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
   </aside>
   <div class="journal">
-   <section id="guide" class="interactive" aria-label="主题导读">
-    <div><span class="eyebrow" id="guide-tag">推荐阅读</span>
-     <h2 id="guide-name"></h2><p id="guide-description"></p>
-     <a id="guide-action" href="#directory">开始阅读 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+   <section id="guide" aria-label="主题导读">
+    <div><span class="eyebrow" id="guide-tag">推荐阅读　/　深度学习</span>
+     <h2 id="guide-name">6 张错例全改对，模型却只会猜 9</h2><p id="guide-description">用同一个分类器做两次 LoRA 微调。复现 32 步训练，看看为什么损失下降，答对的题却变少了。</p>
+     <a id="guide-action" href="forgetting.html">阅读实验手记 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
-    <img id="guide-art" alt="" width="720" height="400" src="covers/adapter.svg">
+    <img id="guide-art" alt="" width="720" height="400" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MjAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNzIwIDQwMCI+PHJlY3Qgd2lkdGg9IjcyMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMxMTJmMzkiLz48ZyBmaWxsPSIjZWJmZmZjIiBmb250LXNpemU9IjE5IiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiPjx0ZXh0IHg9IjMyIiB5PSI0OSI+TG9SQSAgLyAg5a+554Wn6ZuG6K+G5Yir5q2j56Gu5pWwPC90ZXh0Pjx0ZXh0IHg9IjQyNSIgeT0iNDkiIGZpbGw9IiNmZmFkNzQiPuWPque7gyA5PC90ZXh0Pjx0ZXh0IHg9IjUzMSIgeT0iNDkiIGZpbGw9IiM3MmViZGEiPua3t+WFpeaXp+agt+acrDwvdGV4dD48cGF0aCBkPSJNODIgOTBoNjAwIiBzdHJva2U9IiM1NTcwNzkiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIvPjx0ZXh0IHg9IjI2IiB5PSI5NiI+MjAwPC90ZXh0Pjx0ZXh0IHg9IjgyIiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA8L3RleHQ+PHBhdGggZD0iTTgyIDE0OWg2MDAiIHN0cm9rZT0iIzU1NzA3OSIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHRleHQgeD0iMjYiIHk9IjE1NSI+MTUwPC90ZXh0Pjx0ZXh0IHg9IjIzMiIgeT0iMzYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj44PC90ZXh0PjxwYXRoIGQ9Ik04MiAyMDhoNjAwIiBzdHJva2U9IiM1NTcwNzkiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIvPjx0ZXh0IHg9IjI2IiB5PSIyMTQiPjEwMDwvdGV4dD48dGV4dCB4PSIzODIiIHk9IjM2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTY8L3RleHQ+PHBhdGggZD0iTTgyIDI2N2g2MDAiIHN0cm9rZT0iIzU1NzA3OSIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHRleHQgeD0iMjYiIHk9IjI3MyI+NTA8L3RleHQ+PHRleHQgeD0iNTMyIiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI0PC90ZXh0PjxwYXRoIGQ9Ik04MiAzMjZoNjAwIiBzdHJva2U9IiM1NTcwNzkiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIvPjx0ZXh0IHg9IjI2IiB5PSIzMzIiPjA8L3RleHQ+PHRleHQgeD0iNjgyIiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMyPC90ZXh0Pjxwb2x5bGluZSBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZT0iI2ZmYWQ3NCIgcG9pbnRzPSI4Miw5My41NCAxMDAuNzUsOTMuNTQgMTE5LjUsOTMuNTQgMTM4LjI1LDkzLjU0IDE1Nyw5My41NCAxNzUuNzUsOTIuMzYgMTk0LjUsOTQuNzIgMjEzLjI1LDk3LjA4IDIzMiw5OS40NCAyNTAuNzUsMTAxLjgwIDI2OS41LDExMy42MCAyODguMjUsMTM3LjIwIDMwNywxNTQuOTAgMzI1Ljc1LDE4OS4xMiAzNDQuNSwyMjIuMTYgMzYzLjI1LDIzNy41MCAzODIsMjYxLjEwIDQwMC43NSwyNzcuNjIgNDE5LjUsMjgyLjM0IDQzOC4yNSwyOTEuNzggNDU3LDI5Ni41MCA0NzUuNzUsMzAzLjU4IDQ5NC41LDMwOC4zMCA1MTMuMjUsMzA4LjMwIDUzMiwzMDguMzAgNTUwLjc1LDMwOC4zMCA1NjkuNSwzMDguMzAgNTg4LjI1LDMwOC4zMCA2MDcsMzA4LjMwIDYyNS43NSwzMDguMzAgNjQ0LjUsMzA4LjMwIDY2My4yNSwzMDguMzAgNjgyLDMwOC4zMCIvPjxwb2x5bGluZSBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZT0iIzcyZWJkYSIgcG9pbnRzPSI4Miw5My41NCAxMDAuNzUsOTMuNTQgMTE5LjUsOTMuNTQgMTM4LjI1LDkzLjU0IDE1Nyw5My41NCAxNzUuNzUsOTMuNTQgMTk0LjUsOTQuNzIgMjEzLjI1LDk5LjQ0IDIzMiwxMDAuNjIgMjUwLjc1LDEwNi41MiAyNjkuNSwxMTkuNTAgMjg4LjI1LDEzMS4zMCAzMDcsMTM0Ljg0IDMyNS43NSwxMzQuODQgMzQ0LjUsMTI4Ljk0IDM2My4yNSwxMjAuNjggMzgyLDExNy4xNCA0MDAuNzUsMTEwLjA2IDQxOS41LDEwNy43MCA0MzguMjUsMTA0LjE2IDQ1NywxMDQuMTYgNDc1Ljc1LDEwMS44MCA0OTQuNSwxMDEuODAgNTEzLjI1LDEwMC42MiA1MzIsMTAwLjYyIDU1MC43NSwxMDEuODAgNTY5LjUsMTAxLjgwIDU4OC4yNSwxMDEuODAgNjA3LDEwMi45OCA2MjUuNzUsMTAyLjk4IDY0NC41LDEwMi45OCA2NjMuMjUsMTAyLjk4IDY4MiwxMDQuMTYiLz48L2c+PC9zdmc+" data-art="adapter">
    </section>
    <section id="directory">
     <div class="toolbar interactive">
@@ -123,7 +490,7 @@ document.documentElement.classList.add('js')
 </main>
 <footer>
  <div class="wrap foot">
-  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r10" alt="">Sihan Li</a>
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r11" alt="">Sihan Li</a>
   <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>
@@ -134,5 +501,236 @@ document.documentElement.classList.add('js')
  <div id="hits"></div><div id="cmd-status" role="status"></div>
  <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
 </dialog>
+<script type="application/json" id="data-topics">[{"name":"Agent 与 RAG","title":"从检索到工具调用","lead":"先看检索如何串起证据，再看智能体如何调用工具、读图和处理权限。","steps":[11,17,7,18]},{"name":"深度学习","title":"从微调实验到模型部署","lead":"从六张手写错例出发，再读注意力、生成模型和部署时的取舍。","steps":[19,12,10,14,13,8]},{"name":"Python","title":"从第一行代码到性能优化","lead":"按基础全栈系列的章节顺序阅读，最后用一条图像处理流水线练习性能优化。","steps":[6,5,3,4,2,1,9]},{"name":"工程实践","title":"从打包上线到服务维护","lead":"先把前端构建成可部署的产物，再了解 Linux 服务的监控与调优。","steps":[15,16]}]</script><script type="application/json" id="data-articles">[{"id":"forgetting","local":true,"title":"LoRA 微调与灾难性遗忘","series":"站内实验手记 · 第 01 篇","date":"2027-01-01","tag":"深度学习","cover":19,"art":"adapter","headline":"6 张错例全改对，模型却只会猜 9","intro":"用同一个分类器做两次 LoRA 微调。复现 32 步训练，看看为什么损失下降，答对的题却变少了。"},{"id":"164458946","title":"面向对象编程：类·继承·多态·魔术方法","series":"Python 基础全栈·第 06 篇","date":"2026-09-11","tag":"Python","cover":1,"headline":"Python 的类、继承与多态","intro":"从类与实例出发，用继承复用行为，再用魔术方法自定义对象的表现。"},{"id":"164458374","title":"数据结构：list·tuple·dict·set","series":"Python 基础全栈·第 05 篇","date":"2026-09-09","tag":"Python","cover":2,"headline":"列表、元组、字典和集合怎么选？","intro":"从顺序、可变性、键值映射和去重这几个角度，比较四种常用容器。"},{"id":"162369088","title":"流程控制：if·for·while·推导式","series":"Python 基础全栈·第 03 篇","date":"2026-06-29","tag":"Python","cover":3,"headline":"从条件分支到推导式","intro":"把同一段判断写成循环和推导式，梳理 if、for 和 while 各自适合的场景。"},{"id":"162369885","title":"函数与作用域：参数·闭包·装饰器·Lambda","series":"Python 基础全栈·第 04 篇","date":"2026-06-27","tag":"Python","cover":4,"headline":"函数、闭包与装饰器","intro":"函数返回之后，内部定义的函数为什么仍能访问外部变量？"},{"id":"162243629","title":"数据类型与运算：数字·字符串·布尔·类型转换","series":"Python 基础全栈·第 02 篇","date":"2026-06-26","tag":"Python","cover":5,"headline":"从字符串到数字：类型与运算","intro":"拆开数字、字符串和布尔值之间的转换规则，看看运算符如何处理不同类型。"},{"id":"162243592","title":"全景与环境搭建：从 Guido 的圣诞项目到你的第一行代码","series":"Python 基础全栈·第 01 篇","date":"2026-06-24","tag":"Python","cover":6,"headline":"从环境搭建到第一行 Python","intro":"从解释器、虚拟环境到第一个脚本，搭好后续练习共用的开发环境。"},{"id":"161352100","title":"应用与 Agent：VQA·OCR·视频理解·多模态 Agent","series":"多模态大模型系列·第 05 篇","date":"2026-06-06","tag":"Agent 与 RAG","cover":7,"headline":"多模态 Agent 如何读图和看视频？","intro":"从文字识别到视觉问答，再把图像与视频理解接入智能体。"},{"id":"161352143","title":"推理与部署：量化·缓存·服务化","series":"多模态大模型系列·第 04 篇","date":"2026-06-06","tag":"深度学习","cover":8,"headline":"多模态模型的推理与部署","intro":"围绕推理内存、缓存和服务接口，理解多模态模型上线的关键选择。"},{"id":"161352282","title":"综合实战：图像处理流水线提速 120×","series":"Python 高性能编程·第十篇·收官","date":"2026-06-06","tag":"Python","cover":9,"headline":"图像处理流水线提速 120×","intro":"沿着图像处理流水线排查性能瓶颈，理解加速来自哪些环节。"},{"id":"161324161","title":"现代应用：VAE、扩散模型与贝叶斯深度学习的概率本质","series":"概率论在机器学习中·第八篇·收官","date":"2026-06-06","tag":"深度学习","cover":10,"headline":"用概率理解 VAE 与扩散模型","intro":"从潜变量与采样入手，串起变分推断、扩散过程和贝叶斯深度学习。"},{"id":"161321198","title":"未来与挑战：GraphRAG·多模态 RAG·Agentic RAG","series":"RAG 系列·第 06 篇·终篇","date":"2026-06-05","tag":"Agent 与 RAG","cover":11,"headline":"从 GraphRAG 到 Agentic RAG","intro":"知识图谱怎样把零散的证据串起来？引入智能体后，下一次检索由谁决定？"},{"id":"161400087","title":"架构全解：多头注意力、FFN、残差连接与 LayerNorm","series":"Transformer 从零到精通·第二篇","date":"2026-06-05","tag":"深度学习","cover":12,"headline":"拆开一个 Transformer Block","intro":"沿着输入的流向，依次理解多头注意力、前馈网络、残差连接和层归一化。"},{"id":"161319358","title":"实战与前沿：LoRA 微调、DreamBooth、FLUX 与一致性模型","series":"扩散模型系列·第八篇·收官","date":"2026-06-05","tag":"深度学习","cover":13,"headline":"从 LoRA 微调到一致性模型","intro":"把参数高效微调放回图像生成场景，继续看 DreamBooth、FLUX 和一致性模型。"},{"id":"161378651","title":"GAN vs VAE vs 扩散模型：三大生成范式的完整对决","series":"GAN 系列·第十篇","date":"2026-06-05","tag":"深度学习","cover":14,"headline":"GAN、VAE 与扩散模型如何生成图像？","intro":"从训练目标和采样路径对照三种生成范式，找到它们各自的代价。"},{"id":"161258640","title":"工程化实战：Vite 配置、TypeScript 最佳实践、自动导入与部署优化","series":"Vue 3 系列·第八篇·收官","date":"2026-06-05","tag":"工程实践","cover":15,"headline":"把 Vue 3 项目部署到生产环境","intro":"沿着 Vite 配置、TypeScript、自动导入和构建产物，检查上线前的工作。"},{"id":"161330466","title":"生产实践：监控·调优·安全·高可用","series":"Linux 系列·第 06 篇·终篇","date":"2026-06-05","tag":"工程实践","cover":16,"headline":"Linux 服务上线之后","intro":"如何看资源、定位瓶颈，再把调优、安全和高可用纳入日常维护。"},{"id":"161319032","title":"真实世界应用：代码·数据·浏览器·研究","series":"DeepAgents 系列·第 05 篇","date":"2026-06-04","tag":"Agent 与 RAG","cover":17,"headline":"DeepAgents 的四类真实任务","intro":"用代码、数据、浏览器和研究任务，理解智能体如何在不同工具之间交接工作。"},{"id":"161319063","title":"未来与挑战：Agent 基础模型·安全对齐·Agent 经济","series":"DeepAgents 系列·第 06 篇·终篇","date":"2026-06-04","tag":"Agent 与 RAG","cover":18,"headline":"智能体的安全边界","intro":"从基础模型和权限控制出发，讨论安全对齐和智能体经济。"}]</script>
+<script>const $ = s => document.querySelector(s)
+const $$ = s => [...document.querySelectorAll(s)]
+const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[\s：:/·，。]/g,'')
+const matches = (text,q) => q.trim().split(/\s+/).every(w=>normalize(text).includes(normalize(w)))
+const dataCache = new Map()
+function loadData(file) {
+ const embedded=document.getElementById('data-'+file)
+ if(embedded&&!dataCache.has(file)) dataCache.set(file,Promise.resolve(JSON.parse(embedded.textContent)))
+ if(!dataCache.has(file)) dataCache.set(file,fetch('content/'+file+'.json').then(r=>{
+   if(!r.ok) throw new Error(file)
+   return r.json()
+ }).catch(err=>{dataCache.delete(file);throw err}))
+ return dataCache.get(file)
+}
+function updateQuery(values,hash) {
+ const url=new URL(location.href)
+ for(const [k,v] of Object.entries(values)){
+   if(v)url.searchParams.set(k,v)
+   else url.searchParams.delete(k)
+ }
+ if(hash!==undefined)url.hash=hash
+ history.replaceState(null,'',url)
+}
+// The masthead sticks to the viewport. Target the document origin instead.
+$('.back').addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+ event.preventDefault()
+ document.body.focus({preventScroll:true})
+ window.scrollTo({top:0,left:0,behavior:'instant'})
+ if(location.hash)updateQuery({},'')
+})
+// Prefetch only a small, self-contained document on an unmetered, fast connection.
+if(document.body.classList.contains('index')&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
+ const hints=new Set()
+ function warm(){
+  if(hints.has('blog'))return
+  const hint=document.createElement('link')
+  hint.rel='prefetch';hint.as='document';hint.href='blog.html'
+  document.head.append(hint);hints.add('blog')
+ }
+ $$('a[href="blog.html"]').forEach(a=>['pointerenter','focus','touchstart'].forEach(type=>a.addEventListener(type,warm,{once:true,passive:true})))
+ if(document.visibilityState==='visible') (window.requestIdleCallback||window.setTimeout)(warm)
+}
+function downloadError(target) {
+ target.textContent='暂时无法载入，请刷新重试。'
+}
+function theme(night) {
+ document.documentElement.dataset.theme=night?'night':'day'
+ document.querySelector('meta[name=theme-color]').content=night?'#0b1523':'#f6f6ef'
+ $('.theme').setAttribute('aria-label',night?'切换到日间模式':'切换到夜间模式')
+ if($('.panorama')){
+   const img=$('.panorama img'),source=$('.panorama source')
+   source.srcset=night?'public/skyline.webp':'assets/rooftop-sm.webp'
+   img.src=night?'public/skyline.webp':'assets/rooftop.webp'
+   img.alt=night?'城市夜景插画':'江边天台上，戴眼镜的青年和橘猫坐在电脑旁'
+   $('.scene-switch span').textContent=night?'切换日景':'切换夜景'
+   $('.scene-switch').setAttribute('aria-label',night?'切换日景':'切换夜景')
+ }
+}
+function toggleTheme(){
+ const night=document.documentElement.dataset.theme!=='night'
+ theme(night)
+ try{localStorage.setItem('sihan.theme',night?'night':'day')}catch{}
+}
+theme(document.documentElement.dataset.theme==='night')
+$$('.scene-switch,.theme').forEach(b=>b.onclick=toggleTheme)
+window.addEventListener('pageshow',e=>{
+ if(e.persisted){try{theme(localStorage.getItem('sihan.theme')==='night')}catch{}}
+})
+$$('dialog').forEach(d=>{
+ d.querySelector('.close').onclick=()=>d.close()
+ d.addEventListener('click',e=>{
+  if(e.target!==d)return
+  const r=d.getBoundingClientRect()
+  if(e.x<r.left||e.x>r.right||e.y<r.top||e.y>r.bottom)d.close()
+ })
+})
+
+// Only load the cross-site index on demand. No search terms leave this page.
+const commands=[
+ ['主页','李思涵 · Sihan Li','./','home'],
+ ['博客','技术博客','blog.html','blog'],
+ ['项目','项目与竞赛','projects.html','projects'],
+ ['实验','手写数字实验室 · CNN','digits.html','digits'],
+ ['实验','LoRA 低秩微调与遗忘','adapt.html','lora'],
+ ['电影','电影放映室','movies.html','movies'],
+ ['游戏','游戏墙','games.html','games'],
+ ['关于','关于我','./#about','about']
+]
+const terminal=$('#terminal'),cmd=$('#command'),hits=$('#hits')
+let selectedHit=0,epoch=0
+function show(rows){
+ hits.replaceChildren()
+ rows.forEach(([kind,title,url],i)=>{
+  const a=document.createElement('a')
+  a.href=url
+  a.innerHTML='<small></small><span></span>↗'
+  a.firstChild.textContent=kind
+  a.children[1].textContent=title
+  if(a.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer'}
+  a.onclick=()=>terminal.close()
+  if(i===0)a.className='active'
+  hits.append(a)
+ })
+ selectedHit=0
+ hits.scrollTop=0
+ $('#cmd-status').textContent=rows.length?'':'没有匹配的结果，试试 RAG、泰坦或沙丘。'
+}
+async function find(){
+ const id=++epoch
+ const raw=cmd.value.trim(),q=raw.toLowerCase()
+ if(!q){show(commands);return}
+ const route=commands.find(r=>q.startsWith(r[3]+' '))
+ if(route&&['movies','games','blog'].includes(route[3])){
+  const arg=raw.slice(route[3].length+1)
+  show([[route[0],'搜索 '+arg,route[2]+'?q='+encodeURIComponent(arg)]])
+  return
+ }
+ const direct=commands.filter(r=>matches(r.join(' '),q))
+ show(direct)
+ $('#cmd-status').textContent='正在搜索…'
+ const groups=await Promise.allSettled(['projects','articles','games','cinema','portfolio'].map(loadData))
+ if(id!==epoch)return
+ const [work,posts,games,cinema,portfolio]=groups.map(r=>r.value||[])
+ const more=[]
+ function add(kind,name,href,terms=''){
+   if(!matches(name+' '+terms,q))return
+   more.push([kind,name,href,normalize(name)===normalize(q)?0:normalize(name).includes(normalize(q))?1:2])
+ }
+ work.forEach(p=>add('项目',p.title,p.id+'.html',p.short+p.tags.join(' ')+p.intro))
+ portfolio.forEach(p=>add(p.kind,p.title,'projects.html#'+p.id,[p.subject,p.type,p.summary,...p.notes].join(' ')))
+ posts.forEach(a=>add('文章',a.headline,a.local?a.id+'.html':'https://sihanli.blog.csdn.net/article/details/'+a.id,a.title+' '+a.series+' '+a.tag+' '+a.intro))
+ games.forEach(g=>add('游戏',g.title,'games.html?q='+encodeURIComponent(g.title)+'#collection',g.category))
+ cinema.forEach((rows,k)=>rows.forEach(([uid,title,y])=>add(k?'剧集':'电影',title+(y?' · '+y:''),'movies.html?q='+encodeURIComponent(title)+'&type='+(k?'tv':'movie')+'#collection')))
+ show([...direct,...more.sort((a,b)=>a[3]-b[3])].slice(0,36))
+ if(groups.some(g=>g.status==='rejected'))$('#cmd-status').textContent='部分目录暂未载入。'
+}
+cmd.oninput=find
+cmd.onkeydown=e=>{
+ if(e.isComposing)return
+ if(e.key==='Enter'){
+  e.preventDefault()
+  if(cmd.value.trim()==='exit')terminal.close()
+  else hits.children[selectedHit]?.click()
+ }else if(['ArrowUp','ArrowDown'].includes(e.key)&&hits.children.length){
+  e.preventDefault()
+  hits.children[selectedHit].classList.remove('active')
+  selectedHit=(selectedHit+(e.key==='ArrowUp'?-1:1)+hits.children.length)%hits.children.length
+  const a=hits.children[selectedHit]
+  a.classList.add('active')
+  a.scrollIntoView({block:'nearest'})
+  $('#cmd-status').textContent=a.children[1].textContent
+ }
+}
+function openSearch(){
+ if($('dialog[open]'))return
+ terminal.showModal();cmd.value='';find();cmd.focus()
+}
+$('#openTerminal').onclick=openSearch
+if($('#find'))$('#find').onclick=openSearch
+$('.search-key kbd').textContent=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'
+$('#openTerminal').setAttribute('aria-label','搜索 '+$('.search-key kbd').textContent+' · 全站搜索和命令')
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||$('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
+ if((e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))||(!e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==='/'||e.key==='\u0060'))){
+  e.preventDefault();openSearch()
+ }
+})
+</script>
+<script>async function initBlog(){
+ const [topics,articles]=await Promise.all(['topics','articles'].map(loadData))
+ const stories=$('#stories'),input=$('#query'),order=$('#order'),layout=$('#layout')
+ const params=new URLSearchParams(location.search)
+ const index=new Map($$('.story').map(el=>[Number(el.dataset.id),el]))
+ const records=new Map(articles.map(a=>[a.cover,a]))
+ let selected=topics.find(t=>t.name===params.get('topic'))
+ let cards=params.get('view')==='grid'
+ input.value=params.get('q')||''
+ order.value=['old','read','new'].includes(params.get('order'))?params.get('order'):selected?'read':'new'
+ function render(){
+  const q=input.value.trim()
+  const topic=selected?.name||''
+  $$('#topics a').forEach(a=>{
+   if(a.dataset.topic===topic)a.setAttribute('aria-current','true')
+   else a.removeAttribute('aria-current')
+  })
+  stories.classList.toggle('tiles',cards)
+  layout.setAttribute('aria-pressed',cards)
+  layout.title=cards?'切换到列表视图':'切换到图文视图'
+  layout.setAttribute('aria-label',layout.title)
+  const orderIds=(selected?[selected]:topics).flatMap(t=>t.steps)
+  const rows=orderIds.map(n=>records.get(n)).filter(a=>matches([a.title,a.headline,a.tag,a.intro,a.series].join(' '),q))
+  if(order.value!=='read')rows.sort((a,b)=>a.date.localeCompare(b.date)*(order.value==='new'?-1:1))
+  if(stories.childElementCount!==rows.length||rows.some((a,i)=>stories.children[i]!==index.get(a.cover)))stories.replaceChildren(...rows.map(a=>index.get(a.cover)))
+  $('#result').textContent=rows.length?(topic||'全部文章')+' · '+rows.length+' 篇':'没有找到文章，试试切换主题。'
+  $('#directory .reset').hidden=!(topic||q)
+  $('#guide').hidden=!!q
+  const first=records.get(selected?orderIds[0]:19)
+  const featured=!selected&&!q&&order.value==='new'
+  index.get(19).hidden=featured
+  if(featured)$('#result').textContent='站内手记 1 篇 · CSDN '+(rows.length-1)+' 篇'
+  $('#guide-name').textContent=selected?.title||first.headline
+  $('#guide-tag').textContent=selected?'主题导读　/　'+selected.steps.length+' 篇':'推荐阅读　/　'+first.tag
+  $('#guide-description').textContent=selected?.lead||first.intro
+  const img=$('#guide-art'),art=String(first.art||first.cover)
+  if(img.dataset.art!==art){img.dataset.art=art;img.src='covers/'+art+'.svg'}
+  const link=$('#guide-action')
+  link.firstChild.textContent=first.local?'阅读实验手记 ':selected?'读第一篇原文 ':'阅读原文 '
+  link.href=index.get(first.cover).href;link.target=first.local?'_self':'_blank';link.rel='noopener'
+  const lora=first.local||topic==='Agent 与 RAG'
+  $('#case-link').firstChild.textContent=first.local?'微调与遗忘实验 ':lora?'Nemotron 推理挑战 ':'微博舆情监测 '
+  $('#case-link').href=first.local?'adapt.html':lora?'nemotron.html':'weibo.html'
+  updateQuery({topic,q:input.value,order:order.value===(selected?'read':'new')?'':order.value,view:cards?'grid':''})
+ }
+ $$('#topics a').forEach(a=>a.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  selected=topics.find(t=>t.name===a.dataset.topic)
+  order.value=selected?'read':'new'
+  render()
+  if($('.library').getBoundingClientRect().top<0)$('.library').scrollIntoView()
+ })
+ $('#directory .reset').onclick=()=>{input.value='';selected=null;order.value='new';render();input.focus()}
+ layout.onclick=()=>{cards=!cards;render()}
+ order.onchange=render;input.oninput=render
+ render()
+ if(input.value)$('#directory').scrollIntoView()
+}
+initBlog().catch(()=>{$('#guide').hidden=true;downloadError($('#result'))})
+</script>
 </body>
 </html>

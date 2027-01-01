@@ -180,3 +180,23 @@
 .lab .sim output{font:600 15px var(--mono);min-width:56px;text-align:right}
 #gap{margin-top:12px;color:var(--ink)}
 @media(max-width:550px){.bias td b{display:block;min-width:0}.bias table{font-size:14px}.correction{padding:16px}.sim{gap:8px}}
+
+/* Drawn in the document so the masthead has no image or font dependency. */
+.mast.panorama-head{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;padding:clamp(27px,3vw,44px) 5%;min-height:clamp(218px,20vw,295px);margin:30px 0 35px;color:#fff;background:radial-gradient(ellipse at 67% 87%,#193868,transparent 52%),linear-gradient(115deg,#0b1a33,#1a2b48 59%,#131a30);border-radius:17px}
+.projects .panorama-head{background:radial-gradient(ellipse at 68% 76%,#134765,transparent 50%),linear-gradient(117deg,#071b2a,#092838 55%,#052031)}
+.cover-drawing{position:absolute;right:0;top:0;height:100%;width:60%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 13%)}
+.panorama-head .eyebrow{font:600 13px/1.4 var(--mono);letter-spacing:.1em;color:#aadaff}
+.panorama-head h1{font-size:clamp(40px,4.1vw,68px);letter-spacing:-.035em;margin:9px 0 21px}
+.panorama-head .outline{background:transparent;color:#f7fbff;border:1px solid #b9d0e476;padding:7px 13px;border-radius:5px;font-size:14px;font-weight:500;min-height:40px}
+.panorama-head .outline:hover,.panorama-head .outline:focus-visible{border-color:white;background:#fff2;color:#fff;outline-color:white}
+.caselead,.digit-detail .digit-head,.adapt-report .tune-head,.essay header{background-color:var(--tint);background-image:linear-gradient(100deg,var(--tint) 30%,transparent),radial-gradient(color-mix(in srgb,var(--brand) 25%,transparent) 1px,transparent 1px);background-size:auto,15px 15px;border-radius:16px;padding:clamp(22px,3.2vw,45px);margin-block:24px 35px}
+.caselead .diagram{box-shadow:0 12px 32px -14px #1123386b}
+@media(max-width:740px){
+ .mast.panorama-head{min-height:172px;padding:21px 5%;border-radius:13px;margin:19px 0 25px;background-position:center}
+ .cover-drawing{width:85%;height:auto;top:50%;right:-16%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,#000 39%)}
+ .panorama-head h1{font-size:clamp(26px,7.1vw,38px);margin:8px 0 17px;text-shadow:0 1px 9px #09132c}
+ .panorama-head .eyebrow{font-size:11px}
+ .panorama-head .outline{font-size:12px;padding:5px 9px;min-height:35px;background:#081c32ac}
+ .panorama-head .outline .handle{display:none}
+ .caselead,.digit-detail .digit-head,.adapt-report .tune-head,.essay header{padding:20px;margin-block:16px 24px}
+}

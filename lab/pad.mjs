@@ -220,4 +220,13 @@ async function init(){
   bind()
   by('#recognizer').dataset.ready='yes'
 }
-init().catch(e=>{info.textContent='模型加载失败，请刷新重试';console.error(e)})
+function launch(){
+ init().catch(e=>{info.textContent='模型加载失败，请刷新重试';console.error(e)})
+}
+if(by('#hero')&&'IntersectionObserver' in window){
+ const near=new IntersectionObserver(events=>{
+   if(!events.some(entry=>entry.isIntersecting))return
+   near.disconnect();launch()
+ },{rootMargin:'90px'})
+ near.observe(by('#recognizer'))
+}else launch()

@@ -22,13 +22,13 @@ async function cinema(){
   art.className='poster';art.setAttribute('aria-hidden','true')
   const fallback=document.createElement('span')
   fallback.textContent=title
-  const img=new Image()
-  img.loading='lazy';img.decoding='async';img.alt=''
-  img.style.left=-(slot%4)*100+'%'
-  img.style.top=-Math.floor(slot%12/4)*100+'%'
-  img.onerror=()=>img.remove()
-  img.src='posters/'+Math.floor(slot/12)+'.webp'
-  art.append(fallback,img)
+  const n=Math.floor(slot/12)
+  art.classList.add('sheet')
+  art.dataset.pack='film-'+n
+  art.dataset.back='posters/'+n+'.webp'
+  art.style.setProperty('--x',slot%4*100/3+'%')
+  art.style.setProperty('--y',Math.floor(slot%12/4)*50+'%')
+  art.append(fallback)
   return art
  }
  function pinState(btn,title){
@@ -37,32 +37,40 @@ async function cinema(){
   btn.title=saved.has(title)?'从本地片单移除':'加入本地片单'
  }
  const link=id=>'https://movie.douban.com/subject/'+id+'/'
- function append(){
+ function append(reuse=false){
   const end=Math.min(results.length,shown+24)
+  let pos=0
   for(const item of results.slice(shown,end)){
    const [id,title,year]=item
-   const card=document.createElement('div'),a=document.createElement('a'),pin=document.createElement('button')
+   const card=reuse?shelf.children[pos++]:document.createElement('div')
+   const a=reuse?card.firstElementChild:document.createElement('a'),pin=document.createElement('button')
    card.className='movie'
    pin.className='pin';pin.dataset.name=title
    pin.append($('#open-list svg').cloneNode(true))
    pinState(pin,title)
    pin.onclick=()=>toggle(title)
+   if(reuse){card.append(pin);continue}
    a.href=link(id);a.target='_blank';a.rel='noopener noreferrer';a.title=title+' · 豆瓣详情'
    const name=document.createElement('b'),info=document.createElement('small')
    name.textContent=title;info.textContent=(year||'年份未收录')+'　↗'
    a.append(poster(item),name,info)
    card.append(a,pin);shelf.append(card)
   }
+  sheets.scan()
   shown=end
   more.hidden=shown>=results.length
   $('#total').textContent=shown?'已显示 '+shown+' / '+results.length+' 部':'没找到匹配的片名，试试其他筛选条件。'
  }
+ let initial=true
  function render(){
   tabs.forEach((t,i)=>t.setAttribute('aria-pressed',category===i))
   results=library[category].filter(([,name,year])=>
     matches(name+' '+(year||''),q.value)&&(!era.value||Number(era.value)===Math.floor(year/10)*10))
   if(order.value==='old')results.sort((a,b)=>(a[2]||9999)-(b[2]||9999))
-  shelf.replaceChildren();shown=0;append()
+  const reuse=initial&&!category&&!q.value&&!era.value&&order.value==='new'&&shelf.children.length===24
+  initial=false
+  if(!reuse)shelf.replaceChildren()
+  shown=0;append(reuse)
   $('#reset').hidden=!q.value&&!era.value&&order.value==='new'
   $('#rewatch').disabled=!results.length
   const hash=location.hash==='#collection'?'collection':(category?'tv':location.hash?'movie':'')
@@ -123,6 +131,7 @@ async function cinema(){
   if(id){$('#lucky a').href=link(id);$('#pick-image').replaceChildren(poster(last))}
   $('#savepick').textContent=saved.has(title)?'移出本地片单':'加入本地片单'
   if(!lucky.open)lucky.showModal()
+  sheets.scan()
  }
  $('#pick').onclick=$('#rewatch').onclick=$('#roll').onclick=pick
  $('#savepick').onclick=()=>toggle(last[1])

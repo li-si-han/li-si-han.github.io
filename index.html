@@ -7,7 +7,7 @@
 <meta name="description" content="李思涵的个人网站。项目案例、技术文章与 AI 应用开发实践，也收藏电影和游戏。">
 <meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="https://li-si-han.github.io/">
-<link rel="icon" href="assets/mark.svg?v=r10">
+<link rel="icon" href="assets/mark.svg?v=r11">
 <meta property="og:title" content="李思涵 Sihan Li · AI 应用开发与技术写作">
 <meta property="og:description" content="李思涵的个人网站。项目案例、技术文章与 AI 应用开发实践，也收藏电影和游戏。">
 <meta property="og:url" content="https://li-si-han.github.io/">
@@ -17,17 +17,17 @@ try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.da
 document.documentElement.classList.add('js')
 </script>
 <link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=r10">
-<link rel="stylesheet" href="writing.css?v=r10">
+<link rel="stylesheet" href="assets/site.css?v=r11">
+<link rel="stylesheet" href="writing.css?v=r11">
 <noscript><style>.interactive{display:none!important}</style></noscript>
-<script src="assets/site.js?v=r10" defer></script>
-<link rel="stylesheet" href="lab/lab.css?v=r10"><script type="module" src="lab/pad.mjs?v=r10"></script><link rel="stylesheet" href="assets/press.css?v=r10"><script defer src="assets/press.js?v=r10"></script>
+<script src="assets/site.js?v=r11" defer></script>
+<link rel="stylesheet" href="lab/lab.css?v=r11"><script type="module" src="lab/pad.mjs?v=r11"></script><link rel="stylesheet" href="assets/press.css?v=r11"><script defer src="assets/press.js?v=r11"></script>
 </head>
-<body class="index">
+<body class="index" id="top" tabindex="-1">
 <a class="skip" href="#content">跳至正文</a>
-<header class="top" id="top">
+<header class="top">
  <div class="wrap bar">
-  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg?v=r10" alt=""><span>Sihan Li</span></a>
+  <a class="brand" href="./" aria-label="返回主页"><img width="32" height="32" src="assets/mark.svg?v=r11" alt=""></a>
   <nav aria-label="主导航"><a href="./" aria-current="page">主页</a><a href="blog.html">博客</a><a href="projects.html">项目</a><a href="movies.html">电影</a><a href="games.html">游戏</a></nav>
   <div class="actions">
    <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
@@ -49,10 +49,15 @@ document.documentElement.classList.add('js')
     </figure>
     <div class="wrap hero-type">
       <div class="welcome">
-        <div class="byline"><i></i>李思涵<span>/</span> AI 应用开发</div>
+        <div class="byline"><i></i>AI 应用开发<span>/</span> 技术写作</div>
         <h1>Sihan Li<span>.</span></h1>
-        <p>写代码，也写模型是怎么工作的。<br>关注 AI Agent、知识库问答与模型微调。</p>
-        <div class="cta"><a href="#experiment" class="solid">动手试模型 <span>↓</span></a><a href="projects.html" class="outline">看项目 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+        <p>从相机里的明暗条纹，到模型里的数字。<br>研究视觉与感知，也写 AI Agent 和模型微调。</p>
+        <div class="launch">
+          <a href="projects.html" class="solid"><svg class="ico i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> 看项目 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="blog.html" class="outline"><svg class="ico i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></svg> 读博客 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="movies.html" class="off"><svg class="ico i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5m-5 6h5"/></svg> 电影 <small>440</small></a>
+          <a href="games.html" class="off"><svg class="ico i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5c0 3-3 3-5 1l-2-2H9l-2 2c-2 2-5 2-5-1l1-5q1-6 5-6ZM8 9v4m-2-2h4m5 1h.2M18 10h.2"/></svg> 游戏 <small>82</small></a>
+        </div>
       </div>
     </div>
   </div>
@@ -108,7 +113,7 @@ document.documentElement.classList.add('js')
  <section id="projects">
   <div class="overline">02 / SELECTED WORK</div>
   <div class="section-head"><h2>项目案例</h2><a href="projects.html">全部项目 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-  <a class="mini-work" href="weibo.html"><img class="diagram" src="covers/weibo.svg" alt="舆情系统数据流程" width="720" height="400"><div><small>本科毕业设计</small><h3>微博舆情监测</h3><span>Python · BERT · MySQL</span></div><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="mini-work" href="nemotron.html"><img class="diagram" src="covers/nemotron.svg" alt="LoRA 低秩更新原理" width="720" height="400"><div><small>Kaggle 竞赛</small><h3>Nemotron 推理挑战</h3><span>LLM · LoRA · SFT</span></div><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  <a class="mini-work" href="projects.html#light"><svg class="sketch diagram" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" fill="none" stroke-linejoin="round"><rect width="600" height="240" fill="#122f47"/><path stroke="#80e2eb" opacity=".11" d="M0 60h600M0 120h600M0 180h600M100 0v240M200 0v240M300 0v240M400 0v240M500 0v240"/><g stroke="#80e2eb" stroke-width="2"><g transform="translate(1 0) skewX(-9)"><path d="M214 32V204" stroke-width="6"/><path d="M232 32V204" stroke-width="13"/><path d="M250 32V204" stroke-width="4"/><path d="M269 32V204" stroke-width="17"/><path d="M292 32V204" stroke-width="6"/><path d="M304 32V204" stroke-width="4"/><path d="M322 32V204" stroke-width="12"/><path d="M342 32V204" stroke-width="5"/><path d="M359 32V204" stroke-width="17"/><path d="M380 32V204" stroke-width="5"/><path d="M399 32V204" stroke-width="12"/><path d="M417 32V204" stroke-width="4"/><path d="M430 32V204" stroke-width="7"/></g><path d="M44 117h93m312 0h109" stroke-dasharray="4 6"/><rect x="468" y="86" width="90" height="63" rx="9"/><circle cx="513" cy="117" r="22"/></g><g stroke="#ffad6b" stroke-width="3"><path d="M20 83h20v41h22V83h23v41h12v-41h17v41h40m10-82v-16h21m247 0h21v16M164 196v16h21m247 0h21v-16"/><circle cx="513" cy="117" r="11"/></g></svg><div><small>国家级大创</small><h3>光纹传讯</h3><span>可见光通信与条纹图像重建</span></div><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="mini-work" href="projects.html#dunhuang"><svg class="sketch diagram" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" fill="none" stroke-linejoin="round"><rect width="600" height="240" fill="#133c40"/><path stroke="#85cfc2" opacity=".11" d="M0 60h600M0 120h600M0 180h600M100 0v240M200 0v240M300 0v240M400 0v240M500 0v240"/><g stroke="#85cfc2" stroke-width="2"><g transform="translate(300 120) rotate(0)"><path d="M0-23Q-38-54 0-102Q38-54 0-23M0-61Q-16-77 0-87Q16-77 0-61Z"/></g><g transform="translate(300 120) rotate(30)"><path d="M0-23Q-38-54 0-102Q38-54 0-23M0-61Q-16-77 0-87Q16-77 0-61Z"/></g><g transform="translate(300 120) rotate(60)"><path d="M0-23Q-38-54 0-102Q38-54 0-23M0-61Q-16-77 0-87Q16-77 0-61Z"/></g><g transform="translate(300 120) rotate(90)"><path d="M0-23Q-38-54 0-102Q38-54 0-23M0-61Q-16-77 0-87Q16-77 0-61Z"/></g><g transform="translate(300 120) rotate(120)"><path d="M0-23Q-38-54 0-102Q38-54 0-23M0-61Q-16-77 0-87Q16-77 0-61Z"/></g><g transform="translate(300 120) rotate(150)"><path d="M0-23Q-38-54 0-102Q38-54 0-23M0-61Q-16-77 0-87Q16-77 0-61Z"/></g><g transform="translate(300 120) rotate(180)"><path d="M0-23Q-38-54 0-102Q38-54 0-23M0-61Q-16-77 0-87Q16-77 0-61Z"/></g><g transform="translate(300 120) rotate(210)"><path d="M0-23Q-38-54 0-102Q38-54 0-23M0-61Q-16-77 0-87Q16-77 0-61Z"/></g><g transform="translate(300 120) rotate(240)"><path d="M0-23Q-38-54 0-102Q38-54 0-23M0-61Q-16-77 0-87Q16-77 0-61Z"/></g><g transform="translate(300 120) rotate(270)"><path d="M0-23Q-38-54 0-102Q38-54 0-23M0-61Q-16-77 0-87Q16-77 0-61Z"/></g><g transform="translate(300 120) rotate(300)"><path d="M0-23Q-38-54 0-102Q38-54 0-23M0-61Q-16-77 0-87Q16-77 0-61Z"/></g><g transform="translate(300 120) rotate(330)"><path d="M0-23Q-38-54 0-102Q38-54 0-23M0-61Q-16-77 0-87Q16-77 0-61Z"/></g><circle cx="0" cy="120" r="60" opacity=".45"/><circle cx="0" cy="120" r="73" opacity=".45"/><circle cx="0" cy="120" r="86" opacity=".45"/><circle cx="0" cy="120" r="99" opacity=".45"/><circle cx="0" cy="120" r="112" opacity=".45"/><circle cx="0" cy="120" r="125" opacity=".45"/><circle cx="0" cy="120" r="138" opacity=".45"/><circle cx="0" cy="120" r="151" opacity=".45"/><circle cx="0" cy="120" r="164" opacity=".45"/><circle cx="600" cy="120" r="60" opacity=".45"/><circle cx="600" cy="120" r="73" opacity=".45"/><circle cx="600" cy="120" r="86" opacity=".45"/><circle cx="600" cy="120" r="99" opacity=".45"/><circle cx="600" cy="120" r="112" opacity=".45"/><circle cx="600" cy="120" r="125" opacity=".45"/><circle cx="600" cy="120" r="138" opacity=".45"/><circle cx="600" cy="120" r="151" opacity=".45"/><circle cx="600" cy="120" r="164" opacity=".45"/></g><g stroke="#ffc27f" stroke-width="3"><circle cx="300" cy="120" r="111"/><circle cx="300" cy="120" r="16"/><path transform="translate(300 120) rotate(15)" d="M0-18Q-19-45 0-66Q19-45 0-18Z"/><path transform="translate(300 120) rotate(45)" d="M0-18Q-19-45 0-66Q19-45 0-18Z"/><path transform="translate(300 120) rotate(75)" d="M0-18Q-19-45 0-66Q19-45 0-18Z"/><path transform="translate(300 120) rotate(105)" d="M0-18Q-19-45 0-66Q19-45 0-18Z"/><path transform="translate(300 120) rotate(135)" d="M0-18Q-19-45 0-66Q19-45 0-18Z"/><path transform="translate(300 120) rotate(165)" d="M0-18Q-19-45 0-66Q19-45 0-18Z"/><path transform="translate(300 120) rotate(195)" d="M0-18Q-19-45 0-66Q19-45 0-18Z"/><path transform="translate(300 120) rotate(225)" d="M0-18Q-19-45 0-66Q19-45 0-18Z"/><path transform="translate(300 120) rotate(255)" d="M0-18Q-19-45 0-66Q19-45 0-18Z"/><path transform="translate(300 120) rotate(285)" d="M0-18Q-19-45 0-66Q19-45 0-18Z"/><path transform="translate(300 120) rotate(315)" d="M0-18Q-19-45 0-66Q19-45 0-18Z"/><path transform="translate(300 120) rotate(345)" d="M0-18Q-19-45 0-66Q19-45 0-18Z"/></g></svg><div><small>国家级大创</small><h3>敦煌神韵</h3><span>敦煌艺术纹样风格迁移</span></div><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="mini-work" href="weibo.html"><img class="diagram" src="covers/weibo.svg" alt="舆情系统数据流程" width="720" height="400"><div><small>本科毕业设计</small><h3>微博舆情监测</h3><span>Python · BERT · MySQL</span></div><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
  </section>
  <section id="writing">
   <div class="overline">03 / WRITING</div>
@@ -118,7 +123,7 @@ document.documentElement.classList.add('js')
 </div>
 <section class="wrap about" id="about">
  <div><div class="overline">04 / PROFILE</div><h2>关于我</h2>
- <p>李思涵，物联网工程背景。用 Python 做过微博舆情分析，参加过 Kaggle 的推理竞赛。技术文章发布在 CSDN，署名「小李同学_LSH」。</p>
+ <p>李思涵，物联网工程背景。参与过相机光通信、声学定位和低光图像重建研究，也做过微博舆情分析，参加过 Kaggle 推理竞赛。技术文章发布在 CSDN，署名「小李同学_LSH」。</p>
  <div class="social"><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div></div>
  <div class="interests"><div class="overline">05 / OFF DUTY</div><h2>代码之外</h2>
  <a href="movies.html"><svg class="ico i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5m-5 6h5"/></svg> 电影放映室 <span>440 部电影 · 218 部剧集</span><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
@@ -127,7 +132,7 @@ document.documentElement.classList.add('js')
 </main>
 <footer>
  <div class="wrap foot">
-  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r10" alt="">Sihan Li</a>
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r11" alt="">Sihan Li</a>
   <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>
@@ -138,5 +143,6 @@ document.documentElement.classList.add('js')
  <div id="hits"></div><div id="cmd-status" role="status"></div>
  <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
 </dialog>
+
 </body>
 </html>

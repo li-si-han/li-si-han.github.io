@@ -1,8 +1,23 @@
 <div class="wrap">
- <div class="mast">
-  <div><span class="eyebrow">PROJECTS</span><h1>项目与竞赛</h1></div>
-  <a href="https://github.com/li-si-han" class="outline" target="_blank" rel="noopener">GitHub 主页 {{out}}</a>
+ <div class="mast panorama-head">
+  {{illustration}}
+  <div><span class="eyebrow">SELECTED WORK　/　项目档案</span><h1>项目与竞赛</h1>
+  <a href="https://github.com/li-si-han" class="outline" target="_blank" rel="noopener">GitHub 主页 {{out}}</a></div>
  </div>
+ <nav class="project-nav" aria-label="项目页目录">
+  <a href="#records">项目档案 <small>{{numrecords}}</small></a><a href="#papers">论文 <small>{{papers}}</small></a><a href="#patents">专利 <small>{{inventions}}</small></a><a href="#cases">项目详解</a><a href="#experiments">在线实验</a>
+ </nav>
+ <section id="records" class="records">
+  <div class="record-header"><h2>项目档案</h2><div class="project-filters interactive" role="group" aria-label="按立项或竞赛类型筛选">{{filters}}</div></div>
+  <div class="folio">
+   <div class="filing">{{rows}}</div>
+   <div id="reader" aria-live="polite" aria-atomic="true" hidden></div>
+  </div>
+ </section>
+ <section id="papers"><div class="overline">PUBLICATIONS　/　2024</div><h2>会议论文</h2><div class="research">{{research}}</div></section>
+ <details id="patents"><summary><b>授权发明专利</b><small>{{inventions}} 项</small></summary><ol>{{patents}}</ol></details>
+ <section id="cases"><div class="overline">CASE STUDIES</div><h2>项目详解</h2><div class="cases">{{cards}}</div></section>
+ <section id="experiments"><div class="overline">INTERACTIVE</div><h2>在线实验</h2>
  <article class="case case-focus" id="digits">
   <a class="visual" href="digits.html"><img class="diagram" src="covers/digits.svg" alt="手写数字的实际输入和卷积响应" width="720" height="400"></a>
   <div><div class="overline">LIVE LAB　 /　 浏览器实验</div><h2><a href="digits.html">手写数字实验室</a></h2>
@@ -17,6 +32,6 @@
   <div class="stack"><span>LoRA</span><span>Adam</span><span>Web Worker</span></div>
   <div class="cta"><a href="adapt.html" class="solid">开始训练 {{arrow}}</a><a class="inline-link" href="https://github.com/li-si-han/li-si-han.github.io/blob/main/lab/adapter.mjs" target="_blank" rel="noopener">训练源码 {{out}}</a></div></div>
  </article>
- <div class="cases">{{cards}}</div>
+ </section>
  <div class="next-route"><strong>继续阅读</strong><a href="blog.html">浏览技术博客 {{arrow}}</a></div>
 </div>

@@ -1,0 +1,26 @@
+<svg class="cover-drawing" viewBox="0 0 720 288" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none">
+ <defs>
+  <linearGradient id="copper" x2="1" y2=".48"><stop stop-color="#ffe6b2"/><stop offset=".44" stop-color="#ffac64"/><stop offset="1" stop-color="#ff5328"/></linearGradient>
+  <linearGradient id="ice"><stop stop-color="#4cd1da"/><stop offset=".6" stop-color="#b7ffff"/><stop offset="1" stop-color="#7695fe"/></linearGradient>
+  <linearGradient id="beams" x1=".5" x2=".5" y2="1"><stop stop-color="#fcf4cb" stop-opacity=".7"/><stop offset=".7" stop-color="#ff945d" stop-opacity=".17"/><stop offset="1" stop-color="#ff955a" stop-opacity="0"/></linearGradient>
+  <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0h16" stroke="#8efdfd" stroke-opacity=".4"/></pattern>
+  <pattern id="lines" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M0 0v17m6-17v17m4-17v17" stroke="#ffe8a1" stroke-width="2" opacity=".7"/></pattern>
+  <pattern id="iso" width="56" height="24" patternUnits="userSpaceOnUse"><path d="M0 0l56 24m0-24L0 24" stroke="#70d9ff" stroke-opacity=".25" stroke-width=".8"/></pattern>
+  <path id="die" d="m0-88 210 88-210 88L-210 0Z"/>
+  <path id="cross" d="M-6 0H6M0-6V6"/>
+ </defs>
+ <rect y="24" width="720" height="264" fill="url(#iso)"/>
+ <g transform="translate(350 177)">
+  <g stroke="url(#ice)" stroke-width="1.5"><use href="#die" y="19" fill="#0d3348"/><use href="#die" y="10" fill="#092131"/><use href="#die" fill="#142d44"/></g>
+  <g transform="matrix(1 .419 -1 .419 0 -82)"><rect width="196" height="196" fill="url(#mesh)" stroke="#5ecae5"/><rect x="19" y="19" width="158" height="158" fill="#111928" stroke="#a3f7ff"/><rect x="25" y="25" width="146" height="146" fill="url(#lines)"/></g>
+  <path stroke="#a3f7ff" stroke-dasharray="3 5" d="M-210 16V-108M210 16V-108M0-155V-89M0 88v-25"/>
+  <g stroke="url(#copper)" stroke-width="1.5"><use href="#die" y="-58" fill="#ff9d4e" fill-opacity=".14"/><ellipse cy="-58" rx="114" ry="46"/><ellipse cy="-58" rx="88" ry="35"/><ellipse cy="-58" rx="29" ry="12"/></g>
+  <path d="M-26-124 -144 6H144L26-124Z" fill="url(#beams)"/>
+  <g stroke="#ffba67" stroke-opacity=".68">{{rays}}</g>
+  <ellipse cy="-125" rx="53" ry="20" fill="#ffb57a" opacity=".19"/>
+  <ellipse cy="-125" rx="29" ry="11" fill="#fffbdf" stroke="#ffb675" stroke-width="5"/>
+ </g>
+ <g stroke="#a3e2ff"><use href="#cross" x="96" y="84"/><use href="#cross" x="602" y="228"/><path d="M164 169H70l-12 12m353-83 66-59h97m-95 166 90-40h77" stroke-opacity=".6"/></g>
+ <g fill="#c9fafa" font-family="monospace" font-size="12" letter-spacing="2"><text x="513" y="30">LED</text><text x="574" y="156">CMOS</text><text x="71" y="159">RGB</text></g>
+ <g fill="#ffa45c"><circle cx="164" cy="169" r="3"/><circle cx="411" cy="98" r="3"/><circle cx="479" cy="205" r="3"/></g>
+</svg>

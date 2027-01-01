@@ -1,6 +1,7 @@
 <div class="wrap archive">
  <section class="banner" id="screen">
-  <img class="hero-art" src="posters/shawshank.jpg" alt="《肖申克的救赎》雨中的安迪" fetchpriority="high">
+  <img class="hero-art soft-art" src="{{preview}}" alt="">
+  <img class="hero-art full-art" src="thumbs/cinema.jpg" data-back="posters/shawshank.jpg" alt="《肖申克的救赎》雨中的安迪" fetchpriority="high">
   <div class="bill">
    <span class="eyebrow">CINEMA</span>
    <h1>电影放映室</h1>
@@ -16,6 +17,7 @@
    <select id="era" aria-label="年代"><option value="">全部年代</option></select>
    <select id="order" aria-label="按年份排序"><option value="new">从新到旧</option><option value="old">从旧到新</option></select>
   </div>
+  <div class="image-warning" role="status" hidden>部分封面暂未载入 <button class="reset" id="retry-art">重试图片</button></div>
   <div class="result-line"><span role="status" id="total"></span><button id="reset" class="reset" hidden>重置筛选</button></div>
   <div id="shelf" class="posters">{{first}}</div>
   <button id="nextPage" class="outline interactive">显示更多</button>

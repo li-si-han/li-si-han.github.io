@@ -22,7 +22,7 @@ async function initBlog(){
   const orderIds=(selected?[selected]:topics).flatMap(t=>t.steps)
   const rows=orderIds.map(n=>records.get(n)).filter(a=>matches([a.title,a.headline,a.tag,a.intro,a.series].join(' '),q))
   if(order.value!=='read')rows.sort((a,b)=>a.date.localeCompare(b.date)*(order.value==='new'?-1:1))
-  stories.replaceChildren(...rows.map(a=>index.get(a.cover)))
+  if(stories.childElementCount!==rows.length||rows.some((a,i)=>stories.children[i]!==index.get(a.cover)))stories.replaceChildren(...rows.map(a=>index.get(a.cover)))
   $('#result').textContent=rows.length?(topic||'全部文章')+' · '+rows.length+' 篇':'没有找到文章，试试切换主题。'
   $('#directory .reset').hidden=!(topic||q)
   $('#guide').hidden=!!q
@@ -33,7 +33,8 @@ async function initBlog(){
   $('#guide-name').textContent=selected?.title||first.headline
   $('#guide-tag').textContent=selected?'主题导读　/　'+selected.steps.length+' 篇':'推荐阅读　/　'+first.tag
   $('#guide-description').textContent=selected?.lead||first.intro
-  $('#guide-art').src='covers/'+(first.art||first.cover)+'.svg'
+  const img=$('#guide-art'),art=String(first.art||first.cover)
+  if(img.dataset.art!==art){img.dataset.art=art;img.src='covers/'+art+'.svg'}
   const link=$('#guide-action')
   link.firstChild.textContent=first.local?'阅读实验手记 ':selected?'读第一篇原文 ':'阅读原文 '
   link.href=index.get(first.cover).href;link.target=first.local?'_self':'_blank';link.rel='noopener'

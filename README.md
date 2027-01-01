@@ -10,14 +10,16 @@ python3 build.py --check
 python3 -m http.server 8000
 ```
 
-打开 http://localhost:8000/ 预览。修改模板或目录后重新构建，把生成的 HTML 与源文件一起提交。浏览器会用 fetch 载入目录，请通过本地服务器预览搜索和筛选功能。
+打开 http://localhost:8000/ 预览。修改模板或目录后重新构建，把生成的 HTML 与源文件一起提交。博客、电影、游戏的首屏和筛选目录随 HTML 一同提供。跨页面搜索和模型实验需要通过本地服务器预览。
 
 ## 更新内容
 
 - 博客用 `content/articles.json` 保存 CSDN 条目，`content/topics.json` 编排阅读顺序。为新文章分配唯一的 cover 编号，在 `covers/` 添加同编号的 SVG，加入相应主题的 steps。
-- 项目用 `content/projects.json` 存放简介、演示入口和延伸阅读编号。案例正文在 `templates/weibo.html` 和 `templates/nemotron.html`，互动脚本在 `assets/labs.js`。
+- 项目档案与论文用 `content/portfolio.json`，授权专利用 `content/patents.json`。新增档案时，在 `portfolio.py` 的 sketch 函数中添加对应示意图，保留原有 id，方便分享链接。
+- 详解项目用 `content/projects.json` 存放简介、演示入口和延伸阅读编号。案例正文在 `templates/weibo.html` 和 `templates/nemotron.html`，互动脚本在 `assets/labs.js`。
 - 电影和剧集分别放在 `content/cinema.json` 的两个数组中。每行依次是豆瓣条目号、片名、年份、海报位置。每张 `posters/N.webp` 从左到右、从上到下放置 4 × 3 张海报，位置从 12 × N 开始。排序时保留每条记录的原始位置。访客本地片单只存在浏览器里。
 - 游戏用 `content/games.json` 保存。为新游戏选一个未占用的 image 编号，加入对应的 `public/编号.jpg`。regular 标识常玩，featured 指向横幅大图。
+- 增删或替换封面后，先运行 `bash optimize.sh`（需要 ImageMagick 7），再运行 `python3 build.py`。保留原图和生成的 `thumbs/`，以便慢速网络先显示小图，缩略图失败时切换回原图。
 - 共享导航和页脚在 `templates/base.html`。修改样式或脚本后，可更新 `build.py` 的 VERSION 以刷新资源缓存。
 
 ## 可复现的实验

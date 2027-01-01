@@ -1,5 +1,7 @@
 """Render static GitHub Pages documents from the shared public catalog."""
 import argparse
+from base64 import b64encode
+from portfolio import directory, sketch, masthead
 import json
 import re
 from datetime import date
@@ -9,7 +11,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 DOMAIN = "https://li-si-han.github.io/"
-VERSION = "r10"
+VERSION = "r11"
 PAGES = {"index":"主页", "blog":"博客", "projects":"项目", "movies":"电影", "games":"游戏"}
 OUT = {}
 
@@ -49,6 +51,18 @@ def template(name, **values):
     return re.sub(r'{{(\w+)}}',field,read(f"templates/{name}.html"))
 
 
+def embedded(path,mime="image/jpeg"):
+    return 'data:'+mime+';base64,'+b64encode((ROOT/path).read_bytes()).decode('ascii')
+
+
+def preload(key):
+    if key not in ('games','movies'):
+        return ''
+    ids=['film-0','film-1','film-37'] if key=='movies' else ['game-0','game-1']
+    rules=''.join(f'[data-pack="{i}"]{{--preview:url("{embedded("thumbs/"+i+"-sm.jpg")}")}}' for i in ids)
+    return f'<style>{rules}</style>'
+
+
 def page(key, title, description, body, *, active=None, script="", image="assets/rooftop.webp"):
     nav = []
     for slug, label in PAGES.items():
@@ -56,6 +70,15 @@ def page(key, title, description, body, *, active=None, script="", image="assets
         here = ' aria-current="page"' if slug==(active or key) else ''
         nav.append(f'<a href="{link}"{here}>{label}</a>')
     head = f'<script src="{script}?v={VERSION}" defer></script>' if script else ''
+    # A visit opens usable content immediately, without a fetch of each JSON file.
+    inline=''
+    for bundle in {'blog':['topics','articles'],'movies':['cinema'],'games':['games'],'projects':['portfolio']}.get(key,[]):
+        payload=json.dumps(data(bundle),ensure_ascii=False,separators=(',',':')).replace('<',r'<')
+        inline+=f'<script type="application/json" id="data-{bundle}">{payload}</script>'
+    if key in ('movies','games'):
+        head=preload(key)+f'<script src="assets/media.js?v={VERSION}" defer></script>'+head
+    if key=='projects':
+        head=f'<link rel="stylesheet" href="assets/projects.css?v={VERSION}">'+head
     if key=='adapt':
         head+=f'<link rel="stylesheet" href="lab/run.css?v={VERSION}"><script type="module" src="lab/run.mjs?v={VERSION}"></script>'
     if key in ('index','digits'):
@@ -63,16 +86,29 @@ def page(key, title, description, body, *, active=None, script="", image="assets
     if key=='index':
         head+=f'<link rel="stylesheet" href="assets/press.css?v={VERSION}"><script defer src="assets/press.js?v={VERSION}"></script>'
     html = template("base",title=esc(title),description=esc(description),page=key,nav=''.join(nav),
-                    canonical=DOMAIN+('' if key=='index' else key+'.html'),body=body,image=image,
+                    canonical=DOMAIN+('' if key=='index' else key+'.html'),body=body,image=image,inline=inline,
                     version=VERSION,css="archive.css" if key in ('movies','games') else 'writing.css',script=head)
+    if key in ('blog','movies','games'):
+        # Serve the first screen and its filters offline from a single document.
+        sections=['assets/site.js']
+        if key!='blog':
+            sections.append('assets/media.js')
+        for path in ('assets/site.css','writing.css' if key=='blog' else 'archive.css'):
+            css=read(path).replace('url(space.woff)','url(assets/space.woff)')
+            html=html.replace(f'<link rel="stylesheet" href="{path}?v={VERSION}">','<style>'+css+'</style>')
+        for path in sections+[script]:
+            html=html.replace(f'<script src="{path}?v={VERSION}" defer></script>','')
+            html=html.replace('</body>', '<script>'+read(path)+'</script>\n</body>')
     if key=='404':
-        html=html.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">').replace('href="#top"', 'href="./"')
-        html=html.replace('href="#content"','href="#content" onclick="event.preventDefault();document.getElementById(&quot;content&quot;).focus()"').replace('回到顶部','返回主页')
+        html=html.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">')
+        html=html.replace('href="#content"','href="#content" onclick="event.preventDefault();document.getElementById(&quot;content&quot;).focus()"')
     OUT[key+'.html']=html
 
 
 POSTS = data('articles')
 WORK = data('projects')
+PORTFOLIO = data('portfolio')
+PATENTS = data('patents')
 PATHS = data('topics')
 GAMES = data('games')
 MOVIES, TV = data('cinema')
@@ -167,9 +203,15 @@ def workpages():
                       case_body=template(name),reading=''.join(article(n,True) for n in w["articles"]),
                       other=other['short'],other_id=other['id'])
         page(name,w['title']+' · 李思涵',w['intro'],desc,active='projects',script='assets/labs.js')
-    page('projects','项目与竞赛 · 李思涵','从微博舆情分析到大模型推理微调，查看项目过程、设计取舍和交互示例。',template('projects',accuracy=accuracy,cards=''.join(cases)))
+    items=directory(PORTFOLIO,PATENTS,icon('out'))
+    page('projects','项目与竞赛 · 李思涵','光通信、计算机视觉、智能问答与机器人的项目档案，会议论文、发明专利及在线模型实验。',
+         template('projects',accuracy=accuracy,cards=''.join(cases),illustration=masthead('projects'),**items),script='assets/projects.js')
+    highlights=[]
+    for entry in PORTFOLIO[:2]:
+        uid=entry['id']
+        highlights.append(f'''<a class="mini-work" href="projects.html#{uid}">{sketch(uid)}<div><small>{entry['type']}</small><h3>{entry['title']}</h3><span>{esc(entry['subject'])}</span></div>{icon('arrow')}</a>''')
     page('index','李思涵 Sihan Li · AI 应用开发与技术写作','李思涵的个人网站。项目案例、技术文章与 AI 应用开发实践，也收藏电影和游戏。',
-         template('home',bench=template('bench'),work=''.join(previews),picks=''.join(article(n,True) for n in [19,11,12]),**COUNTS))
+         template('home',bench=template('bench'),work=''.join(highlights)+previews[0],picks=''.join(article(n,True) for n in [19,11,12]),**COUNTS))
 
 
 def blog():
@@ -187,21 +229,39 @@ def blog():
     topics=''.join(f'<a href="blog.html{"?topic="+esc(k) if i else ""}" data-topic="{esc(k) if i else ""}">{esc(k)} <span>{v}</span></a>' for i,(k,v) in enumerate(tabs))
     entries='\n'.join(article(p['cover']) for p in sorted(POSTS,key=lambda p:p['date'],reverse=True))
     page('blog','技术博客 · 李思涵','按主题阅读 Agent 与 RAG、深度学习、Python、工程实践系列，直达小李同学_LSH 的 CSDN 原文。',
-         template('blog',articles=entries,topics=topics,count=len(POSTS)),script='writing.js')
+         template('blog',articles=entries,topics=topics,count=len(POSTS),illustration=masthead('blog'),
+                  chart=embedded('covers/adapter.svg','image/svg+xml'),headline=esc(local['headline']),tag=local['tag'],intro=esc(local['intro'])),script='writing.js')
+
+
+def sheet(kind,k,title):
+    game=kind=='game'
+    n,slot=divmod(k,8 if game else 12)
+    pack=f'{kind}-{n}'
+    backup=f'public/{k}.jpg' if game else f'posters/{n}.webp'
+    x=round(slot%4*100/3,5)
+    y=slot//4*(100 if game else 50)
+    style=f'--x:{x}%;--y:{y}%;--source:url(thumbs/{pack}.jpg)'
+    return f'<div class="sheet {"game-art" if game else "poster"}" data-pack="{pack}" data-back="{backup}" style="{style}" aria-hidden="true"><span>{esc(title)}</span></div>'
 
 
 def archives():
     original=next(g for g in GAMES if g.get('featured'))
     genres=''.join(f'<option>{esc(s)}</option>' for s in dict.fromkeys(g["category"] for g in GAMES))
     games='\n'.join(f'''<a class="tile" data-genre="{esc(g['category'])}" data-id="{g['image']}" href="public/{g['image']}.jpg">
-<img src="public/{g['image']}.jpg" width="460" height="215" loading="lazy" alt=""><b>{esc(g['title'])}</b></a>''' for g in GAMES)
-    page('games','游戏墙 · 李思涵','搜索游戏收藏，浏览泰坦陨落 2、永劫无间与守望先锋等游戏。',template('games',slide_count=f"{sum(bool(g.get('featured')) for g in GAMES):02d}",game_img=original['featured'],game_name=esc(original['title']),all_games=games,genres=genres,**COUNTS),script='assets/games.js',image=original['featured'])
-    first=''.join(f'<a href="https://movie.douban.com/subject/{uid}/" target="_blank" rel="noopener">{esc(t)} ↗</a>' for uid,t,y,k in MOVIES[:24])
+{sheet("game",g["image"],g["title"])}<b>{esc(g['title'])}</b></a>''' for g in GAMES)
+    page('games','游戏墙 · 李思涵','搜索游戏收藏，浏览泰坦陨落 2、永劫无间与守望先锋等游戏。',
+         template('games',slide_count=f"{sum(bool(g.get('featured')) for g in GAMES):02d}",game_img=original['featured'],
+                  game_name=esc(original['title']),preview=embedded('thumbs/arcade-sm.jpg'),all_games=games,genres=genres,**COUNTS),
+         script='assets/games.js',image=original['featured'])
+    first=''.join(f'''<div class="movie"><a href="https://movie.douban.com/subject/{uid}/" target="_blank" rel="noopener noreferrer" title="{esc(t)} · 豆瓣详情">{sheet("film",k,t)}<b>{esc(t)}</b><small>{y or "年份未收录"}　↗</small></a></div>''' for uid,t,y,k in MOVIES[:24])
     page('movies','电影放映室 · 李思涵','按片名与年代浏览电影和剧集，随机重温或收藏到浏览器的本地片单。',
-         template('movies',first=first,**COUNTS),script='catalog.js',image='posters/shawshank.jpg')
+         template('movies',first=first,preview=embedded('thumbs/cinema-sm.jpg'),**COUNTS),script='catalog.js',image='posters/shawshank.jpg')
 
 
 def check_data():
+    assert len({p['id'] for p in PORTFOLIO})==len(PORTFOLIO)
+    assert all(p.get('related') in {r['id'] for r in PORTFOLIO} for p in PORTFOLIO if p.get('related'))
+    assert len({r['doi'] for r in PORTFOLIO if 'doi' in r})==3
     assert len(ART)==len(POSTS)==len({a['id'] for a in POSTS})
     assert sorted(ART)==sorted(n for t in PATHS for n in t['steps'])
     for t in PATHS:
@@ -213,10 +273,12 @@ def check_data():
     assert len({g['image'] for g in GAMES})==len(GAMES)
     for g in GAMES:
         assert (ROOT/f"public/{g['image']}.jpg").is_file(), g["title"]
+        assert (ROOT/f"thumbs/game-{g['image']//8}.jpg").is_file()
         if g.get("featured"):
             assert (ROOT/g["featured"]).is_file(), g["title"]
     assert len(MOVIES)+len(TV)==len({x[0] for x in MOVIES+TV})
     for uid,t,y,k in MOVIES+TV:
+        assert (ROOT/f"thumbs/film-{k//12}.jpg").is_file()
         assert type(uid)==int and type(y)==int and t and (ROOT/f"posters/{k//12}.webp").exists(), t
 
 

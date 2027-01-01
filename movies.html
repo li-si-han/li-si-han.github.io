@@ -7,7 +7,7 @@
 <meta name="description" content="按片名与年代浏览电影和剧集，随机重温或收藏到浏览器的本地片单。">
 <meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="https://li-si-han.github.io/movies.html">
-<link rel="icon" href="assets/mark.svg?v=r10">
+<link rel="icon" href="assets/mark.svg?v=r11">
 <meta property="og:title" content="电影放映室 · 李思涵">
 <meta property="og:description" content="按片名与年代浏览电影和剧集，随机重温或收藏到浏览器的本地片单。">
 <meta property="og:url" content="https://li-si-han.github.io/movies.html">
@@ -17,17 +17,262 @@ try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.da
 document.documentElement.classList.add('js')
 </script>
 <link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=r10">
-<link rel="stylesheet" href="archive.css?v=r10">
+<style>@font-face{font-family:Space;src:url(assets/space.woff) format("woff");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#f6f6ef;--ink:#0e213a;--muted:#56606e;--line:#d3d6d4;--tint:#e7edf4;--brand:#184c99;--paper:#fff;--soft:#f1f2f3;--bg-nav:#f6f6eff5;--accent:#184c99;--height:72px;--signal:#e25017;--font:Space,Arial,sans-serif}
+[data-theme=night]{color-scheme:dark;--bg:#0b1523;--ink:#eff4fc;--muted:#aebcd2;--line:#2d3848;--tint:#182844;--brand:#96baff;--paper:#171f2b;--soft:#1b2533;--bg-nav:#0b1523f5;--accent:#96baff}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--height) + 17px)}
+body,h1,h2,h3,p,figure,ol,ul{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{color:#fff;background:#3155d7}
+h1,h2,h3,strong,b{font-weight:700}
+h1,h2,h3{line-height:1.35;letter-spacing:-.03em;text-wrap:pretty}
+h1{font-size:clamp(40px,4.6vw,72px)}
+h2{font-size:clamp(23px,2vw,32px)}
+h3{font-size:clamp(18px,1.5vw,22px)}
+p{color:var(--muted);line-height:1.85;text-wrap:pretty}
+small,.muted{color:var(--muted);font-size:14px}
+input,textarea,button,select,a{font:inherit;color:inherit}
+button,a,select,summary,input[type=range]{cursor:pointer}
+button{padding:0;border:0;background:none}
+a{text-decoration:none}
+a,button{transition:color .18s,background .18s,border-color .18s}
+a:hover,button:hover,nav [aria-current]{color:var(--brand)}
+input,textarea,select{border:1px solid var(--line);border-radius:9px;background:var(--paper);font-size:15px;padding:10px 13px;min-width:0;max-width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+select{min-height:44px}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+main:focus{outline:none}
+img{width:100%;max-width:100%;height:auto;display:block}
+.ico{flex:none;width:1.2em;height:1.2em;vertical-align:middle}
+[hidden]{display:none!important}
+.skip{position:fixed;transform:translateY(-180%);top:8px;left:8px;padding:10px 16px;background:var(--paper);z-index:30}
+.skip:focus{transform:none}
+.wrap{width:min(88%,1344px);margin:auto}
+.top{position:sticky;top:0;z-index:10;background:var(--bg-nav);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.bar,.line,.cta,.social,.foot,.foot div,.brand,.bar nav,.actions,.section-head,.toolbar,.result-line,.meta,.next-route,.modal-top,.cmd-field{display:flex;align-items:center;gap:16px}
+.bar{height:var(--height);justify-content:space-between;display:grid;grid-template-columns:1fr auto 1fr}
+.brand{font:700 23px/1 var(--font);letter-spacing:-1.3px;white-space:nowrap;gap:10px}
+.brand img{width:32px}
+.bar nav{height:100%;gap:clamp(18px,2.6vw,42px)}
+.bar nav a{font-size:15px;font-weight:550;display:flex;align-items:center;height:100%;position:relative;white-space:nowrap}
+.bar nav [aria-current]:after{content:"";position:absolute;height:3px;bottom:0;left:0;right:0;background:currentColor}
+.actions{justify-content:flex-end;gap:8px}
+.icon-btn,.search-key,.solid,.outline,.inline-link,.section-head a,.next-route a,.back,.reset{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.icon-btn{width:40px;height:40px;border-radius:50%;font-size:18px;flex:none}
+.icon-btn:hover{background:var(--soft)}
+.i-sun,[data-theme=night] .i-moon{display:none}
+[data-theme=night] .i-sun{display:inline-block}
+.search-key{border:1px solid var(--line);padding:0 10px;border-radius:9px;font-size:14px;height:38px;color:var(--muted);gap:7px;white-space:nowrap;background:var(--paper)}
+kbd,.eyebrow{font:600 12px/1.55 ui-monospace,Consolas,monospace}
+kbd{font-size:11px;background:var(--soft);padding:1px 5px;border-radius:4px}
+.eyebrow{letter-spacing:.105em;color:var(--brand)}
+.line,.foot,.section-head,.next-route,.result-line,.modal-top{justify-content:space-between}
+main{min-height:66vh}
+.solid,.outline{border-radius:5px;padding:12px 21px;font-size:15px;font-weight:600;gap:12px;white-space:nowrap}
+.solid{background:var(--ink);color:var(--bg);border:1px solid transparent}
+.solid:hover{background:#1634ad;color:white}
+.outline{background:var(--paper);border:1px solid var(--line)}
+.outline:hover{border-color:var(--brand);color:var(--brand)}
+.cta,.line,.toolbar{flex-wrap:wrap}
+.inline-link,.reset,.section-head a,.next-route a{color:var(--brand);font-weight:550}
+.inline-link:hover,.reset:hover,.section-head a:hover{text-decoration:underline;text-underline-offset:4px}
+.section-head a,.reset{font-size:14px;min-height:40px}
+.next-route{border-top:1px solid var(--line);padding:28px 0 0;flex-wrap:wrap}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:60px 0 42px}
+.mast h1{margin-top:6px;line-height:1.15}
+.mast .outline{font-size:14px}
+.toolbar{gap:10px}
+.field{border:1px solid var(--line);display:flex;align-items:center;gap:10px;min-height:44px;background:var(--paper);border-radius:9px;flex:1;padding:0 14px;color:var(--muted)}
+.field input,.cmd-field input{flex:1;background:none;border:none;padding:9px 0;color:var(--ink);outline:none;width:100%}
+.field:focus-within,.cmd-field:focus-within{outline:2px solid var(--brand);outline-offset:1px}
+.field input,.cmd-field input,textarea{font-size:16px}
+.result-line{margin:15px 0;min-height:32px;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:82px}
+.foot{padding:33px 0 45px}
+.foot a:not(.brand){font-size:14px;color:var(--muted);padding:9px 0}
+.foot a:hover{color:var(--brand)}
+.foot .brand{font-size:18px;letter-spacing:-.6px}
+.foot img{width:25px}
+.foot div{gap:24px}
+dialog{background:var(--paper);border:1px solid var(--line);border-radius:18px;color:var(--ink);padding:24px;width:min(92vw,570px);max-height:85dvh;overscroll-behavior:contain;box-shadow:0 28px 110px #03091e33}
+dialog::backdrop{background:#06101f9e;backdrop-filter:blur(5px)}
+html:has(dialog[open]){overflow:hidden}
+.modal-top{margin-bottom:16px}
+.modal-top h2{font-size:21px}
+.close{background:var(--soft)}
+#terminal{margin:10svh auto auto}
+.cmd-field{border:1px solid var(--line);border-radius:9px;padding:4px 14px}
+#hits{margin:12px -5px 0;max-height:42dvh;overflow:auto}
+#hits a{display:flex;gap:16px;align-items:center;padding:11px;border-radius:7px;font-size:15px}
+#hits a.active,#hits a:hover{background:var(--tint);color:var(--brand)}
+#hits small{font-size:12px;min-width:50px}
+#hits a span{flex:1;overflow-wrap:anywhere}
+.hint,#cmd-status{font-size:13px;color:var(--muted);margin-top:14px}
+.hint{border-top:1px solid var(--line);padding-top:15px}
+.missing{padding:120px 0}.missing p{margin:20px 0}
+@media(max-width:990px){
+ .wrap{width:91%}.search-key{border:0;background:none;color:var(--ink);padding:0;justify-content:center;width:36px;font-size:18px}.search-key :is(span,kbd){display:none}
+ .actions{gap:1px}.bar nav{gap:24px}
+}
+@media(max-width:740px){
+ :root{--height:60px}
+ .wrap{width:90%}
+ .bar{display:flex;gap:6px}
+ .brand img{width:29px}
+ .bar .brand span,.gh{display:none}
+ .bar nav{gap:clamp(12px,4vw,25px)}
+ .bar nav a{font-size:14px}
+ .actions button{width:32px;height:39px;font-size:16px}
+ .mast{margin:34px 0 28px;align-items:end}
+ .mast h1{font-size:34px}
+ .mast .outline{padding:6px 0;background:none;border:0;font-size:13px;gap:4px}
+ .solid,.outline{font-size:14px;padding:11px 16px;gap:8px}
+ .cta{gap:10px}
+ .foot{flex-wrap:wrap;gap:16px}
+ .foot div{order:3;width:100%;gap:24px}
+ footer{margin-top:52px}
+ .toolbar{gap:8px}
+ .field{flex-basis:100%}
+ dialog{padding:18px}
+ .hint{display:none}
+ .next-route{font-size:14px}
+}
+@media(max-width:385px){
+ .bar nav{gap:3.25vw}.bar nav a{font-size:13px}
+ .mast .outline{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+:root{--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+[data-theme=night] .brand img{filter:brightness(2.8) grayscale(.4)}
+[data-theme=night]{--signal:#ff8653}
+.top{backdrop-filter:blur(16px)}
+.brand{gap:12px;font-size:24px;letter-spacing:-1.45px}
+.bar nav [aria-current]{color:var(--ink);font-weight:750}
+.bar nav [aria-current]:after{background:var(--signal)}
+.search-key{border-color:transparent;background:none}
+.search-key:hover{color:var(--ink)}
+kbd{background:transparent;border:1px solid var(--line)}
+.overline{display:flex;align-items:center;gap:11px;color:var(--muted);font:600 12px/1.5 var(--mono);letter-spacing:.09em;margin:0 0 10px}
+.overline:before{content:'';width:7px;height:7px;background:var(--signal)}
+@media(max-width:740px){.brand img{width:26px}.bar nav{gap:clamp(11px,3.8vw,24px)}}
+@media(max-width:385px){.bar nav{gap:3.15vw}}
+body:focus{outline:none}
+.bar .brand{width:fit-content;min-height:42px}
+</style>
+<style>.banner{position:relative;isolation:isolate;overflow:hidden;border-radius:19px;margin:34px 0 46px;color:white;background:#171923}
+.banner img{position:absolute;z-index:0;inset:0;height:100%;object-fit:cover}
+.banner:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0d1320ec 2%,#0d1320c4 27%,transparent 65%),linear-gradient(0deg,#1019267a,transparent 40%)}
+#screen{background:linear-gradient(120deg,#18161c,#472510)}
+#screen img{width:60%;left:auto;object-position:center 15%;mask-image:linear-gradient(90deg,transparent,#000 28%)}
+#screen:after{background:linear-gradient(90deg,#130f16dc 0%,#21121187 36%,transparent 68%)}
+.bill{position:relative;z-index:2;padding:clamp(48px,5vw,85px) 5%;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.bill h1{font-size:clamp(42px,4.3vw,69px);line-height:1.2}
+.bill .eyebrow{color:#bcdffe}
+#screen .eyebrow{color:#ffd0ab}
+.bill .source{font-size:14px;color:#fff4e6;display:flex;align-items:center;gap:8px}
+.bill .source:hover{text-decoration:underline}
+.glass{display:flex;align-items:center;gap:10px;padding:11px 18px;background:#fff2dc;color:#261712;font-weight:600;font-size:15px;border-radius:9px;margin-top:10px}
+.glass:hover{color:#15171d;background:white}
+.carousel{display:flex;align-items:center;gap:16px;font:600 14px ui-monospace,monospace;margin-top:30px}
+.carousel button{height:45px;width:45px;border-radius:50%;font-size:20px;border:1px solid #ffffff9a;background:#0a111e66}
+.carousel button:hover{color:#111521;background:white}
+.archive-head,.switches{display:flex;align-items:center;gap:10px}
+.archive-head{margin-bottom:22px;justify-content:space-between}
+.archive-head .outline{padding:9px 14px}
+.switches{margin-right:auto;gap:26px}
+.switches button{padding:8px 0;min-height:44px}
+.switches button[aria-pressed=true]{box-shadow:inset 0 -3px;font-weight:700;color:var(--brand)}
+.switches span{font-size:.82em;font-weight:500}
+.archive .toolbar{border-bottom:1px solid var(--line);padding-bottom:14px}
+.archive .field{max-width:325px}
+.posters,.game-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 18px}
+.game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile,.movie{min-width:0;position:relative}
+.sheet{display:block;overflow:hidden;border-radius:10px;aspect-ratio:460/215;margin-bottom:11px;object-fit:cover;transition:transform .2s;background:var(--soft)}
+.tile:hover .game-art,.movie a:hover .poster{transform:translateY(-3px);box-shadow:0 5px 16px #0002}
+.sheet{position:relative;background:linear-gradient(140deg,#192d47,#324664);isolation:isolate}
+.poster{aspect-ratio:2/3}
+.sheet:after{content:'';position:absolute;inset:0;background-image:var(--full,none),var(--preview,none);background-position:var(--x) var(--y);background-size:400% 300%;background-repeat:no-repeat}
+html:not(.js) .sheet:after{--full:var(--source)}
+.game-art:after{background-size:400% 200%}
+.single:after{background-size:cover;background-position:center}
+.image-warning{font-size:14px;padding:10px 0;color:var(--muted)}
+.image-warning button{margin-left:12px;font-weight:650}
+.soft-art{filter:blur(2px)}
+#game-view .sheet{width:100%}
+.sheet span{line-height:1.4;font-size:14px;overflow-wrap:anywhere}
+
+.sheet span{position:absolute;inset:0;padding:14px;text-align:center;display:grid;place-content:center;color:#fff}
+
+.movie b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.movie small{font-size:13px}
+.pin{position:absolute;right:6px;top:6px;width:35px;height:35px;display:grid;place-items:center;background:#091324b8;color:white;border:1px solid #ffffff62;border-radius:50%}
+.pin[aria-pressed=true],.pin:hover{background:#fff;color:#2142ce;border-color:#fff}
+.pin[aria-pressed=true] svg{fill:currentColor}
+#nextPage{margin:42px auto 24px;display:flex;min-width:160px}
+.random-item{display:flex;gap:24px;align-items:center;margin-bottom:24px}
+.random-item h2{font-size:25px;margin:8px 0 15px;overflow-wrap:anywhere}
+#pick-image{width:34%;flex:none}
+#pick-image .poster{margin:0}
+#personal{width:min(94%,650px)}
+#personal p{font-size:14px}
+#edit{display:flex;gap:12px;align-items:center;margin:14px 0}
+textarea{width:100%;resize:vertical;min-height:90px}
+#mine{list-style:none;margin:12px 0;padding:0;max-height:34vh;overflow:auto}
+#mine li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#mine button{margin-left:auto;flex:none;padding:4px 8px;color:var(--brand)}
+.quick-add{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.quick-add button{padding:8px 12px;background:var(--soft);border-radius:8px}
+.quick-add [aria-pressed=true]{color:var(--brand);background:var(--tint)}
+#game-view{width:min(94vw,680px)}
+#game-view img{border-radius:8px}
+#game-view img+.line{padding:14px 0 22px;color:var(--muted)}
+@media(max-width:1000px){
+ .posters{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .archive .field{max-width:260px}
+}
+@media(max-width:840px){
+ .switches{width:100%}
+ .archive .field{max-width:none}
+}
+@media(max-width:740px){
+ .banner{margin:22px 0 32px;border-radius:14px}
+ .banner .hero-art,#screen .hero-art{width:100%;height:52vw;mask-image:linear-gradient(black 61%,transparent)}
+ .banner:after,#screen:after{background:linear-gradient(0deg,#0e121b 15%,transparent 65%)}
+ #screen:after{background:linear-gradient(0deg,#231618 10%,transparent 62%)}
+ .bill{padding:42vw 6% 25px;gap:7px}
+ .bill h1{font-size:clamp(30px,8.9vw,48px)}
+ .bill .eyebrow{font-size:11px}
+ .carousel{margin-top:9px}
+ .archive-head{margin-bottom:12px}
+ .archive-head .outline{font-size:13px;padding:7px 9px}
+ .posters{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
+ .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .movie b,.tile b{font-size:14px}
+ .pin{width:30px;height:30px;font-size:14px;right:4px;top:4px}
+ .sheet{margin-bottom:6px}
+ .archive .toolbar select{flex:1}
+ .archive .toolbar{padding-bottom:10px}
+ .result-line{margin:11px 0}
+ .random-item{gap:14px}
+ .random-item h2{font-size:20px}
+ .random-item+div{gap:8px}
+}
+@media(max-width:365px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}.line{gap:8px}.line button{padding:9px}}
+</style>
 <noscript><style>.interactive{display:none!important}</style></noscript>
-<script src="assets/site.js?v=r10" defer></script>
-<script src="catalog.js?v=r10" defer></script>
+
+<style>[data-pack="film-0"]{--preview:url("data:image/jpeg;base64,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")}[data-pack="film-1"]{--preview:url("data:image/jpeg;base64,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")}[data-pack="film-37"]{--preview:url("data:image/jpeg;base64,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")}</style>
 </head>
-<body class="movies">
+<body class="movies" id="top" tabindex="-1">
 <a class="skip" href="#content">跳至正文</a>
-<header class="top" id="top">
+<header class="top">
  <div class="wrap bar">
-  <a class="brand" href="./" aria-label="Sihan Li 主页"><img width="32" height="32" src="assets/mark.svg?v=r10" alt=""><span>Sihan Li</span></a>
+  <a class="brand" href="./" aria-label="返回主页"><img width="32" height="32" src="assets/mark.svg?v=r11" alt=""></a>
   <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html">博客</a><a href="projects.html">项目</a><a href="movies.html" aria-current="page">电影</a><a href="games.html">游戏</a></nav>
   <div class="actions">
    <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
@@ -38,7 +283,8 @@ document.documentElement.classList.add('js')
 </header>
 <main id="content" tabindex="-1"><div class="wrap archive">
  <section class="banner" id="screen">
-  <img class="hero-art" src="posters/shawshank.jpg" alt="《肖申克的救赎》雨中的安迪" fetchpriority="high">
+  <img class="hero-art soft-art" src="data:image/jpeg;base64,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" alt="">
+  <img class="hero-art full-art" src="thumbs/cinema.jpg" data-back="posters/shawshank.jpg" alt="《肖申克的救赎》雨中的安迪" fetchpriority="high">
   <div class="bill">
    <span class="eyebrow">CINEMA</span>
    <h1>电影放映室</h1>
@@ -54,8 +300,9 @@ document.documentElement.classList.add('js')
    <select id="era" aria-label="年代"><option value="">全部年代</option></select>
    <select id="order" aria-label="按年份排序"><option value="new">从新到旧</option><option value="old">从旧到新</option></select>
   </div>
+  <div class="image-warning" role="status" hidden>部分封面暂未载入 <button class="reset" id="retry-art">重试图片</button></div>
   <div class="result-line"><span role="status" id="total"></span><button id="reset" class="reset" hidden>重置筛选</button></div>
-  <div id="shelf" class="posters"><a href="https://movie.douban.com/subject/35275131/" target="_blank" rel="noopener">去你的岛 ↗</a><a href="https://movie.douban.com/subject/35464353/" target="_blank" rel="noopener">大唐妖探 ↗</a><a href="https://movie.douban.com/subject/35811064/" target="_blank" rel="noopener">欢迎来龙餐馆 ↗</a><a href="https://movie.douban.com/subject/35840408/" target="_blank" rel="noopener">老江湖 ↗</a><a href="https://movie.douban.com/subject/35875462/" target="_blank" rel="noopener">群星闪耀时 ↗</a><a href="https://movie.douban.com/subject/36238849/" target="_blank" rel="noopener">玩具总动员5 ↗</a><a href="https://movie.douban.com/subject/36246195/" target="_blank" rel="noopener">蜘蛛侠：崭新之日 ↗</a><a href="https://movie.douban.com/subject/36452545/" target="_blank" rel="noopener">功夫女足 ↗</a><a href="https://movie.douban.com/subject/36474027/" target="_blank" rel="noopener">镖人：风起大漠 ↗</a><a href="https://movie.douban.com/subject/36808876/" target="_blank" rel="noopener">奥德赛 ↗</a><a href="https://movie.douban.com/subject/36850814/" target="_blank" rel="noopener">年会不能停！2 ↗</a><a href="https://movie.douban.com/subject/36857924/" target="_blank" rel="noopener">寒战1994 ↗</a><a href="https://movie.douban.com/subject/36882191/" target="_blank" rel="noopener">八仙！ ↗</a><a href="https://movie.douban.com/subject/36931140/" target="_blank" rel="noopener">数到三 ↗</a><a href="https://movie.douban.com/subject/36962219/" target="_blank" rel="noopener">小黄人与大怪兽 ↗</a><a href="https://movie.douban.com/subject/37116446/" target="_blank" rel="noopener">给阿嬷的情书 ↗</a><a href="https://movie.douban.com/subject/37242440/" target="_blank" rel="noopener">惊蛰无声 ↗</a><a href="https://movie.douban.com/subject/37247814/" target="_blank" rel="noopener">神探之痕迹 ↗</a><a href="https://movie.douban.com/subject/37263769/" target="_blank" rel="noopener">完美世界剧场版 九劫焚天 ↗</a><a href="https://movie.douban.com/subject/37311135/" target="_blank" rel="noopener">飞驰人生3 ↗</a><a href="https://movie.douban.com/subject/37332150/" target="_blank" rel="noopener">名侦探柯南：高速公路的堕天使 ↗</a><a href="https://movie.douban.com/subject/37403222/" target="_blank" rel="noopener">重生2 ↗</a><a href="https://movie.douban.com/subject/37427493/" target="_blank" rel="noopener">熊出没·年年有熊 ↗</a><a href="https://movie.douban.com/subject/37472453/" target="_blank" rel="noopener">吞噬星空剧场版 决战原始星 ↗</a></div>
+  <div id="shelf" class="posters"><div class="movie"><a href="https://movie.douban.com/subject/35275131/" target="_blank" rel="noopener noreferrer" title="去你的岛 · 豆瓣详情"><div class="sheet poster" data-pack="film-0" data-back="posters/0.webp" style="--x:0.0%;--y:0%;--source:url(thumbs/film-0.jpg)" aria-hidden="true"><span>去你的岛</span></div><b>去你的岛</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/35464353/" target="_blank" rel="noopener noreferrer" title="大唐妖探 · 豆瓣详情"><div class="sheet poster" data-pack="film-0" data-back="posters/0.webp" style="--x:33.33333%;--y:0%;--source:url(thumbs/film-0.jpg)" aria-hidden="true"><span>大唐妖探</span></div><b>大唐妖探</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/35811064/" target="_blank" rel="noopener noreferrer" title="欢迎来龙餐馆 · 豆瓣详情"><div class="sheet poster" data-pack="film-0" data-back="posters/0.webp" style="--x:66.66667%;--y:0%;--source:url(thumbs/film-0.jpg)" aria-hidden="true"><span>欢迎来龙餐馆</span></div><b>欢迎来龙餐馆</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/35840408/" target="_blank" rel="noopener noreferrer" title="老江湖 · 豆瓣详情"><div class="sheet poster" data-pack="film-0" data-back="posters/0.webp" style="--x:100.0%;--y:0%;--source:url(thumbs/film-0.jpg)" aria-hidden="true"><span>老江湖</span></div><b>老江湖</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/35875462/" target="_blank" rel="noopener noreferrer" title="群星闪耀时 · 豆瓣详情"><div class="sheet poster" data-pack="film-0" data-back="posters/0.webp" style="--x:0.0%;--y:50%;--source:url(thumbs/film-0.jpg)" aria-hidden="true"><span>群星闪耀时</span></div><b>群星闪耀时</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/36238849/" target="_blank" rel="noopener noreferrer" title="玩具总动员5 · 豆瓣详情"><div class="sheet poster" data-pack="film-0" data-back="posters/0.webp" style="--x:33.33333%;--y:50%;--source:url(thumbs/film-0.jpg)" aria-hidden="true"><span>玩具总动员5</span></div><b>玩具总动员5</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/36246195/" target="_blank" rel="noopener noreferrer" title="蜘蛛侠：崭新之日 · 豆瓣详情"><div class="sheet poster" data-pack="film-0" data-back="posters/0.webp" style="--x:66.66667%;--y:50%;--source:url(thumbs/film-0.jpg)" aria-hidden="true"><span>蜘蛛侠：崭新之日</span></div><b>蜘蛛侠：崭新之日</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/36452545/" target="_blank" rel="noopener noreferrer" title="功夫女足 · 豆瓣详情"><div class="sheet poster" data-pack="film-0" data-back="posters/0.webp" style="--x:100.0%;--y:50%;--source:url(thumbs/film-0.jpg)" aria-hidden="true"><span>功夫女足</span></div><b>功夫女足</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/36474027/" target="_blank" rel="noopener noreferrer" title="镖人：风起大漠 · 豆瓣详情"><div class="sheet poster" data-pack="film-0" data-back="posters/0.webp" style="--x:0.0%;--y:100%;--source:url(thumbs/film-0.jpg)" aria-hidden="true"><span>镖人：风起大漠</span></div><b>镖人：风起大漠</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/36808876/" target="_blank" rel="noopener noreferrer" title="奥德赛 · 豆瓣详情"><div class="sheet poster" data-pack="film-0" data-back="posters/0.webp" style="--x:33.33333%;--y:100%;--source:url(thumbs/film-0.jpg)" aria-hidden="true"><span>奥德赛</span></div><b>奥德赛</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/36850814/" target="_blank" rel="noopener noreferrer" title="年会不能停！2 · 豆瓣详情"><div class="sheet poster" data-pack="film-0" data-back="posters/0.webp" style="--x:66.66667%;--y:100%;--source:url(thumbs/film-0.jpg)" aria-hidden="true"><span>年会不能停！2</span></div><b>年会不能停！2</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/36857924/" target="_blank" rel="noopener noreferrer" title="寒战1994 · 豆瓣详情"><div class="sheet poster" data-pack="film-0" data-back="posters/0.webp" style="--x:100.0%;--y:100%;--source:url(thumbs/film-0.jpg)" aria-hidden="true"><span>寒战1994</span></div><b>寒战1994</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/36882191/" target="_blank" rel="noopener noreferrer" title="八仙！ · 豆瓣详情"><div class="sheet poster" data-pack="film-1" data-back="posters/1.webp" style="--x:0.0%;--y:0%;--source:url(thumbs/film-1.jpg)" aria-hidden="true"><span>八仙！</span></div><b>八仙！</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/36931140/" target="_blank" rel="noopener noreferrer" title="数到三 · 豆瓣详情"><div class="sheet poster" data-pack="film-1" data-back="posters/1.webp" style="--x:33.33333%;--y:0%;--source:url(thumbs/film-1.jpg)" aria-hidden="true"><span>数到三</span></div><b>数到三</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/36962219/" target="_blank" rel="noopener noreferrer" title="小黄人与大怪兽 · 豆瓣详情"><div class="sheet poster" data-pack="film-1" data-back="posters/1.webp" style="--x:66.66667%;--y:0%;--source:url(thumbs/film-1.jpg)" aria-hidden="true"><span>小黄人与大怪兽</span></div><b>小黄人与大怪兽</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/37116446/" target="_blank" rel="noopener noreferrer" title="给阿嬷的情书 · 豆瓣详情"><div class="sheet poster" data-pack="film-1" data-back="posters/1.webp" style="--x:100.0%;--y:0%;--source:url(thumbs/film-1.jpg)" aria-hidden="true"><span>给阿嬷的情书</span></div><b>给阿嬷的情书</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/37242440/" target="_blank" rel="noopener noreferrer" title="惊蛰无声 · 豆瓣详情"><div class="sheet poster" data-pack="film-1" data-back="posters/1.webp" style="--x:0.0%;--y:50%;--source:url(thumbs/film-1.jpg)" aria-hidden="true"><span>惊蛰无声</span></div><b>惊蛰无声</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/37247814/" target="_blank" rel="noopener noreferrer" title="神探之痕迹 · 豆瓣详情"><div class="sheet poster" data-pack="film-1" data-back="posters/1.webp" style="--x:33.33333%;--y:50%;--source:url(thumbs/film-1.jpg)" aria-hidden="true"><span>神探之痕迹</span></div><b>神探之痕迹</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/37263769/" target="_blank" rel="noopener noreferrer" title="完美世界剧场版 九劫焚天 · 豆瓣详情"><div class="sheet poster" data-pack="film-1" data-back="posters/1.webp" style="--x:66.66667%;--y:50%;--source:url(thumbs/film-1.jpg)" aria-hidden="true"><span>完美世界剧场版 九劫焚天</span></div><b>完美世界剧场版 九劫焚天</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/37311135/" target="_blank" rel="noopener noreferrer" title="飞驰人生3 · 豆瓣详情"><div class="sheet poster" data-pack="film-1" data-back="posters/1.webp" style="--x:100.0%;--y:50%;--source:url(thumbs/film-1.jpg)" aria-hidden="true"><span>飞驰人生3</span></div><b>飞驰人生3</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/37332150/" target="_blank" rel="noopener noreferrer" title="名侦探柯南：高速公路的堕天使 · 豆瓣详情"><div class="sheet poster" data-pack="film-1" data-back="posters/1.webp" style="--x:0.0%;--y:100%;--source:url(thumbs/film-1.jpg)" aria-hidden="true"><span>名侦探柯南：高速公路的堕天使</span></div><b>名侦探柯南：高速公路的堕天使</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/37403222/" target="_blank" rel="noopener noreferrer" title="重生2 · 豆瓣详情"><div class="sheet poster" data-pack="film-1" data-back="posters/1.webp" style="--x:33.33333%;--y:100%;--source:url(thumbs/film-1.jpg)" aria-hidden="true"><span>重生2</span></div><b>重生2</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/37427493/" target="_blank" rel="noopener noreferrer" title="熊出没·年年有熊 · 豆瓣详情"><div class="sheet poster" data-pack="film-1" data-back="posters/1.webp" style="--x:66.66667%;--y:100%;--source:url(thumbs/film-1.jpg)" aria-hidden="true"><span>熊出没·年年有熊</span></div><b>熊出没·年年有熊</b><small>2026　↗</small></a></div><div class="movie"><a href="https://movie.douban.com/subject/37472453/" target="_blank" rel="noopener noreferrer" title="吞噬星空剧场版 决战原始星 · 豆瓣详情"><div class="sheet poster" data-pack="film-1" data-back="posters/1.webp" style="--x:100.0%;--y:100%;--source:url(thumbs/film-1.jpg)" aria-hidden="true"><span>吞噬星空剧场版 决战原始星</span></div><b>吞噬星空剧场版 决战原始星</b><small>2026　↗</small></a></div></div>
   <button id="nextPage" class="outline interactive">显示更多</button>
  </section>
 </div>
@@ -76,7 +323,7 @@ document.documentElement.classList.add('js')
 </main>
 <footer>
  <div class="wrap foot">
-  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r10" alt="">Sihan Li</a>
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r11" alt="">Sihan Li</a>
   <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>
@@ -87,5 +334,419 @@ document.documentElement.classList.add('js')
  <div id="hits"></div><div id="cmd-status" role="status"></div>
  <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
 </dialog>
+<script type="application/json" id="data-cinema">[[[35275131,"去你的岛",2026,0],[35464353,"大唐妖探",2026,1],[35811064,"欢迎来龙餐馆",2026,2],[35840408,"老江湖",2026,3],[35875462,"群星闪耀时",2026,4],[36238849,"玩具总动员5",2026,5],[36246195,"蜘蛛侠：崭新之日",2026,6],[36452545,"功夫女足",2026,7],[36474027,"镖人：风起大漠",2026,8],[36808876,"奥德赛",2026,9],[36850814,"年会不能停！2",2026,10],[36857924,"寒战1994",2026,11],[36882191,"八仙！",2026,12],[36931140,"数到三",2026,13],[36962219,"小黄人与大怪兽",2026,14],[37116446,"给阿嬷的情书",2026,15],[37242440,"惊蛰无声",2026,16],[37247814,"神探之痕迹",2026,17],[37263769,"完美世界剧场版 九劫焚天",2026,18],[37311135,"飞驰人生3",2026,19],[37332150,"名侦探柯南：高速公路的堕天使",2026,20],[37403222,"重生2",2026,21],[37427493,"熊出没·年年有熊",2026,22],[37472453,"吞噬星空剧场版 决战原始星",2026,23],[37508847,"空枪",2026,24],[38581618,"牛来",2026,25],[26404869,"惊天魔盗团3",2025,26],[26817136,"疯狂动物城2",2025,27],[34780991,"哪吒之魔童闹海",2025,28],[35295960,"蛟龙行动",2025,29],[35443158,"美国队长4",2025,30],[35483395,"戏台",2025,31],[35689244,"F1：狂飙飞车",2025,32],[36185502,"长安的荔枝",2025,33],[36188176,"超人",2025,34],[36224679,"满江红",2025,35],[36247731,"新·驯龙高手",2025,36],[36282639,"唐探1900",2025,37],[36438475,"浪浪山小妖怪",2025,38],[36448279,"罗小黑战记2",2025,39],[36600459,"捕风追影",2025,40],[36678379,"想飞的女孩",2025,41],[36809864,"南京照相馆",2025,42],[36874182,"神印王座剧场版：伊莱克斯传奇",2025,43],[36970301,"熊出没·重启未来",2025,44],[26715496,"功夫熊猫4",2024,45],[26747919,"749局",2024,46],[26924522,"红楼梦之金玉良缘",2024,47],[26957900,"死侍与金刚狼",2024,48],[30170847,"神偷奶爸4",2024,49],[30377311,"加菲猫家族",2024,50],[34960078,"变形金刚：起源",2024,51],[35033629,"花千骨",2024,52],[35087675,"毒液：最后一舞",2024,53],[35633969,"灿烂的她",2024,54],[35815771,"误杀3",2024,55],[35883131,"雄狮少年2",2024,56],[36081094,"热辣滚烫",2024,57],[36089988,"云边有个小卖部",2024,58],[36149032,"我们一起摇太阳",2024,59],[36208094,"第二十条",2024,60],[36296618,"志愿军：存亡之战",2024,61],[36363001,"名侦探柯南：百万美元的五棱星",2024,62],[36369452,"飞驰人生2",2024,63],[36438166,"熊出没·逆转时空",2024,64],[36440325,"哆啦A梦：大雄的地球交响乐",2024,65],[36463483,"白蛇：浮生",2024,66],[36498717,"小小的我",2024,67],[36587974,"出走的决心",2024,68],[36653918,"抓娃娃",2024,69],[36999844,"吞噬星空剧场版 血洛大陆",2024,70],[3011317,"闪电侠",2023,71],[10604086,"封神第一部：朝歌风云",2023,72],[26258779,"银河护卫队3",2023,73],[26634250,"变形金刚：超能勇士崛起",2023,74],[26649682,"深海",2023,75],[26897888,"旺卡",2023,76],[34610636,"蚁人与黄蜂女：量子狂潮",2023,77],[34678231,"惊奇队长2",2023,78],[34880018,"茶啊二中",2023,79],[35013359,"扫毒3：人在天涯",2023,80],[35208463,"三大队",2023,81],[35267208,"流浪地球2",2023,82],[35424911,"念念相忘",2023,83],[35593344,"奥本海默",2023,84],[35672437,"燃冬",2023,85],[35725869,"年会不能停！",2023,86],[35765480,"八角笼中",2023,87],[35766491,"满江红",2023,88],[35818074,"我爱你！",2023,89],[36035676,"长安三万里",2023,90],[36066128,"画江湖之天罡",2023,91],[36123159,"熊出没·伴我“熊芯”",2023,92],[36145513,"斗罗大陆：双神大战",2023,93],[36151692,"周处除三害",2023,94],[36190889,"间谍过家家 代号：白",2023,95],[36319595,"窗边的小豆豆",2023,96],[26642033,"小黄人大眼萌：神偷奶爸前传",2022,97],[26654184,"万里归途",2022,98],[30167997,"黑豹2",2022,99],[30304994,"奇异博士2：疯狂多元宇宙",2022,100],[35068654,"遇见你",2022,101],[35131346,"隐入尘烟",2022,102],[35183042,"独行月球",2022,103],[35215390,"狙击手",2022,104],[35312437,"奇迹·笨小孩",2022,105],[35315950,"灌篮高手",2022,106],[35358429,"特级英雄黄继光",2022,107],[35371261,"铃芽之旅",2022,108],[35377026,"熊出没·重返地球",2022,109],[35437938,"名侦探柯南：万圣节的新娘",2022,110],[35460157,"人生大事",2022,111],[35613853,"长津湖之水门桥",2022,112],[35660795,"消失的她",2022,113],[3001114,"沙丘",2021,114],[25828589,"黑寡妇",2021,115],[25845392,"长津湖",2021,116],[26826330,"刺杀小说家",2021,117],[26933210,"蜘蛛侠：英雄无归",2021,118],[27619748,"唐人街探案3",2021,119],[30382416,"毒液2",2021,120],[30435124,"白蛇2：青蛇劫起",2021,121],[33464170,"魁拔之幽弥狂",2021,122],[34801038,"黑客帝国：矩阵重启",2021,123],[34841067,"你好，李焕英",2021,124],[34938552,"小马宝莉：新世代",2021,125],[34973399,"你的婚礼",2021,126],[35068653,"误杀2",2021,127],[35144311,"雄狮少年",2021,128],[35294995,"我和我的父辈",2021,129],[26754233,"八佰",2020,130],[30482645,"数码宝贝：最后的进化",2020,131],[34825886,"熊出没·狂野大陆",2020,132],[34869362,"温暖的抱抱",2020,133],[35051512,"我和我的家乡",2020,134],[35096844,"送你一朵小红花",2020,135],[6850547,"玩具总动员4",2019,136],[19899707,"驯龙高手3",2019,137],[26100958,"复仇者联盟4：终局之战",2019,138],[26213252,"惊奇队长",2019,139],[26266893,"流浪地球",2019,140],[26709258,"罗小黑战记",2019,141],[26786669,"决战中途岛",2019,142],[26794435,"哪吒之魔童降世",2019,143],[26884354,"狮子王",2019,144],[26885074,"叶问4：完结篇",2019,145],[26931786,"蜘蛛侠：英雄远征",2019,146],[27010768,"寄生虫",2019,147],[27119724,"小丑",2019,148],[27145041,"全职高手之巅峰荣耀",2019,149],[30163509,"飞驰人生",2019,150],[30166972,"少年的你",2019,151],[30171425,"扫毒2：天地对决",2019,152],[30176393,"误杀",2019,153],[30208010,"名侦探柯南：绀青之拳",2019,154],[30221757,"烈火英雄",2019,155],[30235440,"小小的愿望",2019,156],[30331149,"白蛇：缘起",2019,157],[30335059,"熊出没·原始时代",2019,158],[30402296,"天气之子",2019,159],[32659890,"我和我的祖国",2019,160],[34461606,"我的小马驹：彩虹之旅",2019,161],[34962387,"小黄人童子军",2019,162],[3168101,"毒液：致命守护者",2018,163],[4864908,"影",2018,164],[4920389,"头号玩家",2018,165],[6390825,"黑豹",2018,166],[24773958,"复仇者联盟3：无限战争",2018,167],[24852545,"爱情公寓",2018,168],[25829175,"西游记女儿国",2018,169],[26374197,"蜘蛛侠：平行宇宙",2018,170],[26394152,"大黄蜂",2018,171],[26575103,"捉妖记2",2018,172],[26636712,"蚁人2：黄蜂女现身",2018,173],[26698897,"唐人街探案2",2018,174],[26752088,"我不是药神",2018,175],[26861685,"红海行动",2018,176],[26925317,"动物世界",2018,177],[27060077,"绿皮书",2018,178],[27110296,"无名之辈",2018,179],[27110363,"名侦探柯南：零的执行人",2018,180],[27176717,"熊出没·变形记",2018,181],[27605698,"西虹市首富",2018,182],[2158490,"正义联盟",2017,183],[5350027,"妖猫传",2017,184],[20495023,"寻梦环游记",2017,185],[24753477,"蜘蛛侠：英雄归来",2017,186],[25765735,"金刚狼3：殊死一战",2017,187],[25821634,"雷神3：诸神黄昏",2017,188],[25823277,"三生三世十里桃花",2017,189],[25824686,"变形金刚5：最后的骑士",2017,190],[25937854,"银河护卫队2",2017,191],[26176481,"小马宝莉大电影",2017,192],[26363254,"战狼2",2017,193],[26389696,"大闹天竺",2017,194],[26662193,"前任3：再见前任",2017,195],[26759539,"十万个冷笑话2",2017,196],[26788667,"名侦探柯南：唐红的恋歌",2017,197],[26831711,"熊出没·奇幻空间",2017,198],[26862829,"芳华",2017,199],[26898747,"父子雄兵",2017,200],[27038183,"羞羞的铁拳",2017,201],[3025375,"奇异博士",2016,202],[3718279,"死侍",2016,203],[5045678,"大鱼海棠",2016,204],[11589036,"功夫熊猫3",2016,205],[19944106,"美人鱼",2016,206],[20505982,"寒战2",2016,207],[25662329,"疯狂动物城",2016,208],[25662337,"惊天魔盗团2",2016,209],[25726614,"神奇动物在哪里",2016,210],[25786060,"X战警：天启",2016,211],[25815034,"湄公河行动",2016,212],[25820460,"美国队长3",2016,213],[25827963,"西游记之孙悟空三打白骨精",2016,214],[25850122,"封神传奇",2016,215],[25911694,"摆渡人",2016,216],[25921812,"驴得水",2016,217],[26264454,"声之形",2016,218],[26284595,"大话西游3",2016,219],[26290381,"果宝特攻之水果大逃亡",2016,220],[26325320,"血战钢锯岭",2016,221],[26330955,"熊出没之熊心归来",2016,222],[26334559,"澳门风云3",2016,223],[26361479,"年兽大作战",2016,224],[26387939,"摔跤吧！爸爸",2016,225],[26596486,"名侦探柯南：纯黑的恶梦",2016,226],[26683290,"你的名字。",2016,227],[1866473,"蚁人",2015,228],[10741834,"复仇者联盟2：奥创纪元",2015,229],[11540651,"许三观",2015,230],[11624706,"小黄人大眼萌",2015,231],[20645098,"小王子",2015,232],[24397586,"小羊肖恩",2015,233],[24753810,"战狼",2015,234],[25723907,"捉妖记",2015,235],[25858785,"澳门风云2",2015,236],[25864085,"火星救援",2015,237],[25881786,"前任2：备胎反击战",2015,238],[25895276,"煎饼侠",2015,239],[25919910,"师父",2015,240],[25964071,"夏洛特烦恼",2015,241],[26021055,"栀子花开",2015,242],[26094129,"名侦探柯南：业火的向日葵",2015,243],[26220731,"熊出没之雪岭熊风",2015,244],[26274910,"奔跑吧！兄弟",2015,245],[26277313,"西游记之大圣归来",2015,246],[26289144,"滚蛋吧！肿瘤君",2015,247],[26290365,"恶棍天使",2015,248],[26311973,"唐人街探案",2015,249],[26631582,"小马宝莉：友谊的魔力",2015,250],[3101548,"天才眼镜狗",2014,251],[3927734,"乐高大电影",2014,252],[4824512,"驯龙高手2",2014,253],[5317291,"西游记之大闹天宫",2014,254],[6390823,"美国队长2",2014,255],[7054604,"变形金刚4：绝迹重生",2014,256],[7065154,"银河护卫队",2014,257],[10485647,"X战警：逆转未来",2014,258],[10726941,"窃听风云3",2014,259],[10807909,"智取威虎山",2014,260],[11026735,"超能陆战队",2014,261],[11625097,"澳门风云",2014,262],[24723061,"魁拔Ⅲ战神崛起",2014,263],[24745500,"绣春刀",2014,264],[24751754,"前任攻略",2014,265],[24753811,"熊出没之夺宝熊兵",2014,266],[25769362,"哆啦A梦：伴我同行",2014,267],[25773932,"爆裂鼓手",2014,268],[25782633,"名侦探柯南：异次元的狙击手",2014,269],[25805054,"十万个冷笑话",2014,270],[25845586,"赛尔号大电影4：圣魔之战",2014,271],[25861610,"熊出没之年货",2014,272],[25884416,"麦兜·我和我妈妈",2014,273],[26045581,"彩虹小马：小马国女孩之彩虹摇滚",2014,274],[2049435,"超人：钢铁之躯",2013,275],[2133323,"白日梦想家",2013,276],[2997076,"华尔街之狼",2013,277],[3231742,"钢铁侠3",2013,278],[3364223,"了不起的盖茨比",2013,279],[3718424,"金刚狼2",2013,280],[4202982,"冰雪奇缘",2013,281],[4915857,"神偷奶爸2",2013,282],[5308265,"西游降魔篇",2013,283],[5323968,"环太平洋",2013,284],[6517421,"惊天魔盗团",2013,285],[6560058,"雷神2：黑暗世界",2013,286],[7051357,"魁拔之大战元泱界",2013,287],[10763164,"扫毒",2013,288],[10831445,"百鸟朝凤",2013,289],[11529526,"中国合伙人",2013,290],[20274039,"名侦探柯南：远海的侦探",2013,291],[20378811,"宫锁沉香",2013,292],[21359690,"熊出没之过年",2013,293],[23249761,"赛尔号大电影3之战神联盟",2013,294],[24284209,"开心超人",2013,295],[24735062,"青春派",2013,296],[1866479,"复仇者联盟",2012,297],[2994851,"血滴子",2012,298],[3158449,"希区柯克",2012,299],[3681613,"大闹天宫",2012,300],[3771562,"普罗米修斯",2012,301],[6011805,"一九四二",2012,302],[6890730,"寒战",2012,303],[10574622,"人再囧途之泰囧",2012,304],[1866471,"雷神",2011,305],[2138838,"美国队长",2011,306],[2364054,"绿灯侠",2011,307],[3011235,"哈利·波特与死亡圣器(下)",2011,308],[3168089,"X战警：第一战",2011,309],[3233635,"功夫熊猫2",2011,310],[3610047,"变形金刚3",2011,311],[3649049,"金陵十三钗",2011,312],[4812830,"魁拔之十万火急",2011,313],[5364978,"喜羊羊与灰太狼之兔年顶呱呱",2011,314],[5422105,"窃听风云2",2011,315],[6007281,"名侦探柯南：沉默的十五分钟",2011,316],[6786002,"触不可及",2011,317],[1858711,"玩具总动员3",2010,318],[2051007,"哈利·波特与死亡圣器(上)",2010,319],[2353023,"驯龙高手",2010,320],[3066739,"钢铁侠2",2010,321],[3287562,"神偷奶爸",2010,322],[3578981,"叶问2：宗师传奇",2010,323],[4082101,"喜羊羊与灰太狼之虎虎生威",2010,324],[4173583,"唐伯虎点秋香2之四大才子",2010,325],[4237879,"人在囧途",2010,326],[4848115,"你看起来好像很好吃",2010,327],[5153329,"名侦探柯南：天空的遇难船",2010,328],[1433330,"哈利·波特与混血王子",2009,329],[1792928,"金刚狼",2009,330],[2146991,"变形金刚2",2009,331],[2294568,"南京！南京！",2009,332],[3356338,"喜羊羊与灰太狼之牛气冲天",2009,333],[3387546,"名侦探柯南：漆黑的追踪者",2009,334],[3412882,"窃听风云",2009,335],[3532446,"淘气包马小跳",2009,336],[3734112,"风声",2009,337],[1432146,"钢铁侠",2008,338],[1783457,"功夫熊猫",2008,339],[2131459,"机器人总动员",2008,340],[2135981,"画皮",2008,341],[3041806,"叶问",2008,342],[3062897,"葫芦兄弟",2008,343],[1457217,"哈利·波特与凤凰社",2007,344],[1794171,"变形金刚",2007,345],[1828115,"色，戒",2007,346],[1867345,"遗愿清单",2007,347],[1907464,"集结号",2007,348],[1401524,"X战警3：背水一战",2006,349],[1827955,"名侦探柯南：侦探们的镇魂歌",2006,350],[1849031,"当幸福来敲门",2006,351],[1853176,"斯巴达300勇士",2006,352],[1309043,"金刚",2005,353],[1309055,"哈利·波特与火焰杯",2005,354],[1309101,"查理和巧克力工厂",2005,355],[1309103,"神奇四侠",2005,356],[2357713,"名侦探柯南：水平线上的阴谋",2005,357],[1291544,"哈利·波特与阿兹卡班的囚徒",2004,358],[1291549,"放牛班的春天",2004,359],[1308570,"蜘蛛侠2",2004,360],[1308776,"加菲猫",2004,361],[1395445,"花木兰2",2004,362],[2357711,"名侦探柯南：银翼的魔术师",2004,363],[1291552,"指环王3：王者无敌",2003,364],[1292347,"黑客帝国动画版",2003,365],[1298070,"加勒比海盗",2003,366],[1302467,"黑客帝国3：矩阵革命",2003,367],[1304141,"黑客帝国2：重装上阵",2003,368],[1305724,"X战警2",2003,369],[1307106,"无间道2",2003,370],[1433990,"风雨哈佛路",2003,371],[2357707,"名侦探柯南：迷宫的十字路口",2003,372],[1291572,"指环王2：双塔奇兵",2002,373],[1296736,"钢琴家",2002,374],[1296996,"哈利·波特与密室",2002,375],[1306612,"蜘蛛侠",2002,376],[1307914,"无间道",2002,377],[1463872,"星之声",2002,378],[2286642,"名侦探柯南：贝克街的亡灵",2002,379],[1291561,"千与千寻",2001,380],[1291571,"指环王1：护戒使者",2001,381],[1291579,"怪兽电力公司",2001,382],[1295038,"哈利·波特与魔法石",2001,383],[1297747,"少林足球",2001,384],[1302476,"麦兜故事",2001,385],[2357703,"名侦探柯南：通向天国的倒计时",2001,386],[1291557,"花样年华",2000,387],[1291858,"鬼子来了",2000,388],[1295250,"X战警",2000,389],[2357701,"名侦探柯南：瞳孔中的暗杀者",2000,390],[1291574,"玩具总动员2",1999,391],[1291843,"黑客帝国",1999,392],[1299643,"宝莲灯",1999,393],[1316511,"我的1919",1999,394],[2279152,"名侦探柯南：世纪末的魔术师",1999,395],[1292001,"海上钢琴师",1998,396],[1292064,"楚门的世界",1998,397],[1292849,"拯救大兵瑞恩",1998,398],[1294693,"荆轲刺秦王",1998,399],[1292722,"泰坦尼克号",1997,400],[1439579,"名侦探柯南：计时引爆摩天楼",1997,401],[1305164,"甜蜜蜜",1996,402],[1306154,"罗密欧与朱丽叶",1996,403],[1473074,"古惑仔2之猛龙过江",1996,404],[1292213,"大话西游之大圣娶亲",1995,405],[1299398,"大话西游之月光宝盒",1995,406],[1292052,"肖申克的救赎",1994,407],[1292506,"赌神2",1994,408],[1301753,"狮子王",1994,409],[1291546,"霸王别姬",1993,410],[1295124,"辛德勒的名单",1993,411],[1303394,"青蛇",1993,412],[1306249,"唐伯虎点秋香",1993,413],[2132220,"三毛从军记",1992,414],[1292230,"刺杀肯尼迪",1991,415],[1302090,"逃学威龙",1991,416],[1292370,"剪刀手爱德华",1990,417],[1294240,"教父3",1990,418],[1300883,"赌神",1989,419],[3147497,"开国大典",1989,420],[1291560,"龙猫",1988,421],[1293172,"末代皇帝",1987,422],[1297447,"倩女幽魂",1987,423],[1296109,"变形金刚大电影",1986,424],[1780256,"金猴降妖",1985,425],[1422283,"高山下的花环",1984,426],[1299578,"火烧圆明园",1983,427],[1303883,"包氏父子",1983,428],[1428581,"天书奇谭",1983,429],[1292225,"闪灵",1980,430],[1307315,"哪吒闹海",1979,431],[1299131,"教父2",1974,432],[1291841,"教父",1972,433],[1292226,"2001太空漫游",1968,434],[1306873,"石中剑",1963,435],[1418019,"大闹天宫",1961,436],[1304374,"百万英镑",1954,437],[1297756,"白雪公主和七个小矮人",1937,438],[4860078,"无间道(正序版)",0,439]],[[35517044,"低智商犯罪",2026,444],[36675848,"问心2",2026,445],[37471474,"星辰变 第七季",2026,446],[35441802,"人浮于爱",2025,447],[35651341,"长安的荔枝",2025,448],[36067147,"陷入我们的热恋",2025,449],[36406476,"画江湖之不良人7",2025,450],[36449461,"棋士",2025,451],[36467256,"灵笼 第二季",2025,452],[36515026,"星辰变  第六季",2025,453],[36516431,"沉默的荣耀",2025,454],[36721436,"扫毒风暴",2025,455],[37216321,"2024腾讯视频星光大赏",2025,456],[37415041,"斗破苍穹 年番4",2025,457],[34880015,"茶啊二中 第五季",2024,458],[35209732,"城中之城",2024,459],[35496807,"山花烂漫时",2024,460],[35587664,"江河日上",2024,461],[35626867,"唐人街探案2",2024,462],[35665988,"玫瑰的故事",2024,463],[35669844,"英雄联盟：双城之战 第二季",2024,464],[36085524,"影后",2024,465],[36597131,"沧元图2",2024,466],[36895532,"沧元图 东宁府番外篇",2024,467],[36985220,"吞噬星空 第5季",2024,468],[26647087,"三体",2023,469],[34874646,"繁花",2023,470],[35244032,"洛基 第二季",2023,471],[35465232,"狂飙",2023,472],[35517453,"大主宰 年番1",2023,473],[35567787,"斗罗大陆Ⅱ绝世唐门 年番1",2023,474],[35639782,"遮天 年番1",2023,475],[35662223,"去有风的地方",2023,476],[35671177,"回响",2023,477],[35801116,"画江湖之不良人6",2023,478],[36117912,"沧元图",2023,479],[36886931,"斗破苍穹 年番2",2023,480],[27190093,"指环王：力量之戒 第一季",2022,481],[35161592,"风吹半夏",2022,482],[35170003,"龙族 第一季",2022,483],[35196753,"点燃我，温暖你",2022,484],[35465009,"卿卿日常",2022,485],[35524406,"画江湖之不良人5",2022,486],[35560094,"斗破苍穹 年番1",2022,487],[35638264,"斗破苍穹 特别篇4",2022,488],[35713091,"星辰变 第四季",2022,489],[35737858,"麓山之歌",2022,490],[35755307,"神印王座",2022,491],[35805140,"功夫熊猫：神龙骑士 第一季",2022,492],[36053748,"星辰变 第五季",2022,493],[36205705,"吞噬星空 第3季",2022,494],[30228394,"觉醒年代",2021,495],[30313969,"斗罗大陆",2021,496],[30331432,"洛基 第一季",2021,497],[30331433,"旺达幻视",2021,498],[33433415,"魁拔之殊途",2021,499],[34851198,"斗破苍穹 第四季",2021,500],[34862797,"列奥纳多",2021,501],[34867871,"英雄联盟：双城之战 第一季",2021,502],[34896010,"画江湖之不良人4",2021,503],[34966169,"性爱自修室 第三季",2021,504],[35169998,"星辰变 第三季",2021,505],[35209733,"理想照耀中国",2021,506],[35312003,"完美世界 第一季",2021,507],[35558676,"斗破苍穹 特别篇3",2021,508],[35674156,"吞噬星空 第2季",2021,509],[25931446,"爱情公寓5",2020,510],[26915522,"三生三世枕上书",2020,511],[27068534,"风声",2020,512],[30354606,"唐人街探案",2020,513],[30423905,"大江大河2",2020,514],[30460598,"变形金刚：赛博坦之战 第一季",2020,515],[34861173,"向往的生活 第四季",2020,516],[35033065,"星辰变 第二季",2020,517],[35075960,"国家宝藏 第三季",2020,518],[35170001,"吞噬星空 第1季",2020,519],[35199045,"我的小马驹：小马日常 第一季",2020,520],[26794191,"亲爱的，热爱的",2019,521],[26811775,"暗恋橘生淮南",2019,522],[26849758,"长安十二时辰",2019,523],[27094895,"大明风华",2019,524],[27121260,"灵笼 第一季",2019,525],[30222889,"斗破苍穹 特别篇2",2019,526],[30464614,"精英律师",2019,527],[33413635,"我的小马驹：友谊大魔法 第九季",2019,528],[33413766,"斗破苍穹 第三季",2019,529],[34839342,"灵笼：研发记录",2019,530],[34927904,"斗罗大陆1 第三季",2019,531],[26756260,"武动乾坤",2018,532],[26797690,"大江大河",2018,533],[26882446,"斗破苍穹",2018,534],[26928226,"知否知否应是绿肥红瘦",2018,535],[27013587,"斗破苍穹 第二季",2018,536],[27040807,"斗罗大陆1 第一季",2018,537],[27191348,"画江湖之不良人3",2018,538],[27624689,"最强大脑之燃烧吧大脑 第一季",2018,539],[30183609,"我的小马驹：友谊大魔法 第八季",2018,540],[30337864,"星辰变 第一季",2018,541],[25752323,"风筝",2017,542],[25929766,"果宝特攻4",2017,543],[26665065,"琅琊榜之风起长林",2017,544],[26685864,"鸡毛飞上天",2017,545],[26727273,"人民的名义",2017,546],[26818263,"朗读者 第一季",2017,547],[26830085,"奔跑吧 第一季",2017,548],[26884429,"斗破苍穹 第一季",2017,549],[26915713,"我的小马驹：友谊大魔法 第七季",2017,550],[26933239,"高能少年团 第一季",2017,551],[26950044,"最强大脑 第四季",2017,552],[27160637,"斗破苍穹 特别篇1",2017,553],[27186619,"国家宝藏 第一季",2017,554],[26184588,"天行九歌",2016,555],[26339515,"最强大脑 第三季",2016,556],[26427831,"微微一笑很倾城",2016,557],[26746656,"我的小马驹：友谊大魔法 第六季",2016,558],[26803819,"爱情公寓番外篇：开心原力",2016,559],[26803835,"画江湖之不良人2",2016,560],[26818955,"熊出没之秋日团团转",2016,561],[25754848,"琅琊榜",2015,562],[25812420,"花千骨",2015,563],[25840401,"虎妈猫爸",2015,564],[25851665,"平凡的世界",2015,565],[25876705,"隋唐英雄之薛刚反唐",2015,566],[25984531,"爸爸去哪儿 第三季",2015,567],[25986654,"少帅",2015,568],[25994712,"伪装者",2015,569],[26261199,"最强大脑 第二季",2015,570],[26331162,"我的小马驹：友谊大魔法 第五季",2015,571],[26392438,"快乐酷宝2",2015,572],[26550173,"熊出没之冬日乐翻天",2015,573],[26609475,"全员加速中 第一季",2015,574],[10793510,"爱情公寓4",2014,575],[19965220,"父母爱情",2014,576],[20258941,"战长沙",2014,577],[25787994,"屌丝男士 第三季",2014,578],[25806500,"最强大脑 第一季",2014,579],[25826679,"爸爸去哪儿 第二季",2014,580],[25857295,"果宝特攻3",2014,581],[25884755,"空山鸟语",2014,582],[25928032,"魁拔妖侠传",2014,583],[25943173,"画江湖之不良人",2014,584],[4858790,"大秦帝国之纵横",2013,585],[7062604,"隋唐演义",2013,586],[24860346,"变形金刚：领袖之证 第三季",2013,587],[25722384,"武战道",2013,588],[25778369,"我的小马驹：友谊大魔法 第四季",2013,589],[25938006,"电击小子 第三部",2013,590],[26588854,"摩尔庄园 第三季",2013,591],[6312211,"爱情公寓3",2012,592],[10573506,"赛尔号",2012,593],[10573507,"果宝特攻2",2012,594],[10727045,"变形金刚：领袖之证 第二季",2012,595],[10777701,"钢铁飞龙",2012,596],[11598913,"铁甲威虫之骑刃王",2012,597],[21349384,"我的小马驹：友谊大魔法 第三季",2012,598],[24294851,"快乐酷宝",2012,599],[4707205,"爱情公寓2",2011,600],[5416070,"命运之夜前传 第一季",2011,601],[5993188,"黑狐",2011,602],[6126501,"超兽武装之仁者无敌",2011,603],[6724972,"我的小马驹：友谊大魔法 第二季",2011,604],[6968135,"摩尔庄园 第一季",2011,605],[7051370,"宇宙星神",2011,606],[10477598,"罗小黑战记",2011,607],[10728463,"超兽武装之勇者无惧",2011,608],[26087750,"魁拔",2011,609],[4246437,"秦时明月之诸子百家",2010,610],[4840353,"果宝特攻",2010,611],[4917908,"雪豹",2010,612],[5151730,"变形金刚：领袖之证 第一季",2010,613],[20391434,"我的小马驹：友谊大魔法 第一季",2010,614],[2997325,"我的团长我的团",2009,615],[3114220,"大秦帝国之裂变",2009,616],[3227335,"仙剑奇侠传三",2009,617],[3609075,"蜗居",2009,618],[3783963,"三国演义",2009,619],[3926132,"爱情公寓",2009,620],[4016559,"猪猪侠第四部：百变猪猪侠",2009,621],[4073919,"张艺谋的2008",2009,622],[4328475,"电击小子",2009,623],[25907638,"电击小子 第二季",2009,624],[3027099,"李小龙传奇",2008,625],[3314870,"潜伏",2008,626],[4117005,"洛洛历险记",2008,627],[4848106,"猪猪侠第三部：勇闯未来之城",2008,628],[2137616,"变形金刚08动画版 第一季",2007,629],[2148367,"恰同学少年",2007,630],[2210001,"大明王朝1566",2007,631],[3069154,"荣归",2007,632],[3542098,"哈皮父子",2007,633],[35050600,"果冻三剑客",2007,634],[2154096,"士兵突击",2006,635],[3882715,"武林外传",2006,636],[4848102,"猪猪侠第一部：魔幻环保",2006,637],[2160565,"家有儿女",2005,638],[2210031,"仙剑奇侠传",2005,639],[2411184,"汉武大帝",2005,640],[5318129,"家有儿女2",2005,641],[3042355,"小兵张嘎",2004,642],[2364060,"隋唐英雄传",2003,643],[1830590,"康熙王朝",2001,644],[25975293,"百家讲坛",2001,645],[3904560,"水浒传",1998,646],[3713659,"铁甲小宝",1997,647],[30465579,"变形金刚：超能勇士 第二季",1997,648],[1463371,"名侦探柯南",1996,649],[2264567,"迪迦奥特曼",1996,650],[1863947,"神雕侠侣",1995,651],[1830528,"三国演义",1994,652],[2153527,"新白娘子传奇",1992,653],[36742938,"金色的鱼钩",1991,654],[1864810,"红楼梦",1987,655],[6879306,"变形金刚 第四季",1987,656],[2156663,"西游记",1986,657],[10831562,"变形金刚 第三季",1986,658],[1440937,"变形金刚 第一季",1984,659],[3577107,"喜羊羊与灰太狼之羊羊运动会",0,660],[4848104,"猪猪侠第二部：武侠2008",0,661]]]</script>
+<script>const $ = s => document.querySelector(s)
+const $$ = s => [...document.querySelectorAll(s)]
+const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[\s：:/·，。]/g,'')
+const matches = (text,q) => q.trim().split(/\s+/).every(w=>normalize(text).includes(normalize(w)))
+const dataCache = new Map()
+function loadData(file) {
+ const embedded=document.getElementById('data-'+file)
+ if(embedded&&!dataCache.has(file)) dataCache.set(file,Promise.resolve(JSON.parse(embedded.textContent)))
+ if(!dataCache.has(file)) dataCache.set(file,fetch('content/'+file+'.json').then(r=>{
+   if(!r.ok) throw new Error(file)
+   return r.json()
+ }).catch(err=>{dataCache.delete(file);throw err}))
+ return dataCache.get(file)
+}
+function updateQuery(values,hash) {
+ const url=new URL(location.href)
+ for(const [k,v] of Object.entries(values)){
+   if(v)url.searchParams.set(k,v)
+   else url.searchParams.delete(k)
+ }
+ if(hash!==undefined)url.hash=hash
+ history.replaceState(null,'',url)
+}
+// The masthead sticks to the viewport. Target the document origin instead.
+$('.back').addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+ event.preventDefault()
+ document.body.focus({preventScroll:true})
+ window.scrollTo({top:0,left:0,behavior:'instant'})
+ if(location.hash)updateQuery({},'')
+})
+// Prefetch only a small, self-contained document on an unmetered, fast connection.
+if(document.body.classList.contains('index')&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
+ const hints=new Set()
+ function warm(){
+  if(hints.has('blog'))return
+  const hint=document.createElement('link')
+  hint.rel='prefetch';hint.as='document';hint.href='blog.html'
+  document.head.append(hint);hints.add('blog')
+ }
+ $$('a[href="blog.html"]').forEach(a=>['pointerenter','focus','touchstart'].forEach(type=>a.addEventListener(type,warm,{once:true,passive:true})))
+ if(document.visibilityState==='visible') (window.requestIdleCallback||window.setTimeout)(warm)
+}
+function downloadError(target) {
+ target.textContent='暂时无法载入，请刷新重试。'
+}
+function theme(night) {
+ document.documentElement.dataset.theme=night?'night':'day'
+ document.querySelector('meta[name=theme-color]').content=night?'#0b1523':'#f6f6ef'
+ $('.theme').setAttribute('aria-label',night?'切换到日间模式':'切换到夜间模式')
+ if($('.panorama')){
+   const img=$('.panorama img'),source=$('.panorama source')
+   source.srcset=night?'public/skyline.webp':'assets/rooftop-sm.webp'
+   img.src=night?'public/skyline.webp':'assets/rooftop.webp'
+   img.alt=night?'城市夜景插画':'江边天台上，戴眼镜的青年和橘猫坐在电脑旁'
+   $('.scene-switch span').textContent=night?'切换日景':'切换夜景'
+   $('.scene-switch').setAttribute('aria-label',night?'切换日景':'切换夜景')
+ }
+}
+function toggleTheme(){
+ const night=document.documentElement.dataset.theme!=='night'
+ theme(night)
+ try{localStorage.setItem('sihan.theme',night?'night':'day')}catch{}
+}
+theme(document.documentElement.dataset.theme==='night')
+$$('.scene-switch,.theme').forEach(b=>b.onclick=toggleTheme)
+window.addEventListener('pageshow',e=>{
+ if(e.persisted){try{theme(localStorage.getItem('sihan.theme')==='night')}catch{}}
+})
+$$('dialog').forEach(d=>{
+ d.querySelector('.close').onclick=()=>d.close()
+ d.addEventListener('click',e=>{
+  if(e.target!==d)return
+  const r=d.getBoundingClientRect()
+  if(e.x<r.left||e.x>r.right||e.y<r.top||e.y>r.bottom)d.close()
+ })
+})
+
+// Only load the cross-site index on demand. No search terms leave this page.
+const commands=[
+ ['主页','李思涵 · Sihan Li','./','home'],
+ ['博客','技术博客','blog.html','blog'],
+ ['项目','项目与竞赛','projects.html','projects'],
+ ['实验','手写数字实验室 · CNN','digits.html','digits'],
+ ['实验','LoRA 低秩微调与遗忘','adapt.html','lora'],
+ ['电影','电影放映室','movies.html','movies'],
+ ['游戏','游戏墙','games.html','games'],
+ ['关于','关于我','./#about','about']
+]
+const terminal=$('#terminal'),cmd=$('#command'),hits=$('#hits')
+let selectedHit=0,epoch=0
+function show(rows){
+ hits.replaceChildren()
+ rows.forEach(([kind,title,url],i)=>{
+  const a=document.createElement('a')
+  a.href=url
+  a.innerHTML='<small></small><span></span>↗'
+  a.firstChild.textContent=kind
+  a.children[1].textContent=title
+  if(a.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer'}
+  a.onclick=()=>terminal.close()
+  if(i===0)a.className='active'
+  hits.append(a)
+ })
+ selectedHit=0
+ hits.scrollTop=0
+ $('#cmd-status').textContent=rows.length?'':'没有匹配的结果，试试 RAG、泰坦或沙丘。'
+}
+async function find(){
+ const id=++epoch
+ const raw=cmd.value.trim(),q=raw.toLowerCase()
+ if(!q){show(commands);return}
+ const route=commands.find(r=>q.startsWith(r[3]+' '))
+ if(route&&['movies','games','blog'].includes(route[3])){
+  const arg=raw.slice(route[3].length+1)
+  show([[route[0],'搜索 '+arg,route[2]+'?q='+encodeURIComponent(arg)]])
+  return
+ }
+ const direct=commands.filter(r=>matches(r.join(' '),q))
+ show(direct)
+ $('#cmd-status').textContent='正在搜索…'
+ const groups=await Promise.allSettled(['projects','articles','games','cinema','portfolio'].map(loadData))
+ if(id!==epoch)return
+ const [work,posts,games,cinema,portfolio]=groups.map(r=>r.value||[])
+ const more=[]
+ function add(kind,name,href,terms=''){
+   if(!matches(name+' '+terms,q))return
+   more.push([kind,name,href,normalize(name)===normalize(q)?0:normalize(name).includes(normalize(q))?1:2])
+ }
+ work.forEach(p=>add('项目',p.title,p.id+'.html',p.short+p.tags.join(' ')+p.intro))
+ portfolio.forEach(p=>add(p.kind,p.title,'projects.html#'+p.id,[p.subject,p.type,p.summary,...p.notes].join(' ')))
+ posts.forEach(a=>add('文章',a.headline,a.local?a.id+'.html':'https://sihanli.blog.csdn.net/article/details/'+a.id,a.title+' '+a.series+' '+a.tag+' '+a.intro))
+ games.forEach(g=>add('游戏',g.title,'games.html?q='+encodeURIComponent(g.title)+'#collection',g.category))
+ cinema.forEach((rows,k)=>rows.forEach(([uid,title,y])=>add(k?'剧集':'电影',title+(y?' · '+y:''),'movies.html?q='+encodeURIComponent(title)+'&type='+(k?'tv':'movie')+'#collection')))
+ show([...direct,...more.sort((a,b)=>a[3]-b[3])].slice(0,36))
+ if(groups.some(g=>g.status==='rejected'))$('#cmd-status').textContent='部分目录暂未载入。'
+}
+cmd.oninput=find
+cmd.onkeydown=e=>{
+ if(e.isComposing)return
+ if(e.key==='Enter'){
+  e.preventDefault()
+  if(cmd.value.trim()==='exit')terminal.close()
+  else hits.children[selectedHit]?.click()
+ }else if(['ArrowUp','ArrowDown'].includes(e.key)&&hits.children.length){
+  e.preventDefault()
+  hits.children[selectedHit].classList.remove('active')
+  selectedHit=(selectedHit+(e.key==='ArrowUp'?-1:1)+hits.children.length)%hits.children.length
+  const a=hits.children[selectedHit]
+  a.classList.add('active')
+  a.scrollIntoView({block:'nearest'})
+  $('#cmd-status').textContent=a.children[1].textContent
+ }
+}
+function openSearch(){
+ if($('dialog[open]'))return
+ terminal.showModal();cmd.value='';find();cmd.focus()
+}
+$('#openTerminal').onclick=openSearch
+if($('#find'))$('#find').onclick=openSearch
+$('.search-key kbd').textContent=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'
+$('#openTerminal').setAttribute('aria-label','搜索 '+$('.search-key kbd').textContent+' · 全站搜索和命令')
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||$('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
+ if((e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))||(!e.altKey&&!e.ctrlKey&&!e.metaKey&&(e.key==='/'||e.key==='\u0060'))){
+  e.preventDefault();openSearch()
+ }
+})
+</script>
+<script>// Observe each card's actual bounds, never the 4x3 sheet outside its clipping area.
+const sheets=(()=>{
+ const requests=new Map(),waiting=new Set(),failed=new Set()
+ const warning=$('.image-warning'),hero=$('.full-art'),small=$('.soft-art')
+ let active=0,revision=0
+ function notice(){
+  for(const node of failed)if(node!==hero&&(!node.isConnected||node.closest('[hidden]')))failed.delete(node)
+  warning.hidden=failed.size===0
+ }
+ function file(url){
+  if(!requests.has(url)){
+   const pending=new Promise((resolve,reject)=>{
+    const img=new Image()
+    img.decoding='async'
+    img.onload=()=>resolve(url)
+    img.onerror=()=>{requests.delete(url);reject(Error(url))}
+    img.src=url
+   })
+   requests.set(url,pending)
+  }
+  return requests.get(url)
+ }
+ function visible(node){
+  if(!node.isConnected||node.closest('[hidden]'))return false
+  const box=node.getBoundingClientRect()
+  return box.height&&box.top<innerHeight+255&&box.bottom>=-255
+ }
+ async function fill(node){
+  const {pack,back}=node.dataset
+  const url='thumbs/'+pack+'.jpg'
+  const suffix=revision?'?retry='+revision:''
+  try{
+   let src
+   try{src=await file(url+suffix)}
+   catch{
+    src=await file(back+suffix)
+    if(pack.startsWith('game-'))node.classList.add('single')
+   }
+   node.style.setProperty('--full','url("'+src+'")')
+   node.classList.add('loaded')
+   failed.delete(node)
+  }catch{if(node.isConnected)failed.add(node)}
+  finally{delete node.dataset.busy;active--;notice();pump()}
+ }
+ function pump(){
+  for(const node of waiting){
+   if(active>=5)return
+   waiting.delete(node)
+   if(!visible(node)||node.dataset.busy||node.classList.contains('loaded'))continue
+   active++;node.dataset.busy='1'
+   fill(node)
+  }
+ }
+ const watch='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   if(isIntersecting)waiting.add(target)
+   else waiting.delete(target)
+  }
+  pump()
+ },{rootMargin:'245px 0px'}):null
+ function scan(){
+  watch?.disconnect();waiting.clear()
+  for(const node of $$('.sheet:not(.loaded)')){
+   if(!node.closest('[hidden]')){
+    if(watch)watch.observe(node)
+    else waiting.add(node)
+   }
+  }
+  if(!watch)pump()
+  notice()
+ }
+ if(!watch)addEventListener('scroll',scan,{passive:true})
+ // Keep the instant inline image visible until a full banner has decoded.
+ function banner(src,back,soft=false){
+  failed.delete(hero);notice()
+  small.hidden=!soft
+  hero.hidden=true
+  hero.dataset.main=src
+  hero.dataset.back=back
+  hero.src=src
+ }
+ hero.onload=()=>{hero.hidden=false;failed.delete(hero);notice()}
+ hero.onerror=()=>{
+  hero.hidden=true
+  if(hero.getAttribute('src')!==hero.dataset.back)hero.src=hero.dataset.back
+  else{failed.add(hero);notice()}
+ }
+ hero.dataset.main=hero.getAttribute('src')
+ if(hero.complete){if(hero.naturalWidth)hero.onload();else hero.onerror()}
+ function retry(){
+  revision++
+  if(failed.has(hero))banner(hero.dataset.main.split('?')[0]+'?retry='+revision,hero.dataset.back,!small.hidden)
+  failed.clear()
+  scan()
+ }
+ $('#retry-art').onclick=retry
+ addEventListener('online',()=>{if(failed.size)retry()})
+ // Boot the static first page even if a later enhancement cannot start.
+ scan()
+ return {scan,banner}
+})()
+</script>
+<script>async function cinema(){
+ const library=await loadData('cinema')
+ const all=library.flat()
+ const tabs=$$('#categories button'),q=$('#search'),era=$('#era'),order=$('#order')
+ const shelf=$('#shelf'),more=$('#nextPage'),lucky=$('#lucky'),local=$('#personal')
+ const params=new URLSearchParams(location.search)
+ let category=Number(location.hash==='#tv'||params.get('type')==='tv'),shown=0,results=[],last=null
+ let saved=new Set(),temporary=false
+ const key='sihan.seen.v1'
+ try{
+   const list=JSON.parse(localStorage.getItem(key)||'[]')
+   saved=new Set(list.filter(n=>typeof n==='string'))
+ }catch{temporary=true}
+ const decades=[...new Set(all.map(row=>Math.floor(row[2]/10)*10))].sort((a,b)=>b-a)
+ decades.forEach(y=>era.add(new Option(y?y+' 年代':'年份未收录',String(y))))
+ era.value=params.get('era')||''
+ if(era.selectedIndex<0)era.selectedIndex=0
+ q.value=params.get('q')||''
+ order.value=params.get('sort')==='old'?'old':'new'
+ function poster([id,title,year,slot]){
+  const art=document.createElement('div')
+  art.className='poster';art.setAttribute('aria-hidden','true')
+  const fallback=document.createElement('span')
+  fallback.textContent=title
+  const n=Math.floor(slot/12)
+  art.classList.add('sheet')
+  art.dataset.pack='film-'+n
+  art.dataset.back='posters/'+n+'.webp'
+  art.style.setProperty('--x',slot%4*100/3+'%')
+  art.style.setProperty('--y',Math.floor(slot%12/4)*50+'%')
+  art.append(fallback)
+  return art
+ }
+ function pinState(btn,title){
+  btn.setAttribute('aria-pressed',saved.has(title))
+  btn.setAttribute('aria-label',title+' · 本地片单')
+  btn.title=saved.has(title)?'从本地片单移除':'加入本地片单'
+ }
+ const link=id=>'https://movie.douban.com/subject/'+id+'/'
+ function append(reuse=false){
+  const end=Math.min(results.length,shown+24)
+  let pos=0
+  for(const item of results.slice(shown,end)){
+   const [id,title,year]=item
+   const card=reuse?shelf.children[pos++]:document.createElement('div')
+   const a=reuse?card.firstElementChild:document.createElement('a'),pin=document.createElement('button')
+   card.className='movie'
+   pin.className='pin';pin.dataset.name=title
+   pin.append($('#open-list svg').cloneNode(true))
+   pinState(pin,title)
+   pin.onclick=()=>toggle(title)
+   if(reuse){card.append(pin);continue}
+   a.href=link(id);a.target='_blank';a.rel='noopener noreferrer';a.title=title+' · 豆瓣详情'
+   const name=document.createElement('b'),info=document.createElement('small')
+   name.textContent=title;info.textContent=(year||'年份未收录')+'　↗'
+   a.append(poster(item),name,info)
+   card.append(a,pin);shelf.append(card)
+  }
+  sheets.scan()
+  shown=end
+  more.hidden=shown>=results.length
+  $('#total').textContent=shown?'已显示 '+shown+' / '+results.length+' 部':'没找到匹配的片名，试试其他筛选条件。'
+ }
+ let initial=true
+ function render(){
+  tabs.forEach((t,i)=>t.setAttribute('aria-pressed',category===i))
+  results=library[category].filter(([,name,year])=>
+    matches(name+' '+(year||''),q.value)&&(!era.value||Number(era.value)===Math.floor(year/10)*10))
+  if(order.value==='old')results.sort((a,b)=>(a[2]||9999)-(b[2]||9999))
+  const reuse=initial&&!category&&!q.value&&!era.value&&order.value==='new'&&shelf.children.length===24
+  initial=false
+  if(!reuse)shelf.replaceChildren()
+  shown=0;append(reuse)
+  $('#reset').hidden=!q.value&&!era.value&&order.value==='new'
+  $('#rewatch').disabled=!results.length
+  const hash=location.hash==='#collection'?'collection':(category?'tv':location.hash?'movie':'')
+  updateQuery({q:q.value,era:era.value,sort:order.value==='old'?'old':'',type:category?'tv':''},hash)
+ }
+ tabs.forEach((t,i)=>t.onclick=()=>{category=i;render()})
+ q.oninput=order.onchange=era.onchange=render
+ $('#reset').onclick=()=>{q.value='';era.value='';order.value='new';render();q.focus()}
+ more.onclick=()=>{const start=shown;append();shelf.children[start]?.firstChild.focus({preventScroll:true})}
+ function refreshList(){
+  $('#savedCount').textContent=saved.size||''
+  $('#mine').replaceChildren()
+  for(const title of saved){
+   const li=document.createElement('li'),b=document.createElement('button')
+   b.textContent='移除';b.setAttribute('aria-label','移除 '+title)
+   b.onclick=()=>{toggle(title);$('#edit textarea').focus()}
+   li.append(title,b);$('#mine').append(li)
+  }
+  $$('.pin,.quick-add button').forEach(btn=>pinState(btn,btn.dataset.name))
+  $('#pick').disabled=$('#copy').disabled=!saved.size
+  $('#notice').textContent=temporary?'当前浏览器无法保存，请在离开前复制片单。':saved.size+' 部已收藏'
+  if(last)$('#savepick').textContent=saved.has(last[1])?'移出本地片单':'加入本地片单'
+ }
+ function save(){
+  try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{temporary=true}
+  refreshList()
+ }
+ function toggle(title){
+  if(!saved.delete(title))saved.add(title)
+  save()
+ }
+ for(const name of ['星际穿越','沙丘','盗梦空间','你的名字。','银翼杀手 2049','千与千寻']){
+  const b=document.createElement('button')
+  b.dataset.name=name;b.textContent=name
+  b.onclick=()=>toggle(name)
+  $('.quick-add').append(b)
+ }
+ $('#open-list').onclick=()=>local.showModal()
+ $('#edit').onsubmit=e=>{
+  e.preventDefault()
+  const t=$('#edit textarea')
+  t.value.split(/[、\n]/).map(s=>s.trim()).filter(Boolean).forEach(n=>saved.add(n))
+  t.value='';save()
+ }
+ $('#copy').onclick=async()=>{
+  const names=[...saved].join('、')
+  try{await navigator.clipboard.writeText(names);$('#notice').textContent='片单已复制。'}catch{prompt('复制片单',names)}
+ }
+ function pick(){
+  let pool=local.open?[...saved].map(title=>all.find(x=>x[1]===title)||[0,title,0]):results
+  if(!pool.length){lucky.close();return}
+  $('#roll').hidden=pool.length<2
+  if(last&&pool.length>1)pool=pool.filter(x=>x[0]?x[0]!==last[0]:x[1]!==last[1])
+  last=pool[Math.floor(Math.random()*pool.length)]
+  const [id,title,year]=last
+  $('#luckyTitle').textContent=title;$('#pick-year').textContent=year||''
+  $('#pick-image').hidden=$('#lucky a').hidden=!id
+  if(id){$('#lucky a').href=link(id);$('#pick-image').replaceChildren(poster(last))}
+  $('#savepick').textContent=saved.has(title)?'移出本地片单':'加入本地片单'
+  if(!lucky.open)lucky.showModal()
+  sheets.scan()
+ }
+ $('#pick').onclick=$('#rewatch').onclick=$('#roll').onclick=pick
+ $('#savepick').onclick=()=>toggle(last[1])
+ render();refreshList()
+ if(q.value||location.hash==='#collection')$('#collection').scrollIntoView()
+}
+cinema().catch(()=>downloadError($('#total')))
+</script>
 </body>
 </html>

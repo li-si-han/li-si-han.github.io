@@ -10,7 +10,8 @@ async function gameWall(){
  const pad=n=>String(n).padStart(2,'0')
  $$('.carousel button').forEach((b,i)=>b.onclick=()=>{
   current=(current+(i?1:-1)+featured.length)%featured.length
-  $('#cover').src=featured[current].featured
+  const item=featured[current]
+  sheets.banner(current?item.featured:'thumbs/arcade.jpg',current?'public/'+item.image+'.jpg':item.featured,!current)
   $('h1').textContent=featured[current].title
   $('#slide').textContent=pad(current+1)+' / '+pad(featured.length)
  })
@@ -21,6 +22,7 @@ async function gameWall(){
     tiles[i].hidden=!show
     return show
    })
+   sheets.scan()
    $('#count').textContent=filtered.length?filtered.length+' / '+games.length+' 款游戏':'没找到游戏，试试其他关键词。'
    $('#reset').hidden=!(group||q.value||genre.value)
    updateQuery({group:group?tabs[group].textContent:'',q:q.value,genre:genre.value})
@@ -29,7 +31,17 @@ async function gameWall(){
   active=(i+filtered.length)%filtered.length
   const g=filtered[active]
   $('#game-title').textContent=g.title
-  $('#game-view img').src='public/'+g.image+'.jpg'
+  const image=$('#game-view img')
+  image.hidden=false
+  image.onerror=()=>{
+   image.hidden=true
+   const fallback=tiles.find(t=>Number(t.dataset.id)===g.image).querySelector('.sheet').cloneNode(true)
+   delete fallback.dataset.busy
+   image.before(fallback)
+   sheets.scan()
+  }
+  modal.querySelector('.sheet')?.remove()
+  image.src='public/'+g.image+'.jpg'
   $('#game-type').textContent=g.category+(g.regular?'　·　常玩':'')
   $('#counter').textContent=active+1+' / '+filtered.length
   $('#prev').disabled=$('#next').disabled=filtered.length===1

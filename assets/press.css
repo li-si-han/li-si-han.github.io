@@ -86,3 +86,31 @@
 }
 @media(max-width:455px){.feature-head h2{font-size:22px}.feature-head a{font-size:12px;gap:3px;padding-bottom:3px}}
 @media(max-width:384px){.frame-mode button{padding-inline:7px}.scene-switch{gap:3px}.hero p{font-size:14px}.feature-head{column-gap:4px}}
+
+/* The two secondary links stay on the first screen alongside engineering and writing. */
+.launch{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:clamp(20px,2vw,31px);width:min(100%,338px)}
+.launch a{display:flex;gap:10px;align-items:center;justify-content:flex-start;padding:10px 16px;min-height:44px;font-weight:610;font-size:15px;border-radius:6px}
+.launch .i-arrow,.launch small{margin-left:auto}
+.launch .off{background:color-mix(in srgb,var(--ink) 5%,var(--bg));color:var(--ink)}
+.launch .off:hover{background:var(--tint);color:var(--brand)}
+.launch small{font:12px var(--mono)}
+.launch .i-arrow{transition:transform .2s}
+.launch a:hover .i-arrow{transform:translateX(3px)}
+@media(min-width:741px) and (max-width:1100px){
+ .poster-stage{min-height:440px}
+ .launch{width:min(36vw,315px)}
+ .launch a{font-size:14px;gap:7px;padding:9px 12px;min-height:43px}
+ .hero p{max-width:38vw;font-size:14px}
+ .hero h1{margin:12px 0 14px}
+}
+@media(max-width:740px){
+ .hero-type{padding:18px 0 22px}
+ .launch{width:min(100%,410px);gap:8px 10px;margin-top:15px}
+ .launch a{font-size:14px;padding:9px 13px;gap:8px}
+ .hero p{line-height:1.65}
+}
+@media(max-width:370px){
+ .launch a{padding-inline:10px}
+ .hero p{font-size:13px}
+ .hero h1{font-size:55px}
+}
