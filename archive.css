@@ -102,3 +102,7 @@ summary{cursor:pointer;color:var(--accent)}
  .cinema small{font-size:10px;letter-spacing:1px}
  .cinema:after{background:linear-gradient(0deg,#100f19,transparent 58%)}
 }
+
+.site-foot{display:flex;flex-wrap:wrap;gap:20px;border-top:1px solid var(--line);padding:30px 0 45px;font-size:14px}
+.site-foot span{margin-right:auto}
+@media(max-width:480px){.bar .back{display:none}.bar nav{gap:clamp(12px,5vw,22px)}.site-foot{gap:12px;font-size:12px}}
