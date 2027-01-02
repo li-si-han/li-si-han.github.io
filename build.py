@@ -12,8 +12,8 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 DOMAIN = "https://li-si-han.github.io/"
-VERSION = "r13"
-FOLIO = "folio3"
+VERSION = "r14"
+FOLIO = "folio4"
 PAGES = {"index":"主页", "blog":"博客", "projects":"项目", "movies":"电影", "games":"游戏"}
 OUT = {}
 
@@ -66,6 +66,45 @@ def banner_image(name):
 
 GAME_ART = 'thumbs/arcade-mobile.avif 1440w, thumbs/arcade.avif 1920w'
 GAME_SIZES = '(max-width:740px) 480px, 1920px'
+
+
+def chapter(key, *, game=None, featured=''):
+    # Keep the same frame, typographic scale and baseline for the four collections.
+    attrs=live=extra=controls=''
+    if key=='games':
+        number,label,title='04','GAMES','游戏墙'
+        attrs=' id="arcade" aria-label="三款精选游戏" aria-roledescription="轮播"'
+        live=' aria-live="polite" aria-atomic="true"'
+        extra=' hero-detail'
+        controls=template('slider',featured=featured)
+        year=game.get('featuredYear',game['year'])
+        caption=f'<span id="featured-name">{esc(game["title"])}</span> · <time id="feature-year" datetime="{year}">{year}</time>'
+        link=f'href="public/{game["image"]}.jpg" aria-haspopup="dialog"'
+        art=f'''<picture class="chapter-art">
+ <source type="image/avif" srcset="{GAME_ART}" sizes="{GAME_SIZES}">
+ <img id="cover" class="hero-art full-art" src="thumbs/arcade.jpg" data-back="{game["featured"]}" fetchpriority="high" alt="">
+</picture>'''
+    else:
+        if key=='movies':
+            number,label,title='03','CINEMA','电影放映室'
+            caption,url='肖申克的救赎 · 1994','https://movie.douban.com/subject/1292052/'
+            attrs=' id="screen"'
+            art=f'''<picture class="chapter-art">
+ <source type="image/avif" srcset="{banner_image('thumbs/cinema')}">
+ <img class="hero-art full-art" src="thumbs/cinema.jpg" data-back="posters/shawshank.jpg" alt="《肖申克的救赎》雨中的安迪" fetchpriority="high">
+</picture>'''
+        else:
+            if key=='projects':
+                number,label,title,scene='02','PROJECTS','项目与竞赛','firefly'
+                caption,url='GitHub 主页','https://github.com/li-si-han'
+            else:
+                number,label,title,scene='01','BLOG','技术博客','yoimiya'
+                caption,url='<span class="handle">小李同学_LSH · </span>CSDN 主页','https://blog.csdn.net/qq_73472828'
+            art=masthead(scene,banner_image('covers/banners/'+scene))
+        link=f'href="{url}" target="_blank" rel="noopener noreferrer"'
+    return template('chapter',element='section' if key=='games' else 'header',number=number,
+                    label=label,title=title,art=art,caption=caption,
+                    link=link,attrs=attrs,live=live,extra=extra,controls=controls)
 
 
 def preload(key):
@@ -124,6 +163,8 @@ def page(key, title, description, body, *, active=None, script="", image="assets
             head+=f'<script type="module" src="lab/pad.mjs?v={VERSION}"></script>'
     if key=='index':
         head+=f'<link rel="stylesheet" href="assets/press.css?v={VERSION}"><script defer src="assets/press.js?v={VERSION}"></script>'
+    if key in ('blog','projects','movies','games'):
+        head+='<style>'+read('assets/chapters.css')+'</style>'
     html = template("base",title=esc(title),description=esc(description),page=key,nav=''.join(nav),
                     canonical=DOMAIN+('' if key=='index' else key+'.html'),body=body,image=image,inline=inline,
                     version=VERSION,index_key=INDEX_KEY,css="archive.css" if key in ('movies','games') else 'writing.css',script=head)
@@ -288,7 +329,7 @@ def workpages():
     sources=credits('firefly',[entry['id'] for entry in PORTFOLIO],
         '档案和论文配图用于说明研究场景。夜景上的条纹为模拟叠加，敦煌风格纹样使用 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a> 素材。')
     page('projects','项目与竞赛 · 李思涵','光通信、计算机视觉、智能问答与机器人的项目档案，会议论文、发明专利及在线模型实验。',
-         template('projects',accuracy=accuracy,cards=''.join(cases),illustration=masthead('firefly',banner_image('covers/banners/firefly')),credits=sources,**items),
+         template('projects',accuracy=accuracy,cards=''.join(cases),chapter=chapter('projects'),credits=sources,**items),
          script='assets/projects.js',image='covers/banners/firefly.webp')
     highlights=[]
     for entry in PORTFOLIO[:2]:
@@ -320,12 +361,12 @@ def blog():
     story=template('forgetting',headline=local['headline'],date=local['date'],rows=rows,nines=end['nines'],right=end['correct'])
     page('forgetting',local['headline']+' · 李思涵',local['intro'],story,active='blog')
     tabs=[('全部文章',len(POSTS))]+[(t['name'],len(t['steps'])) for t in PATHS]
-    topics=''.join(f'<a href="blog.html{"?topic="+esc(k) if i else ""}" data-topic="{esc(k) if i else ""}">{esc(k)} <span>{v}</span></a>' for i,(k,v) in enumerate(tabs))
+    topics=''.join(f'<a href="blog.html{"?topic="+esc(k) if i else ""}" data-topic="{esc(k) if i else ""}">{esc(k)} <small>{v}</small></a>' for i,(k,v) in enumerate(tabs))
     entries='\n'.join(article(p['cover']) for p in sorted(POSTS,key=lambda p:p['date'],reverse=True))
     sources=credits('yoimiya',[a['photo'] for a in POSTS if 'photo' in a],
         '手写数字来自站内 MNIST 实验，曲线来自两次微调的训练记录。代码与图解按各篇主题编排。')
     page('blog','技术博客 · 李思涵','按主题阅读 Agent 与 RAG、深度学习、Python、工程实践系列，直达小李同学_LSH 的 CSDN 原文。',
-         template('blog',articles=entries,topics=topics,count=len(POSTS),illustration=masthead('yoimiya',banner_image('covers/banners/yoimiya')),
+         template('blog',articles=entries,topics=topics,count=len(POSTS),chapter=chapter('blog'),
                   credits=sources,samples=proof_sheet(),chart=embedded('covers/adapter.svg','image/svg+xml'),
                   headline=esc(local['headline']),tag=local['tag'],intro=esc(local['intro'])),script='writing.js',image='covers/banners/yoimiya.webp')
 
@@ -374,12 +415,8 @@ def game_page():
     choices=''.join(f'''<button class="featured-choice" aria-pressed="{'true' if i==0 else 'false'}" aria-label="精选游戏 {i+1}，{esc(g["title"])}">{sheet("game",g["image"],g["title"])}</button>''' for i,g in enumerate(features))
     # Do not immediately repeat all the covers in the two rows above.
     ordered=sorted(GAMES,key=lambda g:bool(g.get('regular') or g.get('featured')))
-    heading=esc(first['title'])
-    if first.get('best') and heading.endswith('2'):
-        heading=heading[:-1]+'<em>2</em>'
     page('games','游戏墙 · 李思涵','从泰坦陨落 2 到童年页游，按发行年份、类型和玩法浏览游戏收藏，看看常玩的六款。',
-         template('games',game_img=first['featured'],edition=first['en'],year=first.get('featuredYear',first['year']),note=esc(first['note']),game_name=heading,
-                  banner=GAME_ART,sizes=GAME_SIZES,featured=choices,genres=genres,n_regular=len(regular),
+         template('games',chapter=chapter('games',game=first,featured=choices),genres=genres,n_regular=len(regular),
                   n_best=len(features),n_classics=groups.count('童年'),regulars=''.join(card(g,True) for g in regular),
                   all_games='\n'.join(map(card,ordered)),**COUNTS),script='assets/games.js',image=first['featured'])
 
@@ -388,7 +425,7 @@ def archives():
     game_page()
     first=''.join(f'''<div class="movie"><a href="https://movie.douban.com/subject/{uid}/" target="_blank" rel="noopener noreferrer" title="{esc(t)} · 豆瓣详情">{sheet("film",k,t)}<b>{esc(t)}</b><small>{y or "年份未收录"}　↗</small></a></div>''' for uid,t,y,k in MOVIES[:24])
     page('movies','电影放映室 · 李思涵','按片名与年代浏览电影和剧集，随机重温或收藏到浏览器的本地片单。',
-         template('movies',first=first,banner=banner_image('thumbs/cinema'),**COUNTS),script='catalog.js',image='posters/shawshank.jpg')
+         template('movies',first=first,chapter=chapter('movies'),**COUNTS),script='catalog.js',image='posters/shawshank.jpg')
 
 
 def check_data():

@@ -124,3 +124,22 @@
  #writing .pick img{width:30%}
 }
 @media(max-width:440px){#writing .pick img{width:28%}#writing .pick b{text-wrap:balance}#writing .pick small{font-size:12px}}
+
+/* Align the corresponding rows even when an article title wraps. */
+.index .overline{gap:10px;font-weight:650;letter-spacing:.13em}
+.index .overline:before{width:24px;height:2px}
+.highlights img.diagram,#writing .pick img{width:32%;height:auto;aspect-ratio:1.9;border-radius:7px;object-fit:cover}
+@media(min-width:851px){
+ .highlights,.about{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%}
+ .highlights{grid-template-rows:auto auto repeat(3,auto);row-gap:0}
+ .highlights>section{display:grid;grid-row:span 5;grid-template-rows:subgrid;min-width:0}
+ .highlights .mini-work,.highlights .pick{height:100%;align-self:stretch}
+ .highlights .mini-work h3,.highlights .pick b{font-size:clamp(17px,1.33vw,21px);line-height:1.46}
+}
+@media(max-width:850px){
+ .highlights img.diagram,#writing .pick img{width:clamp(78px,28%,155px)}
+ .highlights .pick b,.highlights .mini-work h3{font-size:16px;line-height:1.5}
+ .highlights .pick small,.highlights .mini-work small{font-size:12px}
+ .highlights .pick .ico,.highlights .mini-work .ico{width:16px;height:16px}
+}
+@media(max-width:385px){.highlights .pick .ico{display:none}}

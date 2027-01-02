@@ -28,18 +28,10 @@ async function gameWall(){
   if(index===current)return
   current=index
   const g=picks[index]
-  const title=$('.feature-text h1')
-  title.textContent=g.title
-  if(g.best&&g.title.endsWith('2')){
-   title.textContent=g.title.slice(0,-1)
-   const n=document.createElement('em');n.textContent='2';title.append(n)
-  }
   $('#arcade').dataset.slide=index
-  $('#honor').textContent=g.best?'个人最佳':g.regular?'常玩神作':'个人精选'
-  $('#edition').textContent=g.en
+  $('#featured-name').textContent=g.title
   const year=$('#feature-year')
   year.dateTime=year.textContent=String(g.featuredYear||g.year)
-  $('#feature-note').textContent=g.note
   $('.hero-detail').href=permalink(g)
   choices.forEach((b,j)=>b.setAttribute('aria-pressed',index===j))
   if(index)sheets.banner(g.featured,'public/'+g.image+'.jpg')

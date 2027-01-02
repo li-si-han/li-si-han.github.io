@@ -1,20 +1,17 @@
+{{chapter}}
 <div class="wrap archive">
- <section class="banner" id="screen">
-  <picture>
-   <source type="image/avif" srcset="{{banner}}">
-   <img class="hero-art full-art" src="thumbs/cinema.jpg" data-back="posters/shawshank.jpg" alt="《肖申克的救赎》雨中的安迪" fetchpriority="high">
-  </picture>
-  <div class="bill">
-   <span class="eyebrow">CINEMA</span>
-   <h1>电影放映室</h1>
-   <a class="source" href="https://movie.douban.com/subject/1292052/" target="_blank" rel="noopener">肖申克的救赎 · 1994 {{out}}</a>
-   <button class="glass interactive" id="rewatch">{{shuffle}} 随机重温</button>
+ <section id="collection" aria-label="看过的影视">
+  <div class="section-strip interactive">
+   <div class="section-tabs" id="categories" role="group" aria-label="影视分类">
+    <button aria-pressed="true">电影 <small>{{movies}}</small></button>
+    <button aria-pressed="false">电视剧 <small>{{shows}}</small></button>
+   </div>
+   <div class="film-actions">
+    <button id="rewatch" aria-label="随机重温" title="随机重温">{{shuffle}}<span>随机<i>重温</i></span></button>
+    <button id="open-list" aria-label="本地片单" title="本地片单">{{bookmark}}<span><i>本地</i>片单</span><b id="savedCount"></b></button>
+   </div>
   </div>
- </section>
- <section id="collection">
-  <div class="archive-head"><h2>看过的影视</h2><button class="outline interactive" id="open-list">{{bookmark}} 本地片单 <span id="savedCount"></span></button></div>
   <div class="toolbar interactive">
-   <div class="switches" id="categories"><button aria-pressed="true">电影 <span>{{movies}}</span></button><button aria-pressed="false">电视剧 <span>{{shows}}</span></button></div>
    <label class="field">{{search}}<input type="search" id="search" placeholder="搜索片名或年份" aria-label="搜索片名或年份"></label>
    <select id="era" aria-label="年代"><option value="">全部年代</option></select>
    <select id="order" aria-label="按年份排序"><option value="new">从新到旧</option><option value="old">从旧到新</option></select>

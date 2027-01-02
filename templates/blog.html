@@ -1,18 +1,7 @@
-<header class="photo-head">
- {{illustration}}
- <div class="wrap">
-  <span class="eyebrow">BLOG　/　{{count}} 篇</span>
-  <h1>技术博客</h1>
-  <a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener"><span class="handle">小李同学_LSH · </span>CSDN {{out}}</a>
- </div>
-</header>
+{{chapter}}
 <div class="wrap">
  <div class="library">
-  <aside>
-   <h2>按主题阅读</h2>
-   <div id="topics">{{topics}}</div>
-   <div class="connector"><small>配套项目</small><a id="case-link" href="adapt.html">微调与遗忘实验 {{arrow}}</a></div>
-  </aside>
+  <nav class="section-tabs section-strip" id="topics" aria-label="按主题阅读">{{topics}}</nav>
   <div class="journal">
    <section id="guide" aria-label="主题导读">
     <div><span class="eyebrow" id="guide-tag">推荐阅读　/　{{tag}}</span>
@@ -20,6 +9,7 @@
      <div class="guide-links"><a id="guide-action" href="forgetting.html">阅读实验手记 {{arrow}}</a>
       <button class="save-story interactive" id="guide-save" hidden>{{bookmark}}<span>稍后读</span></button>
      </div>
+     <div class="connector">配套项目 <a id="case-link" href="adapt.html">微调与遗忘实验 {{arrow}}</a></div>
     </div>
     <figure id="proof" hidden>
      <figcaption>手写样本 <b>9</b><span>MNIST</span></figcaption>

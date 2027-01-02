@@ -1,9 +1,5 @@
-.projects .project-nav{padding-top:15px}
-.project-nav,.record-header,.project-filters,.dossier summary,.study .refs,#patents summary,#patents li{display:flex;align-items:center}
-.project-nav{gap:clamp(22px,3.5vw,58px);border-bottom:1px solid var(--line);flex-wrap:wrap;padding:5px 0 16px;row-gap:4px}
-.project-nav a{font-size:15px;padding:8px 0;font-weight:600}
-.project-nav small{font:12px var(--mono);margin-left:4px}
-.record-header{justify-content:space-between;gap:13px;margin:29px 0 20px;flex-wrap:wrap}
+.record-header,.project-filters,.dossier summary,.study .refs,#patents summary,#patents li{display:flex;align-items:center}
+.record-header{justify-content:space-between;gap:13px;margin:0 0 20px;flex-wrap:wrap}
 .project-filters{gap:6px;flex-wrap:wrap}
 .project-filters button{font-size:14px;min-height:37px;padding:6px 12px;color:var(--muted);border-radius:7px}
 .project-filters [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
@@ -64,10 +60,7 @@
  #papers,#cases,#experiments{margin-top:35px;padding-top:28px}
 }
 @media(max-width:620px){
- .project-nav{justify-content:space-between;gap:6px;padding:2px 0 10px}
- .project-nav small{display:none}
- .project-nav a{font-size:13px}
- .record-header{margin:21px 0 12px;gap:10px}
+ .record-header{margin:0 0 12px;gap:10px}
  .project-filters{gap:4px}
  .project-filters button{padding:5px 7px;font-size:13px}
  .study p{font-size:15px}
@@ -76,7 +69,6 @@
 @media(max-width:400px){
  .dossier summary{gap:6px;padding-inline:7px}
  .dossier summary b{font-size:14px}
- .project-nav a{font-size:12px}
  .project-filters button{font-size:12px;padding:5px}
 }
 /* One photograph, two views. The varying widths are illustrative, not measured. */

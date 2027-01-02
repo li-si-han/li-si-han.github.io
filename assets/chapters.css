@@ -1,0 +1,77 @@
+/* One shared frame. Only the focus and colour of the artwork vary by section. */
+.chapter{
+ --sky:#101327;--focus:50% 35%;--art-width:66%;
+ isolation:isolate;position:relative;overflow:hidden;
+ background:var(--sky);color:#fff;
+}
+.projects .chapter{--sky:#101932;--focus:50% 0%;--art-width:75%}
+.movies .chapter{--sky:#1b1419;--focus:50% 16%;--art-width:65%}
+.games .chapter{--sky:#081627;--focus:50% 43%;--art-width:89%}
+.chapter-art,.chapter:after{position:absolute;inset:0 0 0 auto;pointer-events:none;z-index:-1}
+.chapter-art{width:var(--art-width);mask-image:linear-gradient(90deg,transparent,#000 33%)}
+.chapter-art img{width:100%;height:100%;object-fit:cover;object-position:var(--focus)}
+.chapter:after{
+ content:'';width:100%;
+ background:linear-gradient(90deg,var(--sky) 8%,color-mix(in srgb,var(--sky) 78%,transparent) 28%,transparent 57%),
+            linear-gradient(0deg,#03081a4d,transparent 42%);
+}
+.chapter-inner{position:relative;display:flex;align-items:center;min-height:clamp(258px,24vw,396px);padding-block:30px}
+.chapter-type{display:grid;justify-items:start;gap:clamp(12px,1.2vw,18px)}
+.chapter-label{display:flex;align-items:center;gap:12px;font:650 13px/1.5 var(--mono);letter-spacing:.15em;color:#fff}
+.chapter-label span{display:flex;align-items:center;gap:11px;color:#ff9559;letter-spacing:.06em}
+.chapter-label span:after{content:"";height:1px;width:32px;background:currentColor}
+.chapter h1{font-size:clamp(44px,4.6vw,76px);letter-spacing:.015em;line-height:1.25;font-weight:750;text-shadow:0 2px 15px #060c2026}
+.chapter-link{display:inline-flex;align-items:center;gap:6px;min-height:38px;font-size:15px;line-height:1.5;color:#f2f4fd;border-bottom:1px solid #ffffff70}
+.chapter-link .ico{margin-left:5px;height:1em;width:1em;transition:transform .18s}
+.chapter-link:hover{color:white;border-color:currentColor}
+.chapter-link:hover .ico{transform:translate(2px,-2px)}
+.chapter :focus-visible{outline-color:white}
+
+/* Secondary navigation and the top edge of every collection. */
+.section-strip,.section-tabs,.section-tabs>a,.section-tabs>button{display:flex;align-items:center}
+.section-strip{border-bottom:1px solid var(--line);margin-bottom:clamp(22px,2.25vw,36px)}
+.section-strip:not(.section-tabs){justify-content:space-between}
+.section-tabs{gap:clamp(24px,3vw,54px);flex-wrap:wrap}
+.section-tabs>a,.section-tabs>button{position:relative;min-height:66px;gap:8px;font-size:15px;font-weight:550;color:var(--muted);white-space:nowrap}
+.section-tabs small{font:500 12px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.section-tabs>:is(a,button):is(:hover,[aria-current],[aria-pressed=true]){color:var(--ink)}
+.section-tabs>:is([aria-current],[aria-pressed=true]){font-weight:700}
+.section-tabs>:is([aria-current],[aria-pressed=true]):after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:var(--signal)}
+:is(.journal,.archive,.arcade) :is(.field,select,#layout,.shuffle-game){border-radius:7px}
+:is(.toolbar,.shelf-options) :is(.field,select,#layout){height:44px}
+:is(.projects,.blog,.movies,.games) :is(.cover,.poster,.study){border-radius:7px}
+@media(max-width:740px){
+ .chapter-inner{min-height:clamp(186px,53vw,250px);padding-block:22px}
+ .chapter-type{gap:9px}
+ .chapter-label{gap:8px;font-size:11px;letter-spacing:.12em}
+ .chapter-label span{gap:8px}
+ .chapter-label span:after{width:21px}
+ .chapter h1{font-size:clamp(27px,7.8vw,43px)}
+ .chapter-link{font-size:13px;min-height:34px;gap:4px}
+ .chapter-link .ico{margin-left:2px}
+ .chapter:after{background:linear-gradient(90deg,var(--sky) 3%,color-mix(in srgb,var(--sky) 82%,transparent) 32%,transparent 71%),linear-gradient(0deg,#050b2040,transparent 42%)}
+ .blog .chapter{--art-width:94%}
+ .blog .chapter-art{right:-29%}
+ .projects .chapter{--art-width:92%;--focus:41% 3%}
+ .projects .chapter-art{mask-image:linear-gradient(90deg,transparent 6%,#0007 35%,#000 56%)}
+ .chapter-link .handle{display:none}
+ .projects .chapter-art{right:-6%}
+ .movies .chapter{--art-width:83%;--focus:50% 24%}
+ .movies .chapter-art{right:-9%}
+ .games .chapter{--art-width:105%;--focus:41% 42%}
+ .games .chapter-art{right:-17%}
+ .section-strip{margin-bottom:22px}
+ .section-tabs{gap:clamp(12px,4.2vw,26px)}
+ .section-tabs.section-strip{justify-content:space-between;gap:0}
+ .section-tabs>a,.section-tabs>button{min-height:52px;font-size:clamp(12px,3.5vw,14px);gap:5px}
+ .section-tabs small{font-size:11px}
+ .section-tabs.section-strip small{display:none}
+}
+@media(max-width:360px){
+ .section-tabs.section-strip{letter-spacing:-.025em}
+ .section-tabs>a,.section-tabs>button{font-size:12px}
+ .film-actions button span{display:none}
+ .film-actions{gap:6px}
+ .games .chapter .carousel{gap:0;right:-5px}
+ .games .chapter .carousel .turn{width:28px}
+}

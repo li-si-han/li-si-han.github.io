@@ -7,7 +7,7 @@
 <meta name="description" content="从泰坦陨落 2 到童年页游，按发行年份、类型和玩法浏览游戏收藏，看看常玩的六款。">
 <meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="https://li-si-han.github.io/games.html">
-<link rel="icon" href="assets/mark.svg?v=r13">
+<link rel="icon" href="assets/mark.svg?v=r14">
 <meta property="og:title" content="游戏墙 · 李思涵">
 <meta property="og:description" content="从泰坦陨落 2 到童年页游，按发行年份、类型和玩法浏览游戏收藏，看看常玩的六款。">
 <meta property="og:url" content="https://li-si-han.github.io/games.html">
@@ -198,32 +198,10 @@ body:focus{outline:none}
  .wall-top{right:10px;bottom:calc(14px + env(safe-area-inset-bottom));width:38px;height:38px}
 }
 </style>
-<style>.banner{position:relative;isolation:isolate;overflow:hidden;border-radius:19px;margin:34px 0 46px;color:white;background:#171923}
-.banner img{position:absolute;z-index:0;inset:0;height:100%;object-fit:cover}
-.banner:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0d1320ec 2%,#0d1320c4 27%,transparent 65%),linear-gradient(0deg,#1019267a,transparent 40%)}
-#screen{background:linear-gradient(120deg,#18161c,#472510)}
-#screen img{width:60%;left:auto;object-position:center 15%;mask-image:linear-gradient(90deg,transparent,#000 28%)}
-#screen:after{background:linear-gradient(90deg,#130f16dc 0%,#21121187 36%,transparent 68%)}
-.bill{position:relative;z-index:2;padding:clamp(48px,5vw,85px) 5%;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.bill h1{font-size:clamp(42px,4.3vw,69px);line-height:1.2}
-.bill .eyebrow{color:#bcdffe}
-#screen .eyebrow{color:#ffd0ab}
-.bill .source{font-size:14px;color:#fff4e6;display:flex;align-items:center;gap:8px}
-.bill .source:hover{text-decoration:underline}
-.glass{display:flex;align-items:center;gap:10px;padding:11px 18px;background:#fff2dc;color:#261712;font-weight:600;font-size:15px;border-radius:9px;margin-top:10px}
-.glass:hover{color:#15171d;background:white}
-.carousel{display:flex;align-items:center;gap:16px;font:600 14px ui-monospace,monospace;margin-top:30px}
-.carousel button{height:45px;width:45px;border-radius:50%;font-size:20px;border:1px solid #ffffff9a;background:#0a111e66}
-.carousel button:hover{color:#111521;background:white}
-.archive-head,.switches{display:flex;align-items:center;gap:10px}
-.archive-head{margin-bottom:22px;justify-content:space-between}
-.archive-head .outline{padding:9px 14px}
-.switches{margin-right:auto;gap:26px}
+<style>.switches{margin-right:auto;gap:26px}
 .switches button{padding:8px 0;min-height:44px}
 .switches button[aria-pressed=true]{box-shadow:inset 0 -3px;font-weight:700;color:var(--brand)}
 .switches span{font-size:.82em;font-weight:500}
-.archive .toolbar{border-bottom:1px solid var(--line);padding-bottom:14px}
-.archive .field{max-width:325px}
 .posters,.game-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 18px}
 .game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tile,.movie{min-width:0;position:relative}
@@ -268,82 +246,61 @@ textarea{width:100%;resize:vertical;min-height:90px}
 @media(max-width:1000px){
  .posters{grid-template-columns:repeat(4,minmax(0,1fr))}
  .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .archive .field{max-width:260px}
 }
 @media(max-width:840px){
  .switches{width:100%}
- .archive .field{max-width:none}
 }
 @media(max-width:740px){
- .banner{margin:22px 0 32px;border-radius:14px}
- .banner .hero-art,#screen .hero-art{width:100%;height:52vw;mask-image:linear-gradient(black 61%,transparent)}
- .banner:after,#screen:after{background:linear-gradient(0deg,#0e121b 15%,transparent 65%)}
- #screen:after{background:linear-gradient(0deg,#231618 10%,transparent 62%)}
- .bill{padding:42vw 6% 25px;gap:7px}
- .bill h1{font-size:clamp(30px,8.9vw,48px)}
- .bill .eyebrow{font-size:11px}
- .carousel{margin-top:9px}
- .archive-head{margin-bottom:12px}
- .archive-head .outline{font-size:13px;padding:7px 9px}
  .posters{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
  .movie b,.tile b{font-size:14px}
  .pin{width:30px;height:30px;font-size:14px;right:4px;top:4px}
  .sheet{margin-bottom:6px}
- .archive .toolbar select{flex:1}
- .archive .toolbar{padding-bottom:10px}
  .result-line{margin:11px 0}
  .random-item{gap:14px}
  .random-item h2{font-size:20px}
  .random-item+div{gap:8px}
 }
 @media(max-width:365px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}.line{gap:8px}.line button{padding:9px}}
+.film-actions,.film-actions button{display:flex;gap:8px;align-items:center}
+.film-actions{gap:24px}
+.film-actions button{min-height:40px;font-size:14px;font-weight:550}
+.film-actions i{font-style:normal}
+.film-actions .ico{width:18px;height:18px}
+#savedCount:empty{display:none}
+#savedCount:not(:empty){color:var(--brand)}
+.archive .toolbar select{min-width:136px}
+.archive .result-line{margin:10px 0 16px}
+@media(max-width:740px){
+ .film-actions{gap:6px}
+ .film-actions button{justify-content:center;min-width:36px;gap:2px}
+ .film-actions button{font-size:13px;gap:4px}
+ .film-actions i{display:none}
+ .film-actions .ico{width:16px;height:16px}
+ .film-actions{gap:14px}
+ .archive .toolbar select{min-width:0;flex:1}
+}
 
-/* Wide key art and unobtrusive, manual selection. Keep space for the subject. */
 .arcade,.games #game-view{--gold:#ffbe54;--edge:7px}
-.spotlight{position:relative;isolation:isolate;background:#091422;color:#fff;overflow:hidden;touch-action:pan-y pinch-zoom}
-.feature-art,.feature-art:after,.feature-art img{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
-.feature-art{max-width:2050px;margin:auto;z-index:-1}
-.feature-art img{object-fit:cover;object-position:50% 44%}
-.feature-art:after{content:"";background:linear-gradient(90deg,#060f1cf2,#091523bb 24%,#07152625 49%,transparent 75%),linear-gradient(0deg,#050e1cdf,transparent 37%)}
-.spotlight[data-slide="1"] .feature-art:after,.spotlight[data-slide="2"] .feature-art:after{background:linear-gradient(90deg,#060f1cf5,#091325d6 23%,#09132526 60%,transparent 88%),linear-gradient(0deg,#050e1ce0,transparent 44%)}
-.feature-wrap{min-height:clamp(370px,31.4vw,526px);display:flex;flex-direction:column;justify-content:center;align-items:start;position:relative;padding:44px 0 50px}
-.feature-kicker,.feature-actions,.hero-detail,.go-games,.featured-covers,.games-head,.games-head h2,.rail-nav,.shelf-tools,.shelf-options,.shuffle-game,.game-meta,#share-game,.game-step,.game-step button,.filter-report,.tag-buttons{display:flex;align-items:center}
-.feature-kicker{gap:8px;font-size:14px;color:var(--gold)}
-.feature-kicker .ico{width:17px;height:17px}
-.feature-kicker strong{letter-spacing:.08em}
-.feature-kicker span{font:600 13px/1.1 var(--mono);letter-spacing:.16em;margin-left:7px;border-left:1px solid #fff8;padding-left:16px;color:#f4f5f7}
-#feature-year{font:600 13px/1.2 var(--mono);letter-spacing:.04em}
-#feature-year:before{content:'·';margin-right:8px}
-.feature-text{filter:drop-shadow(0 1px 2px #050f1d70)}
-.feature-text h1{font-size:clamp(59px,5.65vw,98px);line-height:1.18;letter-spacing:-.047em;font-weight:850;margin:12px 0 17px -.04em;white-space:nowrap}
-.feature-text h1 em{font:700 1.13em/.88 var(--font);color:var(--gold);display:inline-block;transform:skewX(-9deg);margin-left:.075em}
-.feature-text p{text-wrap:balance;color:#edf1f6;font-size:clamp(15px,1.17vw,18px);max-width:min(24em,38vw);line-height:1.75;min-height:3.5em;text-shadow:0 1px 6px #030813}
-.feature-actions{margin-top:23px;gap:27px}
-.hero-detail,.go-games{gap:14px;min-height:45px;font-weight:650;font-size:15px}
-.hero-detail{background:var(--gold);color:#131a23;padding:11px 20px;border-radius:5px}
-.hero-detail:hover{background:#ffcf80;color:#071427}
-.go-games{font-size:14px;gap:8px}
-.go-games .ico{transform:rotate(90deg)}
-.go-games:hover{color:var(--gold)}
-.spotlight :focus-visible{outline-color:#fff}
-.spotlight .carousel{position:absolute;right:0;bottom:30px;gap:12px;margin:0}
+.carousel,.featured-covers,.games-head,.games-head h2,.rail-nav,.shelf-tools,.shelf-options,.shuffle-game,.game-meta,#share-game,.game-step,.game-step button,.filter-report,.tag-buttons{display:flex;align-items:center}
+.chapter .carousel{position:absolute;right:0;bottom:24px;gap:12px}
+#arcade{touch-action:pan-y pinch-zoom}
+.carousel .turn{border-radius:50%;border:1px solid}
 .featured-covers{gap:10px}
-.spotlight .carousel button{position:relative;display:flex;padding:0;align-items:center;justify-content:center;color:white;flex:none}
-.spotlight .carousel .turn{border-color:#fff6;background:#030e1e80;width:38px;height:38px;font-size:15px}
-.spotlight .turn:hover{background:#fff;color:#102034}
+.chapter .carousel button{position:relative;display:flex;padding:0;align-items:center;justify-content:center;color:white;flex:none}
+.chapter .carousel .turn{border-color:#fff6;background:#030e1e80;width:38px;height:38px;font-size:15px}
+.chapter .carousel .turn:hover{background:#fff;color:#102034}
 .turn:first-child .ico,.rail-nav button:first-child .ico,#prev .ico{transform:rotate(180deg)}
-.spotlight .carousel .featured-choice{width:clamp(96px,8.2vw,130px);height:auto;aspect-ratio:2/1;border-radius:5px;border:1px solid #fff5;background:#091122;transition:transform .18s}
+.chapter .carousel .featured-choice{width:clamp(78px,7vw,106px);height:auto;aspect-ratio:2/1;border-radius:5px;border:1px solid #fff5;background:#091122;transition:transform .18s}
 .featured-choice .game-art{height:100%;width:100%;margin:0;border-radius:4px;opacity:.72}
 .featured-choice:is([aria-pressed=true],:hover) .sheet{opacity:1}
-.spotlight .carousel .featured-choice[aria-pressed=true]{border-color:transparent;box-shadow:0 0 0 2px var(--gold),0 0 0 4px #03101f90}
+.chapter .carousel .featured-choice[aria-pressed=true]{border-color:transparent;box-shadow:0 0 0 2px var(--gold),0 0 0 4px #03101f90}
 .featured-choice:hover{transform:translateY(-3px)}
 /* Six regulars. Use one snap-scrolling strip when all six no longer fit. */
-.regulars{padding:31px 0 32px;border-bottom:1px solid var(--line)}
+.regulars{padding-bottom:30px;border-bottom:1px solid var(--line)}
 .games-head,.shelf-tools,.filter-report,.game-meta,.game-step{justify-content:space-between}
 .games-head{gap:15px;margin-bottom:18px}
 .games-head h2{font-size:clamp(21px,1.72vw,27px);gap:11px}
-.games-head h2>.ico{width:1.17em;height:1.17em;color:var(--signal)}
 .rail-nav{display:none;gap:8px}
 .rail-nav button{width:37px;height:37px;border:1px solid var(--line);border-radius:50%}
 .rail-nav button:disabled{opacity:.38}
@@ -424,14 +381,11 @@ textarea{width:100%;resize:vertical;min-height:90px}
 .game-step button{min-height:45px;gap:9px;font-size:15px;font-weight:550}
 #counter{font:13px var(--mono);color:var(--muted)}
 #share-status:not(:empty){font-size:13px;overflow-wrap:anywhere;user-select:all;padding:8px 0;color:var(--brand)}
-@media(min-width:2050px){.feature-art{mask-image:linear-gradient(90deg,transparent,black 16%,black 84%,transparent)}}
+#arcade[data-slide="2"] .chapter-art img{object-position:52% 31%}
 @media(max-width:1100px){
- .feature-wrap{min-height:355px;padding:35px 0 43px}
- .feature-text h1{font-size:53px}
- .feature-text p{max-width:37vw}
- .spotlight .carousel{gap:9px;bottom:26px}
- .spotlight .carousel .featured-choice{width:78px}
- .spotlight .carousel .turn{width:34px;height:34px}
+ .chapter .carousel{gap:9px;bottom:26px}
+ .chapter .carousel .featured-choice{width:78px}
+ .chapter .carousel .turn{width:34px;height:34px}
  .arcade .game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 16px}
  .shelf-options #genre{max-width:140px}
  .shelf-tools .switches{gap:16px}
@@ -446,32 +400,19 @@ textarea{width:100%;resize:vertical;min-height:90px}
  .shelf-options,.shelf-tools .switches{width:100%}
  .shelf-tools .switches{gap:clamp(22px,5vw,42px)}
  .shelf-options #genre{max-width:178px}
- .feature-text p{max-width:40vw;font-size:14px}
 }
 @media(max-width:740px){
- .feature-wrap{min-height:clamp(397px,78vw,475px);justify-content:end;padding:43vw 0 24px}
- .feature-art img{height:72%;object-position:53% center}
- .spotlight .feature-art:after,.spotlight[data-slide] .feature-art:after{background:linear-gradient(0deg,#081421 27%,#081421a8 45%,#07132108 76%)}
- .feature-text h1{font-size:clamp(40px,9.7vw,57px);margin:7px 0 10px}
- .feature-text p{max-width:27em;font-size:14px;line-height:1.6;min-height:3.2em}
- .feature-kicker{font-size:12px;gap:6px}
- .feature-kicker .ico{width:15px}
- .feature-kicker span{font-size:11px;letter-spacing:.1em;margin-left:4px;padding-left:10px}
- #feature-year,.year{font-size:12px}
- .feature-actions{margin-top:18px;gap:19px}
- .hero-detail{min-height:42px;font-size:14px;gap:9px;padding:8px 15px}
- .go-games{font-size:13px;min-height:42px}
- .spotlight .carousel{top:13px;bottom:auto;right:-2px;gap:7px;padding:3px;border-radius:6px;background:#09101dad}
- .spotlight .carousel .turn{border:0;background:transparent;width:32px;height:32px;border-radius:4px}
- .spotlight .carousel .turn:hover{color:var(--gold)}
+ .year{font-size:12px}
+ .chapter .carousel{bottom:10px;right:0;gap:3px;padding:1px 2px;border-radius:6px;background:#09101dab}
+ .chapter .carousel .turn{border:0;background:transparent;width:32px;height:32px;border-radius:4px}
+ .chapter .carousel .turn:hover{background:#0a1528;color:var(--gold)}
  .featured-covers{gap:2px}
- .spotlight .carousel .featured-choice{width:22px;height:30px;border:0;background:transparent;aspect-ratio:auto}
- .spotlight .carousel .featured-choice[aria-pressed=true]{box-shadow:none}
+ .chapter .carousel .featured-choice{width:24px;height:32px;border:0;background:transparent;aspect-ratio:auto}
+ .chapter .carousel .featured-choice[aria-pressed=true]{box-shadow:none}
  .featured-choice .sheet{display:none}
- .featured-choice:after{content:"";width:15px;height:3px;background:#ffffff80}
- .featured-choice[aria-pressed=true]:after{background:var(--gold)}
+ .featured-choice:after{content:"";width:13px;height:3px;background:#ffffff80}
+ .featured-choice[aria-pressed=true]:after{background:#ff9559}
  .featured-choice:hover{transform:none}
- .regulars{padding:19px 0 22px}
  .games-head{margin-bottom:13px;gap:8px}
  .games-head h2{font-size:20px;gap:8px}
  .frequent{flex-basis:42%}
@@ -520,7 +461,6 @@ textarea{width:100%;resize:vertical;min-height:90px}
  .shelf-tools .switches button{font-size:13px}
  .shelf-tools .switches span{font-size:11px}
  .game-meta{font-size:12px}
- .feature-text h1{font-size:37px}
  .shelf-options .field .ico{display:none}
 }
 @media(max-height:570px) and (orientation:landscape){
@@ -543,13 +483,90 @@ textarea{width:100%;resize:vertical;min-height:90px}
 </style>
 <noscript><style>.interactive{display:none!important}</style></noscript>
 
+<style>/* One shared frame. Only the focus and colour of the artwork vary by section. */
+.chapter{
+ --sky:#101327;--focus:50% 35%;--art-width:66%;
+ isolation:isolate;position:relative;overflow:hidden;
+ background:var(--sky);color:#fff;
+}
+.projects .chapter{--sky:#101932;--focus:50% 0%;--art-width:75%}
+.movies .chapter{--sky:#1b1419;--focus:50% 16%;--art-width:65%}
+.games .chapter{--sky:#081627;--focus:50% 43%;--art-width:89%}
+.chapter-art,.chapter:after{position:absolute;inset:0 0 0 auto;pointer-events:none;z-index:-1}
+.chapter-art{width:var(--art-width);mask-image:linear-gradient(90deg,transparent,#000 33%)}
+.chapter-art img{width:100%;height:100%;object-fit:cover;object-position:var(--focus)}
+.chapter:after{
+ content:'';width:100%;
+ background:linear-gradient(90deg,var(--sky) 8%,color-mix(in srgb,var(--sky) 78%,transparent) 28%,transparent 57%),
+            linear-gradient(0deg,#03081a4d,transparent 42%);
+}
+.chapter-inner{position:relative;display:flex;align-items:center;min-height:clamp(258px,24vw,396px);padding-block:30px}
+.chapter-type{display:grid;justify-items:start;gap:clamp(12px,1.2vw,18px)}
+.chapter-label{display:flex;align-items:center;gap:12px;font:650 13px/1.5 var(--mono);letter-spacing:.15em;color:#fff}
+.chapter-label span{display:flex;align-items:center;gap:11px;color:#ff9559;letter-spacing:.06em}
+.chapter-label span:after{content:"";height:1px;width:32px;background:currentColor}
+.chapter h1{font-size:clamp(44px,4.6vw,76px);letter-spacing:.015em;line-height:1.25;font-weight:750;text-shadow:0 2px 15px #060c2026}
+.chapter-link{display:inline-flex;align-items:center;gap:6px;min-height:38px;font-size:15px;line-height:1.5;color:#f2f4fd;border-bottom:1px solid #ffffff70}
+.chapter-link .ico{margin-left:5px;height:1em;width:1em;transition:transform .18s}
+.chapter-link:hover{color:white;border-color:currentColor}
+.chapter-link:hover .ico{transform:translate(2px,-2px)}
+.chapter :focus-visible{outline-color:white}
 
+/* Secondary navigation and the top edge of every collection. */
+.section-strip,.section-tabs,.section-tabs>a,.section-tabs>button{display:flex;align-items:center}
+.section-strip{border-bottom:1px solid var(--line);margin-bottom:clamp(22px,2.25vw,36px)}
+.section-strip:not(.section-tabs){justify-content:space-between}
+.section-tabs{gap:clamp(24px,3vw,54px);flex-wrap:wrap}
+.section-tabs>a,.section-tabs>button{position:relative;min-height:66px;gap:8px;font-size:15px;font-weight:550;color:var(--muted);white-space:nowrap}
+.section-tabs small{font:500 12px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.section-tabs>:is(a,button):is(:hover,[aria-current],[aria-pressed=true]){color:var(--ink)}
+.section-tabs>:is([aria-current],[aria-pressed=true]){font-weight:700}
+.section-tabs>:is([aria-current],[aria-pressed=true]):after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:var(--signal)}
+:is(.journal,.archive,.arcade) :is(.field,select,#layout,.shuffle-game){border-radius:7px}
+:is(.toolbar,.shelf-options) :is(.field,select,#layout){height:44px}
+:is(.projects,.blog,.movies,.games) :is(.cover,.poster,.study){border-radius:7px}
+@media(max-width:740px){
+ .chapter-inner{min-height:clamp(186px,53vw,250px);padding-block:22px}
+ .chapter-type{gap:9px}
+ .chapter-label{gap:8px;font-size:11px;letter-spacing:.12em}
+ .chapter-label span{gap:8px}
+ .chapter-label span:after{width:21px}
+ .chapter h1{font-size:clamp(27px,7.8vw,43px)}
+ .chapter-link{font-size:13px;min-height:34px;gap:4px}
+ .chapter-link .ico{margin-left:2px}
+ .chapter:after{background:linear-gradient(90deg,var(--sky) 3%,color-mix(in srgb,var(--sky) 82%,transparent) 32%,transparent 71%),linear-gradient(0deg,#050b2040,transparent 42%)}
+ .blog .chapter{--art-width:94%}
+ .blog .chapter-art{right:-29%}
+ .projects .chapter{--art-width:92%;--focus:41% 3%}
+ .projects .chapter-art{mask-image:linear-gradient(90deg,transparent 6%,#0007 35%,#000 56%)}
+ .chapter-link .handle{display:none}
+ .projects .chapter-art{right:-6%}
+ .movies .chapter{--art-width:83%;--focus:50% 24%}
+ .movies .chapter-art{right:-9%}
+ .games .chapter{--art-width:105%;--focus:41% 42%}
+ .games .chapter-art{right:-17%}
+ .section-strip{margin-bottom:22px}
+ .section-tabs{gap:clamp(12px,4.2vw,26px)}
+ .section-tabs.section-strip{justify-content:space-between;gap:0}
+ .section-tabs>a,.section-tabs>button{min-height:52px;font-size:clamp(12px,3.5vw,14px);gap:5px}
+ .section-tabs small{font-size:11px}
+ .section-tabs.section-strip small{display:none}
+}
+@media(max-width:360px){
+ .section-tabs.section-strip{letter-spacing:-.025em}
+ .section-tabs>a,.section-tabs>button{font-size:12px}
+ .film-actions button span{display:none}
+ .film-actions{gap:6px}
+ .games .chapter .carousel{gap:0;right:-5px}
+ .games .chapter .carousel .turn{width:28px}
+}
+</style>
 </head>
 <body class="games" id="top" tabindex="-1">
 <a class="skip" href="#content">跳至正文</a>
 <header class="top">
  <div class="wrap bar">
-  <a class="brand" href="./" aria-label="返回主页"><img width="32" height="32" src="assets/mark.svg?v=r13" alt=""></a>
+  <a class="brand" href="./" aria-label="返回主页"><img width="32" height="32" src="assets/mark.svg?v=r14" alt=""></a>
   <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html">博客</a><a href="projects.html">项目</a><a href="movies.html">电影</a><a href="games.html" aria-current="page">游戏</a></nav>
   <div class="actions">
    <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
@@ -559,44 +576,43 @@ textarea{width:100%;resize:vertical;min-height:90px}
  </div>
 </header>
 <main id="content" tabindex="-1"><div class="arcade">
- <section id="arcade" class="spotlight" aria-label="三款精选游戏" aria-roledescription="轮播">
-  <div class="feature-art">
-   <picture>
-    <source type="image/avif" srcset="thumbs/arcade-mobile.avif 1440w, thumbs/arcade.avif 1920w" sizes="(max-width:740px) 480px, 1920px">
-    <img id="cover" class="hero-art full-art" src="thumbs/arcade.jpg" data-back="public/hero.jpg" fetchpriority="high" alt="">
-   </picture>
+ <section class="chapter" id="arcade" aria-label="三款精选游戏" aria-roledescription="轮播">
+ <picture class="chapter-art">
+ <source type="image/avif" srcset="thumbs/arcade-mobile.avif 1440w, thumbs/arcade.avif 1920w" sizes="(max-width:740px) 480px, 1920px">
+ <img id="cover" class="hero-art full-art" src="thumbs/arcade.jpg" data-back="public/hero.jpg" fetchpriority="high" alt="">
+</picture>
+ <div class="wrap chapter-inner">
+  <div class="chapter-type" aria-live="polite" aria-atomic="true">
+   <div class="chapter-label" lang="en"><span>04</span> GAMES</div>
+   <h1>游戏墙</h1>
+   <a class="chapter-link hero-detail" href="public/0.jpg" aria-haspopup="dialog"><span id="featured-name">泰坦陨落2</span> · <time id="feature-year" datetime="2016">2016</time> <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </div>
-  <div class="wrap feature-wrap">
-   <div class="feature-text" aria-live="polite" aria-atomic="true">
-    <div class="feature-kicker"><svg class="ico i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="m12 1 3.25 7 7.75 1-5.65 5.39 1.4 7.61L12 18.3 5.25 22l1.4-7.61L1 9l7.75-1Z"/></svg><strong id="honor">个人最佳</strong><span id="edition" lang="en">TITANFALL 2</span><time id="feature-year" datetime="2016">2016</time></div>
-    <h1>泰坦陨落<em>2</em></h1>
-    <p id="feature-note">飞檐走壁的铁驭，重装落地的泰坦。和 BT-7274 并肩作战。</p>
-   </div>
-   <div class="feature-actions">
-    <a href="public/0.jpg" class="hero-detail">查看详情 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    <a href="#collection" class="go-games">浏览游戏墙 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-   </div>
-   <div class="carousel interactive" role="group" aria-label="切换精选游戏">
+<div class="carousel interactive" role="group" aria-label="切换精选游戏">
     <button class="turn" aria-label="上一个游戏"><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
     <div class="featured-covers"><button class="featured-choice" aria-pressed="true" aria-label="精选游戏 1，泰坦陨落2"><div class="sheet game-art" data-pack="game-0" data-back="public/0.jpg" style="--x:0.0%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>泰坦陨落2</span></div></button><button class="featured-choice" aria-pressed="false" aria-label="精选游戏 2，永劫无间"><div class="sheet game-art" data-pack="game-0" data-back="public/1.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>永劫无间</span></div></button><button class="featured-choice" aria-pressed="false" aria-label="精选游戏 3，守望先锋"><div class="sheet game-art" data-pack="game-0" data-back="public/2.jpg" style="--x:66.66667%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>守望先锋</span></div></button></div>
     <button class="turn" aria-label="下一个游戏"><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
    </div>
-  </div>
- </section>
+
+ </div>
+</section>
+
  <div class="wrap">
   <section class="regulars" aria-labelledby="frequent-title">
-   <div class="games-head">
-    <h2 id="frequent-title"><svg class="ico i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5c0 3-3 3-5 1l-2-2H9l-2 2c-2 2-5 2-5-1l1-5q1-6 5-6ZM8 9v4m-2-2h4m5 1h.2M18 10h.2"/></svg>常玩游戏</h2>
+   <div class="section-strip">
+    <nav class="section-tabs" aria-label="游戏页目录">
+     <a id="frequent-title" href="#frequent" aria-current="location">常玩游戏 <small>6</small></a>
+     <a href="#collection">全部游戏 <small>82</small></a>
+    </nav>
     <div class="rail-nav interactive">
      <button aria-label="常玩游戏向左翻页"><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
      <button aria-label="常玩游戏向右翻页"><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
     </div>
    </div>
-   <div class="frequent-list"><a class="frequent" data-id="1" href="public/1.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/1.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>永劫无间</span></div><span class="rail-caption"><b>永劫无间</b><span class="year"><time datetime="2021" title="首发 · 2021 年" aria-label="首发 2021 年">2021</time></span></span></a><a class="frequent" data-id="3" href="public/3.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/3.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>Apex英雄</span></div><span class="rail-caption"><b>Apex英雄</b><span class="year"><time datetime="2019" title="首发 · 2019 年" aria-label="首发 2019 年">2019</time></span></span></a><a class="frequent" data-id="4" href="public/4.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/4.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>三角洲行动</span></div><span class="rail-caption"><b>三角洲行动</b><span class="year"><time datetime="2024" title="首发 · 2024 年" aria-label="首发 2024 年">2024</time></span></span></a><a class="frequent" data-id="5" href="public/5.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/5.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>绝区零</span></div><span class="rail-caption"><b>绝区零</b><span class="year"><time datetime="2024" title="首发 · 2024 年" aria-label="首发 2024 年">2024</time></span></span></a><a class="frequent" data-id="6" href="public/6.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/6.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>炉石传说</span></div><span class="rail-caption"><b>炉石传说</b><span class="year"><time datetime="2014" title="首发 · 2014 年" aria-label="首发 2014 年">2014</time></span></span></a><a class="frequent" data-id="7" href="public/7.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/7.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>皇室战争</span></div><span class="rail-caption"><b>皇室战争</b><span class="year"><time datetime="2016" title="首发 · 2016 年" aria-label="首发 2016 年">2016</time></span></span></a></div>
+   <div class="frequent-list" id="frequent"><a class="frequent" data-id="1" href="public/1.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/1.jpg" style="--x:33.33333%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>永劫无间</span></div><span class="rail-caption"><b>永劫无间</b><span class="year"><time datetime="2021" title="首发 · 2021 年" aria-label="首发 2021 年">2021</time></span></span></a><a class="frequent" data-id="3" href="public/3.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/3.jpg" style="--x:100.0%;--y:0%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>Apex英雄</span></div><span class="rail-caption"><b>Apex英雄</b><span class="year"><time datetime="2019" title="首发 · 2019 年" aria-label="首发 2019 年">2019</time></span></span></a><a class="frequent" data-id="4" href="public/4.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/4.jpg" style="--x:0.0%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>三角洲行动</span></div><span class="rail-caption"><b>三角洲行动</b><span class="year"><time datetime="2024" title="首发 · 2024 年" aria-label="首发 2024 年">2024</time></span></span></a><a class="frequent" data-id="5" href="public/5.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/5.jpg" style="--x:33.33333%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>绝区零</span></div><span class="rail-caption"><b>绝区零</b><span class="year"><time datetime="2024" title="首发 · 2024 年" aria-label="首发 2024 年">2024</time></span></span></a><a class="frequent" data-id="6" href="public/6.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/6.jpg" style="--x:66.66667%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>炉石传说</span></div><span class="rail-caption"><b>炉石传说</b><span class="year"><time datetime="2014" title="首发 · 2014 年" aria-label="首发 2014 年">2014</time></span></span></a><a class="frequent" data-id="7" href="public/7.jpg"><div class="sheet game-art" data-pack="game-0" data-back="public/7.jpg" style="--x:100.0%;--y:100%;--source:url(thumbs/game-0.jpg)" aria-hidden="true"><span>皇室战争</span></div><span class="rail-caption"><b>皇室战争</b><span class="year"><time datetime="2016" title="首发 · 2016 年" aria-label="首发 2016 年">2016</time></span></span></a></div>
   </section>
   <section id="collection" aria-labelledby="library-title">
    <div class="games-head library-head">
-    <h2 id="library-title">游戏墙 <small>82 款或系列</small></h2>
+    <h2 id="library-title">游戏库 <small>82 款或系列</small></h2>
     <div class="release-tools interactive">
      <select id="release-order" aria-label="按发行年份排序"><option value="">默认顺序</option><option value="new">新作优先</option><option value="old">老作优先</option></select>
      <button class="shuffle-game" id="shuffle"><svg class="ico i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="4" transform="rotate(-12 12 12)"/><path stroke-width="3" d="M7.5 9h.01M16.5 15h.01M12 12h.01"/></svg> 随机一款</button>
@@ -809,7 +825,7 @@ textarea{width:100%;resize:vertical;min-height:90px}
  <a class="wall-top interactive" href="#top" aria-label="返回页面顶部" hidden><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 <footer>
  <div class="wrap foot">
-  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r13" alt="">Sihan Li</a>
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r14" alt="">Sihan Li</a>
   <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>
@@ -1041,6 +1057,7 @@ kinds.forEach(b=>b.onclick=()=>{
 cmd.oninput=find
 cmd.onkeydown=e=>{
  if(e.isComposing)return
+ if(e.key==='Escape'){e.preventDefault();terminal.close();return}
  if(e.key==='Enter'){
   e.preventDefault()
   if(cmd.value.trim()==='exit')terminal.close()
@@ -1065,6 +1082,27 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();openSearch()
  }
 })
+
+// In-page links follow the part of the directory that the visitor is reading.
+const jumpLinks=$$('.section-tabs a[href^="#"]')
+if(jumpLinks.length){
+ const sections=jumpLinks.map(a=>document.getElementById(a.hash.slice(1)))
+ let active=0,scheduled=false
+ function markSection(){
+  scheduled=false
+  const edge=$('.top').getBoundingClientRect().bottom+34
+  const index=Math.max(0,sections.findLastIndex(el=>el&&el.getBoundingClientRect().top<=edge))
+  if(index===active)return
+  jumpLinks[active].removeAttribute('aria-current')
+  jumpLinks[index].setAttribute('aria-current','location')
+  active=index
+ }
+ function schedule(){
+  if(!scheduled){scheduled=true;requestAnimationFrame(markSection)}
+ }
+ for(const event of ['scroll','resize','pageshow'])addEventListener(event,schedule,{passive:true})
+ schedule()
+}
 </script>
 <script>// Observe the cards, but count and cache the files they share.
 const sheets=(()=>{
@@ -1240,18 +1278,10 @@ const sheets=(()=>{
   if(index===current)return
   current=index
   const g=picks[index]
-  const title=$('.feature-text h1')
-  title.textContent=g.title
-  if(g.best&&g.title.endsWith('2')){
-   title.textContent=g.title.slice(0,-1)
-   const n=document.createElement('em');n.textContent='2';title.append(n)
-  }
   $('#arcade').dataset.slide=index
-  $('#honor').textContent=g.best?'个人最佳':g.regular?'常玩神作':'个人精选'
-  $('#edition').textContent=g.en
+  $('#featured-name').textContent=g.title
   const year=$('#feature-year')
   year.dateTime=year.textContent=String(g.featuredYear||g.year)
-  $('#feature-note').textContent=g.note
   $('.hero-detail').href=permalink(g)
   choices.forEach((b,j)=>b.setAttribute('aria-pressed',index===j))
   if(index)sheets.banner(g.featured,'public/'+g.image+'.jpg')

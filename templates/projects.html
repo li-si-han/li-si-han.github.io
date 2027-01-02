@@ -1,14 +1,7 @@
-<header class="photo-head">
- {{illustration}}
- <div class="wrap">
-  <span class="eyebrow">SELECTED WORK</span>
-  <h1>项目与竞赛</h1>
-  <a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub 主页 {{out}}</a>
- </div>
-</header>
+{{chapter}}
 <div class="wrap">
- <nav class="project-nav" aria-label="项目页目录">
-  <a href="#records">项目档案 <small>{{numrecords}}</small></a><a href="#papers">论文 <small>{{papers}}</small></a><a href="#patents">专利 <small>{{inventions}}</small></a><a href="#cases">项目详解</a><a href="#experiments">在线实验</a>
+ <nav class="project-nav section-tabs section-strip" aria-label="项目页目录">
+  <a href="#records" aria-current="location">项目 <small>{{numrecords}}</small></a><a href="#papers">论文 <small>{{papers}}</small></a><a href="#patents">专利 <small>{{inventions}}</small></a><a href="#cases">项目详解</a><a href="#experiments">在线实验</a>
  </nav>
  <section id="records" class="records">
   <div class="record-header"><h2>项目档案</h2><div class="project-filters interactive" role="group" aria-label="按立项或竞赛类型筛选">{{filters}}</div></div>

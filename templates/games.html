@@ -1,42 +1,22 @@
 <div class="arcade">
- <section id="arcade" class="spotlight" aria-label="三款精选游戏" aria-roledescription="轮播">
-  <div class="feature-art">
-   <picture>
-    <source type="image/avif" srcset="{{banner}}" sizes="{{sizes}}">
-    <img id="cover" class="hero-art full-art" src="thumbs/arcade.jpg" data-back="{{game_img}}" fetchpriority="high" alt="">
-   </picture>
-  </div>
-  <div class="wrap feature-wrap">
-   <div class="feature-text" aria-live="polite" aria-atomic="true">
-    <div class="feature-kicker">{{star}}<strong id="honor">个人最佳</strong><span id="edition" lang="en">{{edition}}</span><time id="feature-year" datetime="{{year}}">{{year}}</time></div>
-    <h1>{{game_name}}</h1>
-    <p id="feature-note">{{note}}</p>
-   </div>
-   <div class="feature-actions">
-    <a href="public/0.jpg" class="hero-detail">查看详情 {{out}}</a>
-    <a href="#collection" class="go-games">浏览游戏墙 {{arrow}}</a>
-   </div>
-   <div class="carousel interactive" role="group" aria-label="切换精选游戏">
-    <button class="turn" aria-label="上一个游戏">{{arrow}}</button>
-    <div class="featured-covers">{{featured}}</div>
-    <button class="turn" aria-label="下一个游戏">{{arrow}}</button>
-   </div>
-  </div>
- </section>
+ {{chapter}}
  <div class="wrap">
   <section class="regulars" aria-labelledby="frequent-title">
-   <div class="games-head">
-    <h2 id="frequent-title">{{game}}常玩游戏</h2>
+   <div class="section-strip">
+    <nav class="section-tabs" aria-label="游戏页目录">
+     <a id="frequent-title" href="#frequent" aria-current="location">常玩游戏 <small>{{n_regular}}</small></a>
+     <a href="#collection">全部游戏 <small>{{games}}</small></a>
+    </nav>
     <div class="rail-nav interactive">
      <button aria-label="常玩游戏向左翻页">{{arrow}}</button>
      <button aria-label="常玩游戏向右翻页">{{arrow}}</button>
     </div>
    </div>
-   <div class="frequent-list">{{regulars}}</div>
+   <div class="frequent-list" id="frequent">{{regulars}}</div>
   </section>
   <section id="collection" aria-labelledby="library-title">
    <div class="games-head library-head">
-    <h2 id="library-title">游戏墙 <small>{{games}} 款或系列</small></h2>
+    <h2 id="library-title">游戏库 <small>{{games}} 款或系列</small></h2>
     <div class="release-tools interactive">
      <select id="release-order" aria-label="按发行年份排序"><option value="">默认顺序</option><option value="new">新作优先</option><option value="old">老作优先</option></select>
      <button class="shuffle-game" id="shuffle">{{dice}} 随机一款</button>

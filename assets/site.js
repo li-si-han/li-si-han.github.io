@@ -215,6 +215,7 @@ kinds.forEach(b=>b.onclick=()=>{
 cmd.oninput=find
 cmd.onkeydown=e=>{
  if(e.isComposing)return
+ if(e.key==='Escape'){e.preventDefault();terminal.close();return}
  if(e.key==='Enter'){
   e.preventDefault()
   if(cmd.value.trim()==='exit')terminal.close()
@@ -239,3 +240,24 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();openSearch()
  }
 })
+
+// In-page links follow the part of the directory that the visitor is reading.
+const jumpLinks=$$('.section-tabs a[href^="#"]')
+if(jumpLinks.length){
+ const sections=jumpLinks.map(a=>document.getElementById(a.hash.slice(1)))
+ let active=0,scheduled=false
+ function markSection(){
+  scheduled=false
+  const edge=$('.top').getBoundingClientRect().bottom+34
+  const index=Math.max(0,sections.findLastIndex(el=>el&&el.getBoundingClientRect().top<=edge))
+  if(index===active)return
+  jumpLinks[active].removeAttribute('aria-current')
+  jumpLinks[index].setAttribute('aria-current','location')
+  active=index
+ }
+ function schedule(){
+  if(!scheduled){scheduled=true;requestAnimationFrame(markSection)}
+ }
+ for(const event of ['scroll','resize','pageshow'])addEventListener(event,schedule,{passive:true})
+ schedule()
+}

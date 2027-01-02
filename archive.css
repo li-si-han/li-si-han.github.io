@@ -1,29 +1,7 @@
-.banner{position:relative;isolation:isolate;overflow:hidden;border-radius:19px;margin:34px 0 46px;color:white;background:#171923}
-.banner img{position:absolute;z-index:0;inset:0;height:100%;object-fit:cover}
-.banner:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0d1320ec 2%,#0d1320c4 27%,transparent 65%),linear-gradient(0deg,#1019267a,transparent 40%)}
-#screen{background:linear-gradient(120deg,#18161c,#472510)}
-#screen img{width:60%;left:auto;object-position:center 15%;mask-image:linear-gradient(90deg,transparent,#000 28%)}
-#screen:after{background:linear-gradient(90deg,#130f16dc 0%,#21121187 36%,transparent 68%)}
-.bill{position:relative;z-index:2;padding:clamp(48px,5vw,85px) 5%;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.bill h1{font-size:clamp(42px,4.3vw,69px);line-height:1.2}
-.bill .eyebrow{color:#bcdffe}
-#screen .eyebrow{color:#ffd0ab}
-.bill .source{font-size:14px;color:#fff4e6;display:flex;align-items:center;gap:8px}
-.bill .source:hover{text-decoration:underline}
-.glass{display:flex;align-items:center;gap:10px;padding:11px 18px;background:#fff2dc;color:#261712;font-weight:600;font-size:15px;border-radius:9px;margin-top:10px}
-.glass:hover{color:#15171d;background:white}
-.carousel{display:flex;align-items:center;gap:16px;font:600 14px ui-monospace,monospace;margin-top:30px}
-.carousel button{height:45px;width:45px;border-radius:50%;font-size:20px;border:1px solid #ffffff9a;background:#0a111e66}
-.carousel button:hover{color:#111521;background:white}
-.archive-head,.switches{display:flex;align-items:center;gap:10px}
-.archive-head{margin-bottom:22px;justify-content:space-between}
-.archive-head .outline{padding:9px 14px}
 .switches{margin-right:auto;gap:26px}
 .switches button{padding:8px 0;min-height:44px}
 .switches button[aria-pressed=true]{box-shadow:inset 0 -3px;font-weight:700;color:var(--brand)}
 .switches span{font-size:.82em;font-weight:500}
-.archive .toolbar{border-bottom:1px solid var(--line);padding-bottom:14px}
-.archive .field{max-width:325px}
 .posters,.game-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 18px}
 .game-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tile,.movie{min-width:0;position:relative}
@@ -68,33 +46,37 @@ textarea{width:100%;resize:vertical;min-height:90px}
 @media(max-width:1000px){
  .posters{grid-template-columns:repeat(4,minmax(0,1fr))}
  .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .archive .field{max-width:260px}
 }
 @media(max-width:840px){
  .switches{width:100%}
- .archive .field{max-width:none}
 }
 @media(max-width:740px){
- .banner{margin:22px 0 32px;border-radius:14px}
- .banner .hero-art,#screen .hero-art{width:100%;height:52vw;mask-image:linear-gradient(black 61%,transparent)}
- .banner:after,#screen:after{background:linear-gradient(0deg,#0e121b 15%,transparent 65%)}
- #screen:after{background:linear-gradient(0deg,#231618 10%,transparent 62%)}
- .bill{padding:42vw 6% 25px;gap:7px}
- .bill h1{font-size:clamp(30px,8.9vw,48px)}
- .bill .eyebrow{font-size:11px}
- .carousel{margin-top:9px}
- .archive-head{margin-bottom:12px}
- .archive-head .outline{font-size:13px;padding:7px 9px}
  .posters{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
  .movie b,.tile b{font-size:14px}
  .pin{width:30px;height:30px;font-size:14px;right:4px;top:4px}
  .sheet{margin-bottom:6px}
- .archive .toolbar select{flex:1}
- .archive .toolbar{padding-bottom:10px}
  .result-line{margin:11px 0}
  .random-item{gap:14px}
  .random-item h2{font-size:20px}
  .random-item+div{gap:8px}
 }
 @media(max-width:365px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}.line{gap:8px}.line button{padding:9px}}
+.film-actions,.film-actions button{display:flex;gap:8px;align-items:center}
+.film-actions{gap:24px}
+.film-actions button{min-height:40px;font-size:14px;font-weight:550}
+.film-actions i{font-style:normal}
+.film-actions .ico{width:18px;height:18px}
+#savedCount:empty{display:none}
+#savedCount:not(:empty){color:var(--brand)}
+.archive .toolbar select{min-width:136px}
+.archive .result-line{margin:10px 0 16px}
+@media(max-width:740px){
+ .film-actions{gap:6px}
+ .film-actions button{justify-content:center;min-width:36px;gap:2px}
+ .film-actions button{font-size:13px;gap:4px}
+ .film-actions i{display:none}
+ .film-actions .ico{width:16px;height:16px}
+ .film-actions{gap:14px}
+ .archive .toolbar select{min-width:0;flex:1}
+}

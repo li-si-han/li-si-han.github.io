@@ -24,7 +24,7 @@ def masthead(key, src):
     fallback = f'covers/banners/{key}.webp'
     assert (HERE/fallback).is_file()
     width, height = (1600, 900) if key=='yoimiya' else (1200, 675)
-    return f'''<picture class="mast-photo">
+    return f'''<picture class="mast-photo chapter-art">
  <source type="image/avif" srcset="{src}">
  <img src="{fallback}" alt="{BANNERS[key][0]}" fetchpriority="high" width="{width}" height="{height}">
 </picture>'''
