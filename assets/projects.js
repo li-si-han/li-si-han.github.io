@@ -49,12 +49,18 @@ function scope(type){
  dossiers.forEach(d=>d.hidden=!!type&&type!==d.dataset.kind)
 }
 function linked(first=false){
+ const active=new URLSearchParams(location.search).get('scope')
  const row=dossiers.find(d=>'#'+d.id===location.hash)
+ const match=scopes.find(b=>b.dataset.scope===active)
+ scope(match&&(!row||row.dataset.kind===active)?active:'')
  if(row){
-  if(row.hidden)scope('')
   choose(row,true)
- }else if(first)choose(selected)
- if(location.hash==='#patents')$('#patents').open=true
+ }else if(first||selected.hidden)choose(dossiers.find(d=>!d.hidden))
+ const patent=document.getElementById(location.hash.slice(1))
+ if(patent?.closest('#patents')){
+  $('#patents').open=true
+  patent.scrollIntoView({block:'start'})
+ }
 }
 dossiers.forEach(d=>d.querySelector('summary').onclick=e=>{
  e.preventDefault()
@@ -72,8 +78,20 @@ scopes.forEach(b=>b.onclick=()=>{
  scope(b.dataset.scope)
  const first=dossiers.find(d=>!d.hidden)
  choose(first)
- updateQuery({},first.id)
+ updateQuery({scope:b.dataset.scope},first.id)
 })
 wide.addEventListener('change',()=>choose(selected))
 window.addEventListener('hashchange',()=>linked())
 linked(true)
+$('#records').addEventListener('click',async e=>{
+ const a=e.target.closest('.permalink')
+ if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ const url=new URL(a.href)
+ url.search=''
+ try{
+  await navigator.clipboard.writeText(url.href)
+  a.textContent='已复制'
+  setTimeout(()=>a.textContent='复制链接',1800)
+ }catch{prompt('复制项目链接',url.href)}
+})

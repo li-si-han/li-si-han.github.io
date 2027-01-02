@@ -114,3 +114,13 @@
  .hero p{font-size:13px}
  .hero h1{font-size:55px}
 }
+.highlights{border:0;padding-top:0;margin-top:clamp(30px,3vw,52px)}
+.lab-start{margin-top:clamp(26px,3vw,48px);border-top:1px solid var(--line);padding-top:clamp(28px,3vw,48px)}
+#writing .pick img{width:34%;aspect-ratio:1.9;object-fit:cover;border-radius:6px;flex:none;height:auto}
+#writing .pick,#projects .mini-work{min-height:125px}
+#writing .pick:hover b,.mini-work:hover h3{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+@media(max-width:1080px){
+ #writing .pick,#projects .mini-work{min-height:0;gap:12px}
+ #writing .pick img{width:30%}
+}
+@media(max-width:440px){#writing .pick img{width:28%}#writing .pick b{text-wrap:balance}#writing .pick small{font-size:12px}}

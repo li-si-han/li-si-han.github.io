@@ -7,7 +7,7 @@
 <meta name="description" content="按主题阅读 Agent 与 RAG、深度学习、Python、工程实践系列，直达小李同学_LSH 的 CSDN 原文。">
 <meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="https://li-si-han.github.io/blog.html">
-<link rel="icon" href="assets/mark.svg?v=r12">
+<link rel="icon" href="assets/mark.svg?v=r13">
 <meta property="og:title" content="技术博客 · 李思涵">
 <meta property="og:description" content="按主题阅读 Agent 与 RAG、深度学习、Python、工程实践系列，直达小李同学_LSH 的 CSDN 原文。">
 <meta property="og:url" content="https://li-si-han.github.io/blog.html">
@@ -161,6 +161,28 @@ kbd{background:transparent;border:1px solid var(--line)}
 @media(max-width:385px){.bar nav{gap:3.15vw}}
 body:focus{outline:none}
 .bar .brand{width:fit-content;min-height:42px}
+#search-groups{display:flex;gap:6px;margin-top:12px}
+#search-groups button,#more-hits{padding:7px 14px;font-size:14px;border-radius:8px;font-weight:550}
+#search-groups [aria-pressed=true],#more-hits:hover{background:var(--ink);color:var(--paper)}
+#more-hits{width:100%;color:var(--brand);background:var(--tint);margin-top:6px}
+#hits{overscroll-behavior:contain}
+#hits small{min-width:0;font-variant-numeric:tabular-nums}
+#hits small:last-child{text-align:right}
+#cmd-status{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:560px){
+ #terminal{margin:4dvh auto auto;padding:15px;max-height:90dvh}
+ #search-groups button{flex:1;padding-inline:2px}
+ #hits a{padding:10px 6px;gap:10px;font-size:14px}
+ #hits small:last-child{max-width:55px}
+ #cmd-status{font-size:12px}
+ #command{font-size:16px}
+}
+.wall-top{position:fixed;bottom:24px;right:2vw;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;z-index:5;box-shadow:0 5px 20px #07102726;background:var(--ink);color:var(--bg)}
+.wall-top:hover{background:var(--brand);color:var(--bg)}
+.wall-top .ico{transform:rotate(-90deg)}
+@media(max-width:740px){
+ .wall-top{right:10px;bottom:calc(14px + env(safe-area-inset-bottom));width:38px;height:38px}
+}
 </style>
 <style>.highlights,.about{display:grid;grid-template-columns:1.07fr 1fr;gap:7%;margin-top:42px}
 .section-head{margin-bottom:10px}
@@ -408,6 +430,35 @@ body:focus{outline:none}
  #topics a{font-size:clamp(12px,3.35vw,14px);white-space:nowrap;padding:9px clamp(2px,1.05vw,5px)}
 }
 @media(max-width:359px){#topics a{padding-inline:2px;letter-spacing:-.02em}#guide h2{text-wrap:balance}}
+.journal-entry{position:relative;min-width:0}
+.guide-links,.save-story,#read-later{display:flex;align-items:center;gap:7px}
+.guide-links{gap:16px;flex-wrap:wrap;margin-top:12px}
+.guide-links #guide-action{margin-top:0}
+.save-story,#read-later{font-size:14px;font-weight:550;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:7px 11px;min-height:38px;white-space:nowrap}
+.save-story .ico,#read-later .ico{width:17px;height:17px}
+.journal-entry .save-story{position:absolute;top:24px;right:0;padding:0;width:38px;justify-content:center;border-radius:50%;background:var(--paper)}
+.journal-entry .story>div{flex:1}
+#stories:not(.tiles) .story{padding-right:48px}
+.tiles .save-story{top:10px;right:10px}
+.save-story:hover,#read-later:hover,.save-story[aria-pressed=true],#read-later[aria-pressed=true]{background:var(--tint);border-color:var(--brand);color:var(--brand)}
+.save-story[aria-pressed=true] svg,#read-later[aria-pressed=true] svg{fill:currentColor}
+#directory .result-line{flex-wrap:wrap;gap:8px 14px}
+#directory .reset{margin-left:auto}
+#save-note{color:var(--muted);font-size:14px}
+@media(max-width:740px){
+ #directory .result-line{font-size:12px;gap:6px 9px}
+ .journal-entry .save-story{top:15px;width:34px;min-height:34px}
+ #stories:not(.tiles) .story{padding-right:0}
+ #stories:not(.tiles) .story small{padding-right:37px;min-height:24px;align-items:center}
+ #stories:not(.tiles) .story h3{margin-top:6px;text-wrap:balance}
+ #stories:not(.tiles) .story h3 .ico{display:none}
+ #stories:not(.tiles) .story .cover{width:28%}
+ #stories:not(.tiles) .journal-entry .save-story{top:12px}
+ #directory .toolbar .field input{font-size:16px}
+ #read-later,.guide-links .save-story{font-size:13px;padding:6px 9px}
+ .guide-links{gap:12px}
+ .guide-links #guide-action{font-size:14px}
+}
 </style>
 <noscript><style>.interactive{display:none!important}</style></noscript>
 
@@ -417,7 +468,7 @@ body:focus{outline:none}
 <a class="skip" href="#content">跳至正文</a>
 <header class="top">
  <div class="wrap bar">
-  <a class="brand" href="./" aria-label="返回主页"><img width="32" height="32" src="assets/mark.svg?v=r12" alt=""></a>
+  <a class="brand" href="./" aria-label="返回主页"><img width="32" height="32" src="assets/mark.svg?v=r13" alt=""></a>
   <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html" aria-current="page">博客</a><a href="projects.html">项目</a><a href="movies.html">电影</a><a href="games.html">游戏</a></nav>
   <div class="actions">
    <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
@@ -448,7 +499,9 @@ body:focus{outline:none}
    <section id="guide" aria-label="主题导读">
     <div><span class="eyebrow" id="guide-tag">推荐阅读　/　深度学习</span>
      <h2 id="guide-name">6 张错例全改对，模型却只会猜 9</h2><p id="guide-description">用同一个分类器做两次 LoRA 微调。复现 32 步训练，看看为什么损失下降，答对的题却变少了。</p>
-     <a id="guide-action" href="forgetting.html">阅读实验手记 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+     <div class="guide-links"><a id="guide-action" href="forgetting.html">阅读实验手记 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <button class="save-story interactive" id="guide-save" hidden><svg class="ico i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z"/></svg><span>稍后读</span></button>
+     </div>
     </div>
     <figure id="proof" hidden>
      <figcaption>手写样本 <b>9</b><span>MNIST</span></figcaption>
@@ -481,24 +534,25 @@ body:focus{outline:none}
      <select aria-label="文章排序" id="order"><option value="read">阅读顺序</option><option value="new">最新发布</option><option value="old">最早发布</option></select>
      <button id="layout" class="icon-btn" aria-label="切换图文视图" title="切换图文视图"><svg class="ico i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><svg class="ico i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
     </div>
-    <div class="result-line"><span role="status" id="result">全部文章 · 19 篇</span><button class="reset" hidden>清除筛选</button></div>
+    <div class="result-line"><button class="interactive" id="read-later" aria-pressed="false" title="仅保存在当前浏览器"><svg class="ico i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5Z"/></svg> 稍后读 <b>0</b></button><span role="status" id="result">全部文章 · 19 篇</span><button class="reset" hidden>清除筛选</button></div>
+    <div id="save-note" role="status"></div>
     <div id="stories"><a class="story" href="forgetting.html" data-id="19" data-topic="深度学习" title="LoRA 微调与灾难性遗忘">
-<img class="cover" src="covers/adapter.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/adapter.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>站内实验手记 · 第 01 篇<time>2027-01-01</time></small><h3>6 张错例全改对，模型却只会猜 9 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3><p>用同一个分类器做两次 LoRA 微调。复现 32 步训练，看看为什么损失下降，答对的题却变少了。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/164458946" rel="noopener noreferrer" target="_blank" data-id="1" data-topic="Python" title="面向对象编程：类·继承·多态·魔术方法">
-<img class="cover" src="covers/1.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/1.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 基础全栈·第 06 篇<time>2026-09-11</time></small><h3>Python 的类、继承与多态 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从类与实例出发，用继承复用行为，再用魔术方法自定义对象的表现。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/164458374" rel="noopener noreferrer" target="_blank" data-id="2" data-topic="Python" title="数据结构：list·tuple·dict·set">
-<img class="cover" src="covers/2.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/2.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 基础全栈·第 05 篇<time>2026-09-09</time></small><h3>列表、元组、字典和集合怎么选？ <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从顺序、可变性、键值映射和去重这几个角度，比较四种常用容器。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/162369088" rel="noopener noreferrer" target="_blank" data-id="3" data-topic="Python" title="流程控制：if·for·while·推导式">
-<img class="cover" src="covers/3.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/3.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 基础全栈·第 03 篇<time>2026-06-29</time></small><h3>从条件分支到推导式 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>把同一段判断写成循环和推导式，梳理 if、for 和 while 各自适合的场景。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/162369885" rel="noopener noreferrer" target="_blank" data-id="4" data-topic="Python" title="函数与作用域：参数·闭包·装饰器·Lambda">
-<img class="cover" src="covers/4.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/4.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 基础全栈·第 04 篇<time>2026-06-27</time></small><h3>函数、闭包与装饰器 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>函数返回之后，内部定义的函数为什么仍能访问外部变量？</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/162243629" rel="noopener noreferrer" target="_blank" data-id="5" data-topic="Python" title="数据类型与运算：数字·字符串·布尔·类型转换">
-<img class="cover" src="covers/5.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/5.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 基础全栈·第 02 篇<time>2026-06-26</time></small><h3>从字符串到数字：类型与运算 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>拆开数字、字符串和布尔值之间的转换规则，看看运算符如何处理不同类型。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/162243592" rel="noopener noreferrer" target="_blank" data-id="6" data-topic="Python" title="全景与环境搭建：从 Guido 的圣诞项目到你的第一行代码">
 <img class="cover" src="covers/photo/write-python.webp" srcset="covers/photo/thumb-write-python.webp 360w, covers/photo/write-python.webp 780w" sizes="auto, (max-width:740px) 32vw, 260px" width="720" height="400" alt="" loading="lazy">
@@ -507,28 +561,28 @@ body:focus{outline:none}
 <img class="cover" src="covers/photo/ocr.webp" srcset="covers/photo/thumb-ocr.webp 360w, covers/photo/ocr.webp 780w" sizes="auto, (max-width:740px) 32vw, 260px" width="720" height="400" alt="" loading="lazy">
 <div><small>多模态大模型系列·第 05 篇<time>2026-06-06</time></small><h3>多模态 Agent 如何读图和看视频？ <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从文字识别到视觉问答，再把图像与视频理解接入智能体。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161352143" rel="noopener noreferrer" target="_blank" data-id="8" data-topic="深度学习" title="推理与部署：量化·缓存·服务化">
-<img class="cover" src="covers/8.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/8.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>多模态大模型系列·第 04 篇<time>2026-06-06</time></small><h3>多模态模型的推理与部署 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>围绕推理内存、缓存和服务接口，理解多模态模型上线的关键选择。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161352282" rel="noopener noreferrer" target="_blank" data-id="9" data-topic="Python" title="综合实战：图像处理流水线提速 120×">
-<img class="cover" src="covers/9.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/9.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 高性能编程·第十篇·收官<time>2026-06-06</time></small><h3>图像处理流水线提速 120× <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>沿着图像处理流水线排查性能瓶颈，理解加速来自哪些环节。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161324161" rel="noopener noreferrer" target="_blank" data-id="10" data-topic="深度学习" title="现代应用：VAE、扩散模型与贝叶斯深度学习的概率本质">
-<img class="cover" src="covers/10.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/10.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>概率论在机器学习中·第八篇·收官<time>2026-06-06</time></small><h3>用概率理解 VAE 与扩散模型 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从潜变量与采样入手，串起变分推断、扩散过程和贝叶斯深度学习。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161321198" rel="noopener noreferrer" target="_blank" data-id="11" data-topic="Agent 与 RAG" title="未来与挑战：GraphRAG·多模态 RAG·Agentic RAG">
-<img class="cover" src="covers/11.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/11.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>RAG 系列·第 06 篇·终篇<time>2026-06-05</time></small><h3>从 GraphRAG 到 Agentic RAG <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>知识图谱怎样把零散的证据串起来？引入智能体后，下一次检索由谁决定？</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161400087" rel="noopener noreferrer" target="_blank" data-id="12" data-topic="深度学习" title="架构全解：多头注意力、FFN、残差连接与 LayerNorm">
-<img class="cover" src="covers/12.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/12.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>Transformer 从零到精通·第二篇<time>2026-06-05</time></small><h3>拆开一个 Transformer Block <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>沿着输入的流向，依次理解多头注意力、前馈网络、残差连接和层归一化。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161319358" rel="noopener noreferrer" target="_blank" data-id="13" data-topic="深度学习" title="实战与前沿：LoRA 微调、DreamBooth、FLUX 与一致性模型">
-<img class="cover" src="covers/13.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/13.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>扩散模型系列·第八篇·收官<time>2026-06-05</time></small><h3>从 LoRA 微调到一致性模型 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>把参数高效微调放回图像生成场景，继续看 DreamBooth、FLUX 和一致性模型。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161378651" rel="noopener noreferrer" target="_blank" data-id="14" data-topic="深度学习" title="GAN vs VAE vs 扩散模型：三大生成范式的完整对决">
-<img class="cover" src="covers/14.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/14.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>GAN 系列·第十篇<time>2026-06-05</time></small><h3>GAN、VAE 与扩散模型如何生成图像？ <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从训练目标和采样路径对照三种生成范式，找到它们各自的代价。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161258640" rel="noopener noreferrer" target="_blank" data-id="15" data-topic="工程实践" title="工程化实战：Vite 配置、TypeScript 最佳实践、自动导入与部署优化">
-<img class="cover" src="covers/15.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/15.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>Vue 3 系列·第八篇·收官<time>2026-06-05</time></small><h3>把 Vue 3 项目部署到生产环境 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>沿着 Vite 配置、TypeScript、自动导入和构建产物，检查上线前的工作。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161330466" rel="noopener noreferrer" target="_blank" data-id="16" data-topic="工程实践" title="生产实践：监控·调优·安全·高可用">
 <img class="cover" src="covers/photo/linux.webp" srcset="covers/photo/thumb-linux.webp 360w, covers/photo/linux.webp 780w" sizes="auto, (max-width:740px) 32vw, 260px" width="720" height="400" alt="" loading="lazy">
@@ -537,7 +591,7 @@ body:focus{outline:none}
 <img class="cover" src="covers/photo/tasks.webp" srcset="covers/photo/thumb-tasks.webp 360w, covers/photo/tasks.webp 780w" sizes="auto, (max-width:740px) 32vw, 260px" width="720" height="400" alt="" loading="lazy">
 <div><small>DeepAgents 系列·第 05 篇<time>2026-06-04</time></small><h3>DeepAgents 的四类真实任务 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>用代码、数据、浏览器和研究任务，理解智能体如何在不同工具之间交接工作。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161319063" rel="noopener noreferrer" target="_blank" data-id="18" data-topic="Agent 与 RAG" title="未来与挑战：Agent 基础模型·安全对齐·Agent 经济">
-<img class="cover" src="covers/18.svg?v=folio2" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/18.svg?v=folio3" width="720" height="400" alt="" loading="lazy">
 <div><small>DeepAgents 系列·第 06 篇·终篇<time>2026-06-04</time></small><h3>智能体的安全边界 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从基础模型和权限控制出发，讨论安全对齐和智能体经济。</p></div></a></div>
    </section>
   </div>
@@ -547,17 +601,21 @@ body:focus{outline:none}
 <ul><li><a href="https://uploadstatic-sea.mihoyo.com/contentweb/20210817/2021081710584568719.jpg" target="_blank" rel="noopener noreferrer">页头 · 《原神》宵宫与稻妻的夏夜烟花 © HoYoverse ↗</a></li><li><a href="https://unsplash.com/photos/a-close-up-of-a-keyboard-with-a-red-button-k50QmAXR9f8" target="_blank" rel="noopener noreferrer">机械键盘上的回车键 · Devang Saklani ↗</a></li><li><a href="https://unsplash.com/photos/mathematical-equations-are-shown-on-a-printed-page-gAMIz0WKLgI" target="_blank" rel="noopener noreferrer">书页中待识别的数学公式 · Bozhin Karaivanov ↗</a></li><li><a href="https://unsplash.com/photos/a-close-up-of-a-rack-of-computer-equipment-eqd0f78u9nI" target="_blank" rel="noopener noreferrer">机柜内的网络设备 · Tyler ↗</a></li><li><a href="https://unsplash.com/photos/an-open-notebook-and-pens-on-a-desk-hBdaqrr5Z3k" target="_blank" rel="noopener noreferrer">摊开的笔记本与文具 · Kelly Sikkema ↗</a></li></ul></details>
 </div>
 </main>
+ <a class="wall-top interactive" href="#top" aria-label="返回页面顶部" hidden><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 <footer>
  <div class="wrap foot">
-  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r12" alt="">Sihan Li</a>
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r13" alt="">Sihan Li</a>
   <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>
 </footer>
-<dialog id="terminal" aria-labelledby="commandTitle">
+<dialog id="terminal" data-index="e69f2ceb" aria-labelledby="commandTitle">
  <div class="modal-top"><strong id="commandTitle">全站搜索</strong><button class="close icon-btn" aria-label="关闭搜索"><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
  <div class="cmd-field"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input autocomplete="off" id="command" type="search" placeholder="搜项目、文章、影视或游戏" aria-label="搜索全站" aria-controls="hits"></div>
- <div id="hits"></div><div id="cmd-status" role="status"></div>
+ <div id="search-groups" role="group" aria-label="搜索范围">
+  <button data-kind="">全部</button><button data-kind="tech">技术</button><button data-kind="cinema">影视</button><button data-kind="games">游戏</button>
+ </div>
+ <div id="hits"></div><button id="more-hits" hidden>显示更多</button><div id="cmd-status" role="status"></div>
  <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
 </dialog>
 <script type="application/json" id="data-topics">[{"name":"Agent 与 RAG","title":"从检索到工具调用","lead":"先看检索如何串起证据，再看智能体如何调用工具、读图和处理权限。","steps":[11,17,7,18]},{"name":"深度学习","title":"从微调实验到模型部署","lead":"从六张手写错例出发，再读注意力、生成模型和部署时的取舍。","steps":[19,12,10,14,13,8]},{"name":"Python","title":"从第一行代码到性能优化","lead":"按基础全栈系列的章节顺序阅读，最后用一条图像处理流水线练习性能优化。","steps":[6,5,3,4,2,1,9]},{"name":"工程实践","title":"从打包上线到服务维护","lead":"先把前端构建成可部署的产物，再了解 Linux 服务的监控与调优。","steps":[15,16]}]</script><script type="application/json" id="data-articles">[{"id":"forgetting","local":true,"title":"LoRA 微调与灾难性遗忘","series":"站内实验手记 · 第 01 篇","date":"2027-01-01","tag":"深度学习","cover":19,"art":"adapter","headline":"6 张错例全改对，模型却只会猜 9","intro":"用同一个分类器做两次 LoRA 微调。复现 32 步训练，看看为什么损失下降，答对的题却变少了。"},{"id":"164458946","title":"面向对象编程：类·继承·多态·魔术方法","series":"Python 基础全栈·第 06 篇","date":"2026-09-11","tag":"Python","cover":1,"headline":"Python 的类、继承与多态","intro":"从类与实例出发，用继承复用行为，再用魔术方法自定义对象的表现。"},{"id":"164458374","title":"数据结构：list·tuple·dict·set","series":"Python 基础全栈·第 05 篇","date":"2026-09-09","tag":"Python","cover":2,"headline":"列表、元组、字典和集合怎么选？","intro":"从顺序、可变性、键值映射和去重这几个角度，比较四种常用容器。"},{"id":"162369088","title":"流程控制：if·for·while·推导式","series":"Python 基础全栈·第 03 篇","date":"2026-06-29","tag":"Python","cover":3,"headline":"从条件分支到推导式","intro":"把同一段判断写成循环和推导式，梳理 if、for 和 while 各自适合的场景。"},{"id":"162369885","title":"函数与作用域：参数·闭包·装饰器·Lambda","series":"Python 基础全栈·第 04 篇","date":"2026-06-27","tag":"Python","cover":4,"headline":"函数、闭包与装饰器","intro":"函数返回之后，内部定义的函数为什么仍能访问外部变量？"},{"id":"162243629","title":"数据类型与运算：数字·字符串·布尔·类型转换","series":"Python 基础全栈·第 02 篇","date":"2026-06-26","tag":"Python","cover":5,"headline":"从字符串到数字：类型与运算","intro":"拆开数字、字符串和布尔值之间的转换规则，看看运算符如何处理不同类型。"},{"id":"162243592","title":"全景与环境搭建：从 Guido 的圣诞项目到你的第一行代码","series":"Python 基础全栈·第 01 篇","date":"2026-06-24","tag":"Python","cover":6,"photo":"write-python","headline":"从环境搭建到第一行 Python","intro":"从解释器、虚拟环境到第一个脚本，搭好后续练习共用的开发环境。"},{"id":"161352100","title":"应用与 Agent：VQA·OCR·视频理解·多模态 Agent","series":"多模态大模型系列·第 05 篇","date":"2026-06-06","tag":"Agent 与 RAG","cover":7,"photo":"ocr","headline":"多模态 Agent 如何读图和看视频？","intro":"从文字识别到视觉问答，再把图像与视频理解接入智能体。"},{"id":"161352143","title":"推理与部署：量化·缓存·服务化","series":"多模态大模型系列·第 04 篇","date":"2026-06-06","tag":"深度学习","cover":8,"headline":"多模态模型的推理与部署","intro":"围绕推理内存、缓存和服务接口，理解多模态模型上线的关键选择。"},{"id":"161352282","title":"综合实战：图像处理流水线提速 120×","series":"Python 高性能编程·第十篇·收官","date":"2026-06-06","tag":"Python","cover":9,"headline":"图像处理流水线提速 120×","intro":"沿着图像处理流水线排查性能瓶颈，理解加速来自哪些环节。"},{"id":"161324161","title":"现代应用：VAE、扩散模型与贝叶斯深度学习的概率本质","series":"概率论在机器学习中·第八篇·收官","date":"2026-06-06","tag":"深度学习","cover":10,"headline":"用概率理解 VAE 与扩散模型","intro":"从潜变量与采样入手，串起变分推断、扩散过程和贝叶斯深度学习。"},{"id":"161321198","title":"未来与挑战：GraphRAG·多模态 RAG·Agentic RAG","series":"RAG 系列·第 06 篇·终篇","date":"2026-06-05","tag":"Agent 与 RAG","cover":11,"headline":"从 GraphRAG 到 Agentic RAG","intro":"知识图谱怎样把零散的证据串起来？引入智能体后，下一次检索由谁决定？"},{"id":"161400087","title":"架构全解：多头注意力、FFN、残差连接与 LayerNorm","series":"Transformer 从零到精通·第二篇","date":"2026-06-05","tag":"深度学习","cover":12,"headline":"拆开一个 Transformer Block","intro":"沿着输入的流向，依次理解多头注意力、前馈网络、残差连接和层归一化。"},{"id":"161319358","title":"实战与前沿：LoRA 微调、DreamBooth、FLUX 与一致性模型","series":"扩散模型系列·第八篇·收官","date":"2026-06-05","tag":"深度学习","cover":13,"headline":"从 LoRA 微调到一致性模型","intro":"把参数高效微调放回图像生成场景，继续看 DreamBooth、FLUX 和一致性模型。"},{"id":"161378651","title":"GAN vs VAE vs 扩散模型：三大生成范式的完整对决","series":"GAN 系列·第十篇","date":"2026-06-05","tag":"深度学习","cover":14,"headline":"GAN、VAE 与扩散模型如何生成图像？","intro":"从训练目标和采样路径对照三种生成范式，找到它们各自的代价。"},{"id":"161258640","title":"工程化实战：Vite 配置、TypeScript 最佳实践、自动导入与部署优化","series":"Vue 3 系列·第八篇·收官","date":"2026-06-05","tag":"工程实践","cover":15,"headline":"把 Vue 3 项目部署到生产环境","intro":"沿着 Vite 配置、TypeScript、自动导入和构建产物，检查上线前的工作。"},{"id":"161330466","title":"生产实践：监控·调优·安全·高可用","series":"Linux 系列·第 06 篇·终篇","date":"2026-06-05","tag":"工程实践","cover":16,"photo":"linux","headline":"Linux 服务上线之后","intro":"如何看资源、定位瓶颈，再把调优、安全和高可用纳入日常维护。"},{"id":"161319032","title":"真实世界应用：代码·数据·浏览器·研究","series":"DeepAgents 系列·第 05 篇","date":"2026-06-04","tag":"Agent 与 RAG","cover":17,"photo":"tasks","headline":"DeepAgents 的四类真实任务","intro":"用代码、数据、浏览器和研究任务，理解智能体如何在不同工具之间交接工作。"},{"id":"161319063","title":"未来与挑战：Agent 基础模型·安全对齐·Agent 经济","series":"DeepAgents 系列·第 06 篇·终篇","date":"2026-06-04","tag":"Agent 与 RAG","cover":18,"headline":"智能体的安全边界","intro":"从基础模型和权限控制出发，讨论安全对齐和智能体经济。"}]</script>
@@ -592,6 +650,14 @@ $('.back').addEventListener('click',event=>{
  window.scrollTo({top:0,left:0,behavior:'instant'})
  if(location.hash)updateQuery({},'')
 })
+const jumpTop=$('.wall-top')
+jumpTop.onclick=e=>{e.preventDefault();$('.back').click()}
+function floatTop(){
+ const hide=scrollY<innerHeight*1.25||scrollY+innerHeight>=document.documentElement.scrollHeight-100
+ if(jumpTop.hidden!==hide)jumpTop.hidden=hide
+}
+addEventListener('scroll',floatTop,{passive:true})
+addEventListener('pageshow',floatTop)
 // Fetch the destination on intent, without downloading every section on entry.
 if(!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
  const hints=new Set()
@@ -606,8 +672,11 @@ if(!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveTy
   if(!url.endsWith('.html'))continue
   for(const type of ['pointerenter','focus','touchstart'])a.addEventListener(type,()=>warm(url),{once:true,passive:true})
  }
- if(document.body.classList.contains('index')&&document.visibilityState==='visible'){
-  (window.requestIdleCallback||window.setTimeout)(()=>warm('blog.html'))
+ if(document.body.classList.contains('index')&&document.visibilityState==='visible'&&matchMedia('(hover:hover)').matches){
+  window.addEventListener('load',()=>{
+   const idle=window.requestIdleCallback||window.setTimeout
+   idle(()=>warm('blog.html'))
+  },{once:true})
  }
 }
 function downloadError(target) {
@@ -672,59 +741,98 @@ const commands=[
  ['关于','关于我','./#about','about']
 ]
 const terminal=$('#terminal'),cmd=$('#command'),hits=$('#hits')
-let selectedHit=0,epoch=0
-function show(rows){
- hits.replaceChildren()
- rows.forEach(([kind,title,url],i)=>{
+const kinds=$$('#search-groups button'),moreHits=$('#more-hits'),cmdStatus=$('#cmd-status')
+let selectedHit=0,epoch=0,searchKind='',catalogRequest,resultsList=[]
+function searchCatalog(){
+ if(!catalogRequest)catalogRequest=fetch('content/search.json?v='+terminal.dataset.index)
+  .then(r=>{if(!r.ok)throw Error();return r.json()})
+  .then(({tech,games,cinema})=>{
+    const rows=[]
+    function add(group,[kind,title,url,terms='',year=''],alias=''){
+     rows.push({group,entry:[kind,title,url,year],name:normalize(title),
+      year:String(year),text:normalize([kind,title,terms].join('|')),alias:normalize(alias),words:alias.split(' ').map(normalize)})
+    }
+    tech.forEach(row=>add('tech',row))
+    games.forEach(([name,id,alias,terms,y])=>add('games',['游戏',name,'games.html?game='+id,terms,y],alias))
+    cinema.forEach((pool,k)=>pool.forEach(([id,name,y])=>{
+     add('cinema',[k?'剧集':'电影',name,'movies.html?subject='+id+'#collection','',y||''])
+    }))
+    return rows
+  }).catch(()=>{catalogRequest=null;return null})
+ return catalogRequest
+}
+function appendHits(){
+ const start=hits.childElementCount
+ for(const [kind,title,url,meta] of resultsList.slice(start,start+30)){
   const a=document.createElement('a')
   a.href=url
-  a.innerHTML='<small></small><span></span>↗'
+  a.innerHTML='<small></small><span></span><small></small>'
   a.firstChild.textContent=kind
   a.children[1].textContent=title
-  if(a.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer'}
+  a.lastChild.textContent=meta||'→'
+  if(a.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer';a.lastChild.textContent+=' ↗'}
   a.onclick=()=>terminal.close()
-  if(i===0)a.className='active'
   hits.append(a)
- })
+ }
+ moreHits.hidden=hits.childElementCount>=resultsList.length
+}
+function highlightHit(i){
+ hits.children[selectedHit]?.classList.remove('active')
+ selectedHit=i
+ const a=hits.children[i]
+ if(!a)return
+ a.classList.add('active')
+ a.scrollIntoView({block:'nearest'})
+ cmdStatus.textContent=(i+1)+' / '+resultsList.length+'　'+a.innerText.replace(/\n/g,' ')
+}
+moreHits.onclick=()=>{
+ const next=hits.childElementCount
+ appendHits()
+ cmd.focus({preventScroll:true})
+ highlightHit(next)
+}
+function show(rows,message=''){
+ resultsList=rows
+ hits.replaceChildren()
  selectedHit=0
+ appendHits()
+ hits.firstElementChild?.classList.add('active')
  hits.scrollTop=0
- $('#cmd-status').textContent=rows.length?'':'没有匹配的结果，试试 RAG、泰坦或沙丘。'
+ cmdStatus.textContent=message||(rows.length?'共 '+rows.length+' 项':'没有匹配的结果，试试 RAG、泰坦或沙丘。')
 }
 async function find(){
  const id=++epoch
  const raw=cmd.value.trim(),q=raw.toLowerCase()
- if(!q){show(commands);return}
+ kinds.forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===searchKind))
+ const quick=commands.map(r=>r.slice(0,3))
+ if(!q&&!searchKind){show(quick,'输入标题、关键词或年份，也可以选择分类浏览。');return}
  const route=commands.find(r=>q.startsWith(r[3]+' '))
- if(route&&['movies','games','blog'].includes(route[3])){
+ if(!searchKind&&route&&['movies','games','blog'].includes(route[3])){
   const arg=raw.slice(route[3].length+1)
   show([[route[0],'搜索 '+arg,route[2]+'?q='+encodeURIComponent(arg)]])
   return
  }
- const direct=commands.filter(r=>matches(r.join(' '),q))
- show(direct)
- $('#cmd-status').textContent='正在搜索…'
- const groups=await Promise.allSettled(['projects','articles','games','cinema','portfolio'].map(loadData))
+ const direct=searchKind?[]:quick.filter((r,i)=>matches(r.join(' ')+' '+commands[i][3],q))
+ show([],'正在搜索…')
+ const catalog=await searchCatalog()
  if(id!==epoch)return
- const [work,posts,games,cinema,portfolio]=groups.map(r=>r.value||[])
- const more=[]
- function add(kind,name,href,terms=''){
-   if(!matches(name+' '+terms,q))return
-   more.push([kind,name,href,normalize(name)===normalize(q)?0:normalize(name).includes(normalize(q))?1:2])
+ if(!catalog){show(direct.length?direct:quick,'目录加载失败，重新输入即可重试。');return}
+ const terms=q.split(/\s+/).map(w=>normalize(w).replace(/^(\d{4})年$/,'$1'))
+ const key=terms.join('')
+ const found=[]
+ for(const r of catalog){
+  if(searchKind&&searchKind!==r.group)continue
+  if(!terms.every(w=>r.text.includes(w)||(/^\d{4}$/.test(w)&&r.year.includes(w))||(/^[a-z0-9]{1,3}$/.test(w)?r.words.includes(w):r.alias.includes(w))))continue
+  const rank=!key?0:r.name===key||r.words.includes(key)?0:r.name.includes(key)||r.alias.includes(key)?1:2
+  found.push({rank,entry:r.entry})
  }
- work.forEach(p=>add('项目',p.title,p.id+'.html',p.short+p.tags.join(' ')+p.intro))
- portfolio.forEach(p=>add(p.kind,p.title,'projects.html#'+p.id,[p.subject,p.type,p.summary,...p.notes].join(' ')))
- posts.forEach(a=>add('文章',a.headline,a.local?a.id+'.html':'https://sihanli.blog.csdn.net/article/details/'+a.id,a.title+' '+a.series+' '+a.tag+' '+a.intro))
- games.forEach(g=>{
-   const alias=g.alias||''
-   // For short abbreviations prefer whole aliases over fragments of other titles.
-   const short=/^[a-z0-9]{1,3}$/i.test(q)
-   const aliases=short?alias.split(' ').filter(w=>normalize(w)===q).join(' '):alias
-   add('游戏',g.title,'games.html?game='+g.image,[g.category,aliases,...(g.tags||[])].join(' '))
- })
- cinema.forEach((rows,k)=>rows.forEach(([uid,title,y])=>add(k?'剧集':'电影',title+(y?' · '+y:''),'movies.html?q='+encodeURIComponent(title)+'&type='+(k?'tv':'movie')+'#collection')))
- show([...direct,...more.sort((a,b)=>a[3]-b[3])].slice(0,36))
- if(groups.some(g=>g.status==='rejected'))$('#cmd-status').textContent='部分目录暂未载入。'
+ show([...direct,...found.sort((a,b)=>a.rank-b.rank).map(r=>r.entry)])
 }
+kinds.forEach(b=>b.onclick=()=>{
+ searchKind=b.dataset.kind
+ find()
+ cmd.focus({preventScroll:true})
+})
 cmd.oninput=find
 cmd.onkeydown=e=>{
  if(e.isComposing)return
@@ -734,17 +842,13 @@ cmd.onkeydown=e=>{
   else hits.children[selectedHit]?.click()
  }else if(['ArrowUp','ArrowDown'].includes(e.key)&&hits.children.length){
   e.preventDefault()
-  hits.children[selectedHit].classList.remove('active')
-  selectedHit=(selectedHit+(e.key==='ArrowUp'?-1:1)+hits.children.length)%hits.children.length
-  const a=hits.children[selectedHit]
-  a.classList.add('active')
-  a.scrollIntoView({block:'nearest'})
-  $('#cmd-status').textContent=a.children[1].textContent
+  if(e.key==='ArrowDown'&&selectedHit===hits.childElementCount-1&&!moreHits.hidden)appendHits()
+  highlightHit((selectedHit+(e.key==='ArrowUp'?-1:1)+hits.childElementCount)%hits.childElementCount)
  }
 }
 function openSearch(){
  if($('dialog[open]'))return
- terminal.showModal();cmd.value='';find();cmd.focus()
+ terminal.showModal();cmd.value='';searchKind='';find();cmd.focus();searchCatalog()
 }
 $('#openTerminal').onclick=openSearch
 if($('#find'))$('#find').onclick=openSearch
@@ -780,6 +884,54 @@ async function initBlog(){
  const index=new Map($$('.story').map(el=>[Number(el.dataset.id),el]))
  const records=new Map(articles.map(a=>[a.cover,a]))
  const sheet=plotMistakes()
+ const later=$('#read-later'),guideSave=$('#guide-save'),note=$('#save-note')
+ const entries=new Map(),key='sihan.reading.v1'
+ let onlySaved=false,saved=new Set()
+ function restore(){
+  try{
+   const ids=new Set(JSON.parse(localStorage.getItem(key)||'[]'))
+   saved=new Set(articles.filter(a=>ids.has(a.id)).map(a=>a.id))
+  }catch{note.textContent='浏览器未开放存储，稍后读只在本页有效。'}
+ }
+ function mark(button,a){
+  const active=saved.has(a.id)
+  button.setAttribute('aria-pressed',active)
+  button.title=active?'移出稍后读':'加入稍后读'
+  button.setAttribute('aria-label','稍后读 · '+a.headline)
+  if(button===guideSave)button.querySelector('span').textContent=active?'已保存':'稍后读'
+  button.onclick=()=>{
+   if(!saved.delete(a.id))saved.add(a.id)
+   try{
+    localStorage.setItem(key,JSON.stringify([...saved]))
+    note.textContent=''
+   }catch{note.textContent='浏览器未开放存储，稍后读只在本页有效。'}
+   mark(entries.get(a.cover).lastChild,a)
+   if(onlySaved){
+    const next=entries.get(a.cover).nextElementSibling
+    render()
+    const focus=next?.querySelector('button')||later
+    focus.focus({preventScroll:true})
+   }else if(guideSave.dataset.id===a.id)mark(guideSave,a)
+   later.querySelector('b').textContent=saved.size
+  }
+ }
+ restore()
+ for(const [n,link] of index){
+  const entry=document.createElement('article'),button=document.createElement('button')
+  entry.className='journal-entry'
+  button.className='save-story'
+  button.append(guideSave.querySelector('svg').cloneNode(true))
+  mark(button,records.get(n))
+  entry.append(link,button)
+  entries.set(n,entry)
+ }
+ function restoreList(){
+  restore()
+  for(const [n,entry] of entries)mark(entry.lastChild,records.get(n))
+  render()
+ }
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null)restoreList()})
+ window.addEventListener('pageshow',e=>{if(e.persisted)restoreList()})
  let selected=topics.find(t=>t.name===params.get('topic'))
  let cards=params.get('view')==='grid'
  input.value=params.get('q')||''
@@ -788,7 +940,7 @@ async function initBlog(){
   const q=input.value.trim()
   const topic=selected?.name||''
   $$('#topics a').forEach(a=>{
-   if(a.dataset.topic===topic)a.setAttribute('aria-current','true')
+   if(!onlySaved&&a.dataset.topic===topic)a.setAttribute('aria-current','true')
    else a.removeAttribute('aria-current')
   })
   stories.classList.toggle('tiles',cards)
@@ -796,15 +948,21 @@ async function initBlog(){
   layout.title=cards?'切换到列表视图':'切换到图文视图'
   layout.setAttribute('aria-label',layout.title)
   const orderIds=(selected?[selected]:topics).flatMap(t=>t.steps)
-  const rows=orderIds.map(n=>records.get(n)).filter(a=>matches([a.title,a.headline,a.tag,a.intro,a.series].join(' '),q))
+  const rows=orderIds.map(n=>records.get(n)).filter(a=>(!onlySaved||saved.has(a.id))&&matches([a.title,a.headline,a.tag,a.intro,a.series].join(' '),q))
   if(order.value!=='read')rows.sort((a,b)=>a.date.localeCompare(b.date)*(order.value==='new'?-1:1))
-  if(stories.childElementCount!==rows.length||rows.some((a,i)=>stories.children[i]!==index.get(a.cover)))stories.replaceChildren(...rows.map(a=>index.get(a.cover)))
+  if(stories.childElementCount!==rows.length||rows.some((a,i)=>stories.children[i]!==entries.get(a.cover)))stories.replaceChildren(...rows.map(a=>entries.get(a.cover)))
   $('#result').textContent=rows.length?(topic||'全部文章')+' · '+rows.length+' 篇':'没有找到文章，试试切换主题。'
-  $('#directory .reset').hidden=!(topic||q)
-  $('#guide').hidden=!!q
+  later.setAttribute('aria-pressed',onlySaved)
+  later.querySelector('b').textContent=saved.size
+  if(onlySaved)$('#result').textContent=rows.length?'本机收藏 · '+rows.length+' 篇':q?'未找到收藏的文章':'点击文章旁的书签，保存在当前浏览器。'
+  $('#directory .reset').hidden=!(topic||q||onlySaved)
+  $('#guide').hidden=!!q||onlySaved
   const first=records.get(selected?orderIds[0]:19)
-  const featured=!selected&&!q&&order.value==='new'
-  index.get(19).hidden=featured
+  const featured=!onlySaved&&!selected&&!q&&order.value==='new'
+  entries.get(19).hidden=featured
+  guideSave.hidden=!featured
+  guideSave.dataset.id=first.id
+  mark(guideSave,first)
   if(featured)$('#result').textContent='站内手记 1 篇 · CSDN '+(rows.length-1)+' 篇'
   $('#guide-name').textContent=selected?.title||first.headline
   $('#guide-tag').textContent=selected?'主题导读　/　'+selected.steps.length+' 篇':'推荐阅读　/　'+first.tag
@@ -827,12 +985,18 @@ async function initBlog(){
  $$('#topics a').forEach(a=>a.onclick=e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
   e.preventDefault()
+  onlySaved=false
   selected=topics.find(t=>t.name===a.dataset.topic)
   order.value=selected?'read':'new'
   render()
   if($('.library').getBoundingClientRect().top<0)$('.library').scrollIntoView()
  })
- $('#directory .reset').onclick=()=>{input.value='';selected=null;order.value='new';render();input.focus()}
+ later.onclick=()=>{
+  onlySaved=!onlySaved;input.value='';selected=null;order.value='new'
+  render()
+  $('#directory').scrollIntoView()
+ }
+ $('#directory .reset').onclick=()=>{onlySaved=false;input.value='';selected=null;order.value='new';render();input.focus()}
  layout.onclick=()=>{cards=!cards;render()}
  order.onchange=render;input.oninput=render
  render()

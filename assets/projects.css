@@ -95,3 +95,4 @@ html:not(.js) .divider span{display:none}
  .project-filters{width:100%;justify-content:space-between;gap:1px}
  .project-filters button{padding-inline:3px}
 }
+#patents li:target{background:var(--tint);box-shadow:-4px 0 var(--brand);padding-left:12px}

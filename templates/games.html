@@ -37,7 +37,10 @@
   <section id="collection" aria-labelledby="library-title">
    <div class="games-head library-head">
     <h2 id="library-title">游戏墙 <small>{{games}} 款或系列</small></h2>
-    <button class="shuffle-game interactive" id="shuffle">{{dice}} 随机一款</button>
+    <div class="release-tools interactive">
+     <select id="release-order" aria-label="按发行年份排序"><option value="">默认顺序</option><option value="new">新作优先</option><option value="old">老作优先</option></select>
+     <button class="shuffle-game" id="shuffle">{{dice}} 随机一款</button>
+    </div>
    </div>
    <div class="shelf-tools interactive">
     <div class="switches" role="group" aria-label="游戏分组">
@@ -58,7 +61,6 @@
    <div id="no-games" hidden><p>换个关键词，或试试这些玩法。</p><div class="tag-buttons"><button>开放世界</button><button>跑酷</button><button>塔防</button></div></div>
   </section>
  </div>
- <a class="wall-top interactive" href="#top" aria-label="返回页面顶部" hidden>{{arrow}}</a>
 </div>
 <dialog id="game-view" aria-labelledby="game-title" aria-describedby="game-note">
  <div class="game-shot">

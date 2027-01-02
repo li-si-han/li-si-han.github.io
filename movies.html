@@ -7,7 +7,7 @@
 <meta name="description" content="按片名与年代浏览电影和剧集，随机重温或收藏到浏览器的本地片单。">
 <meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="https://li-si-han.github.io/movies.html">
-<link rel="icon" href="assets/mark.svg?v=r12">
+<link rel="icon" href="assets/mark.svg?v=r13">
 <meta property="og:title" content="电影放映室 · 李思涵">
 <meta property="og:description" content="按片名与年代浏览电影和剧集，随机重温或收藏到浏览器的本地片单。">
 <meta property="og:url" content="https://li-si-han.github.io/movies.html">
@@ -19,7 +19,7 @@ document.documentElement.classList.add('js')
 <script>
 if(location.protocol!=='file:'&&window.fetch&&window.AbortController){
  const params=new URLSearchParams(location.search)
- if(!params.has('q')&&!params.has('era')&&!params.has('sort')){
+ if(!['q','era','sort','subject','game','group','genre'].some(key=>params.has(key))){
   const packs=[location.hash==='#tv'||params.get('type')==='tv'?'film-37':'film-0']
   window.firstSheets=new Map()
   for(const pack of packs){
@@ -175,6 +175,28 @@ kbd{background:transparent;border:1px solid var(--line)}
 @media(max-width:385px){.bar nav{gap:3.15vw}}
 body:focus{outline:none}
 .bar .brand{width:fit-content;min-height:42px}
+#search-groups{display:flex;gap:6px;margin-top:12px}
+#search-groups button,#more-hits{padding:7px 14px;font-size:14px;border-radius:8px;font-weight:550}
+#search-groups [aria-pressed=true],#more-hits:hover{background:var(--ink);color:var(--paper)}
+#more-hits{width:100%;color:var(--brand);background:var(--tint);margin-top:6px}
+#hits{overscroll-behavior:contain}
+#hits small{min-width:0;font-variant-numeric:tabular-nums}
+#hits small:last-child{text-align:right}
+#cmd-status{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:560px){
+ #terminal{margin:4dvh auto auto;padding:15px;max-height:90dvh}
+ #search-groups button{flex:1;padding-inline:2px}
+ #hits a{padding:10px 6px;gap:10px;font-size:14px}
+ #hits small:last-child{max-width:55px}
+ #cmd-status{font-size:12px}
+ #command{font-size:16px}
+}
+.wall-top{position:fixed;bottom:24px;right:2vw;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;z-index:5;box-shadow:0 5px 20px #07102726;background:var(--ink);color:var(--bg)}
+.wall-top:hover{background:var(--brand);color:var(--bg)}
+.wall-top .ico{transform:rotate(-90deg)}
+@media(max-width:740px){
+ .wall-top{right:10px;bottom:calc(14px + env(safe-area-inset-bottom));width:38px;height:38px}
+}
 </style>
 <style>.banner{position:relative;isolation:isolate;overflow:hidden;border-radius:19px;margin:34px 0 46px;color:white;background:#171923}
 .banner img{position:absolute;z-index:0;inset:0;height:100%;object-fit:cover}
@@ -285,7 +307,7 @@ textarea{width:100%;resize:vertical;min-height:90px}
 <a class="skip" href="#content">跳至正文</a>
 <header class="top">
  <div class="wrap bar">
-  <a class="brand" href="./" aria-label="返回主页"><img width="32" height="32" src="assets/mark.svg?v=r12" alt=""></a>
+  <a class="brand" href="./" aria-label="返回主页"><img width="32" height="32" src="assets/mark.svg?v=r13" alt=""></a>
   <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html">博客</a><a href="projects.html">项目</a><a href="movies.html" aria-current="page">电影</a><a href="games.html">游戏</a></nav>
   <div class="actions">
    <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
@@ -336,17 +358,21 @@ textarea{width:100%;resize:vertical;min-height:90px}
  <details><summary>主题精选 · 时空与远方</summary><div class="quick-add"></div></details>
 </dialog>
 </main>
+ <a class="wall-top interactive" href="#top" aria-label="返回页面顶部" hidden><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 <footer>
  <div class="wrap foot">
-  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r12" alt="">Sihan Li</a>
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r13" alt="">Sihan Li</a>
   <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>
 </footer>
-<dialog id="terminal" aria-labelledby="commandTitle">
+<dialog id="terminal" data-index="e69f2ceb" aria-labelledby="commandTitle">
  <div class="modal-top"><strong id="commandTitle">全站搜索</strong><button class="close icon-btn" aria-label="关闭搜索"><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
  <div class="cmd-field"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input autocomplete="off" id="command" type="search" placeholder="搜项目、文章、影视或游戏" aria-label="搜索全站" aria-controls="hits"></div>
- <div id="hits"></div><div id="cmd-status" role="status"></div>
+ <div id="search-groups" role="group" aria-label="搜索范围">
+  <button data-kind="">全部</button><button data-kind="tech">技术</button><button data-kind="cinema">影视</button><button data-kind="games">游戏</button>
+ </div>
+ <div id="hits"></div><button id="more-hits" hidden>显示更多</button><div id="cmd-status" role="status"></div>
  <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
 </dialog>
 <script type="application/json" id="data-cinema">[[[35275131,"去你的岛",2026,0],[35464353,"大唐妖探",2026,1],[35811064,"欢迎来龙餐馆",2026,2],[35840408,"老江湖",2026,3],[35875462,"群星闪耀时",2026,4],[36238849,"玩具总动员5",2026,5],[36246195,"蜘蛛侠：崭新之日",2026,6],[36452545,"功夫女足",2026,7],[36474027,"镖人：风起大漠",2026,8],[36808876,"奥德赛",2026,9],[36850814,"年会不能停！2",2026,10],[36857924,"寒战1994",2026,11],[36882191,"八仙！",2026,12],[36931140,"数到三",2026,13],[36962219,"小黄人与大怪兽",2026,14],[37116446,"给阿嬷的情书",2026,15],[37242440,"惊蛰无声",2026,16],[37247814,"神探之痕迹",2026,17],[37263769,"完美世界剧场版 九劫焚天",2026,18],[37311135,"飞驰人生3",2026,19],[37332150,"名侦探柯南：高速公路的堕天使",2026,20],[37403222,"重生2",2026,21],[37427493,"熊出没·年年有熊",2026,22],[37472453,"吞噬星空剧场版 决战原始星",2026,23],[37508847,"空枪",2026,24],[38581618,"牛来",2026,25],[26404869,"惊天魔盗团3",2025,26],[26817136,"疯狂动物城2",2025,27],[34780991,"哪吒之魔童闹海",2025,28],[35295960,"蛟龙行动",2025,29],[35443158,"美国队长4",2025,30],[35483395,"戏台",2025,31],[35689244,"F1：狂飙飞车",2025,32],[36185502,"长安的荔枝",2025,33],[36188176,"超人",2025,34],[36224679,"满江红",2025,35],[36247731,"新·驯龙高手",2025,36],[36282639,"唐探1900",2025,37],[36438475,"浪浪山小妖怪",2025,38],[36448279,"罗小黑战记2",2025,39],[36600459,"捕风追影",2025,40],[36678379,"想飞的女孩",2025,41],[36809864,"南京照相馆",2025,42],[36874182,"神印王座剧场版：伊莱克斯传奇",2025,43],[36970301,"熊出没·重启未来",2025,44],[26715496,"功夫熊猫4",2024,45],[26747919,"749局",2024,46],[26924522,"红楼梦之金玉良缘",2024,47],[26957900,"死侍与金刚狼",2024,48],[30170847,"神偷奶爸4",2024,49],[30377311,"加菲猫家族",2024,50],[34960078,"变形金刚：起源",2024,51],[35033629,"花千骨",2024,52],[35087675,"毒液：最后一舞",2024,53],[35633969,"灿烂的她",2024,54],[35815771,"误杀3",2024,55],[35883131,"雄狮少年2",2024,56],[36081094,"热辣滚烫",2024,57],[36089988,"云边有个小卖部",2024,58],[36149032,"我们一起摇太阳",2024,59],[36208094,"第二十条",2024,60],[36296618,"志愿军：存亡之战",2024,61],[36363001,"名侦探柯南：百万美元的五棱星",2024,62],[36369452,"飞驰人生2",2024,63],[36438166,"熊出没·逆转时空",2024,64],[36440325,"哆啦A梦：大雄的地球交响乐",2024,65],[36463483,"白蛇：浮生",2024,66],[36498717,"小小的我",2024,67],[36587974,"出走的决心",2024,68],[36653918,"抓娃娃",2024,69],[36999844,"吞噬星空剧场版 血洛大陆",2024,70],[3011317,"闪电侠",2023,71],[10604086,"封神第一部：朝歌风云",2023,72],[26258779,"银河护卫队3",2023,73],[26634250,"变形金刚：超能勇士崛起",2023,74],[26649682,"深海",2023,75],[26897888,"旺卡",2023,76],[34610636,"蚁人与黄蜂女：量子狂潮",2023,77],[34678231,"惊奇队长2",2023,78],[34880018,"茶啊二中",2023,79],[35013359,"扫毒3：人在天涯",2023,80],[35208463,"三大队",2023,81],[35267208,"流浪地球2",2023,82],[35424911,"念念相忘",2023,83],[35593344,"奥本海默",2023,84],[35672437,"燃冬",2023,85],[35725869,"年会不能停！",2023,86],[35765480,"八角笼中",2023,87],[35766491,"满江红",2023,88],[35818074,"我爱你！",2023,89],[36035676,"长安三万里",2023,90],[36066128,"画江湖之天罡",2023,91],[36123159,"熊出没·伴我“熊芯”",2023,92],[36145513,"斗罗大陆：双神大战",2023,93],[36151692,"周处除三害",2023,94],[36190889,"间谍过家家 代号：白",2023,95],[36319595,"窗边的小豆豆",2023,96],[26642033,"小黄人大眼萌：神偷奶爸前传",2022,97],[26654184,"万里归途",2022,98],[30167997,"黑豹2",2022,99],[30304994,"奇异博士2：疯狂多元宇宙",2022,100],[35068654,"遇见你",2022,101],[35131346,"隐入尘烟",2022,102],[35183042,"独行月球",2022,103],[35215390,"狙击手",2022,104],[35312437,"奇迹·笨小孩",2022,105],[35315950,"灌篮高手",2022,106],[35358429,"特级英雄黄继光",2022,107],[35371261,"铃芽之旅",2022,108],[35377026,"熊出没·重返地球",2022,109],[35437938,"名侦探柯南：万圣节的新娘",2022,110],[35460157,"人生大事",2022,111],[35613853,"长津湖之水门桥",2022,112],[35660795,"消失的她",2022,113],[3001114,"沙丘",2021,114],[25828589,"黑寡妇",2021,115],[25845392,"长津湖",2021,116],[26826330,"刺杀小说家",2021,117],[26933210,"蜘蛛侠：英雄无归",2021,118],[27619748,"唐人街探案3",2021,119],[30382416,"毒液2",2021,120],[30435124,"白蛇2：青蛇劫起",2021,121],[33464170,"魁拔之幽弥狂",2021,122],[34801038,"黑客帝国：矩阵重启",2021,123],[34841067,"你好，李焕英",2021,124],[34938552,"小马宝莉：新世代",2021,125],[34973399,"你的婚礼",2021,126],[35068653,"误杀2",2021,127],[35144311,"雄狮少年",2021,128],[35294995,"我和我的父辈",2021,129],[26754233,"八佰",2020,130],[30482645,"数码宝贝：最后的进化",2020,131],[34825886,"熊出没·狂野大陆",2020,132],[34869362,"温暖的抱抱",2020,133],[35051512,"我和我的家乡",2020,134],[35096844,"送你一朵小红花",2020,135],[6850547,"玩具总动员4",2019,136],[19899707,"驯龙高手3",2019,137],[26100958,"复仇者联盟4：终局之战",2019,138],[26213252,"惊奇队长",2019,139],[26266893,"流浪地球",2019,140],[26709258,"罗小黑战记",2019,141],[26786669,"决战中途岛",2019,142],[26794435,"哪吒之魔童降世",2019,143],[26884354,"狮子王",2019,144],[26885074,"叶问4：完结篇",2019,145],[26931786,"蜘蛛侠：英雄远征",2019,146],[27010768,"寄生虫",2019,147],[27119724,"小丑",2019,148],[27145041,"全职高手之巅峰荣耀",2019,149],[30163509,"飞驰人生",2019,150],[30166972,"少年的你",2019,151],[30171425,"扫毒2：天地对决",2019,152],[30176393,"误杀",2019,153],[30208010,"名侦探柯南：绀青之拳",2019,154],[30221757,"烈火英雄",2019,155],[30235440,"小小的愿望",2019,156],[30331149,"白蛇：缘起",2019,157],[30335059,"熊出没·原始时代",2019,158],[30402296,"天气之子",2019,159],[32659890,"我和我的祖国",2019,160],[34461606,"我的小马驹：彩虹之旅",2019,161],[34962387,"小黄人童子军",2019,162],[3168101,"毒液：致命守护者",2018,163],[4864908,"影",2018,164],[4920389,"头号玩家",2018,165],[6390825,"黑豹",2018,166],[24773958,"复仇者联盟3：无限战争",2018,167],[24852545,"爱情公寓",2018,168],[25829175,"西游记女儿国",2018,169],[26374197,"蜘蛛侠：平行宇宙",2018,170],[26394152,"大黄蜂",2018,171],[26575103,"捉妖记2",2018,172],[26636712,"蚁人2：黄蜂女现身",2018,173],[26698897,"唐人街探案2",2018,174],[26752088,"我不是药神",2018,175],[26861685,"红海行动",2018,176],[26925317,"动物世界",2018,177],[27060077,"绿皮书",2018,178],[27110296,"无名之辈",2018,179],[27110363,"名侦探柯南：零的执行人",2018,180],[27176717,"熊出没·变形记",2018,181],[27605698,"西虹市首富",2018,182],[2158490,"正义联盟",2017,183],[5350027,"妖猫传",2017,184],[20495023,"寻梦环游记",2017,185],[24753477,"蜘蛛侠：英雄归来",2017,186],[25765735,"金刚狼3：殊死一战",2017,187],[25821634,"雷神3：诸神黄昏",2017,188],[25823277,"三生三世十里桃花",2017,189],[25824686,"变形金刚5：最后的骑士",2017,190],[25937854,"银河护卫队2",2017,191],[26176481,"小马宝莉大电影",2017,192],[26363254,"战狼2",2017,193],[26389696,"大闹天竺",2017,194],[26662193,"前任3：再见前任",2017,195],[26759539,"十万个冷笑话2",2017,196],[26788667,"名侦探柯南：唐红的恋歌",2017,197],[26831711,"熊出没·奇幻空间",2017,198],[26862829,"芳华",2017,199],[26898747,"父子雄兵",2017,200],[27038183,"羞羞的铁拳",2017,201],[3025375,"奇异博士",2016,202],[3718279,"死侍",2016,203],[5045678,"大鱼海棠",2016,204],[11589036,"功夫熊猫3",2016,205],[19944106,"美人鱼",2016,206],[20505982,"寒战2",2016,207],[25662329,"疯狂动物城",2016,208],[25662337,"惊天魔盗团2",2016,209],[25726614,"神奇动物在哪里",2016,210],[25786060,"X战警：天启",2016,211],[25815034,"湄公河行动",2016,212],[25820460,"美国队长3",2016,213],[25827963,"西游记之孙悟空三打白骨精",2016,214],[25850122,"封神传奇",2016,215],[25911694,"摆渡人",2016,216],[25921812,"驴得水",2016,217],[26264454,"声之形",2016,218],[26284595,"大话西游3",2016,219],[26290381,"果宝特攻之水果大逃亡",2016,220],[26325320,"血战钢锯岭",2016,221],[26330955,"熊出没之熊心归来",2016,222],[26334559,"澳门风云3",2016,223],[26361479,"年兽大作战",2016,224],[26387939,"摔跤吧！爸爸",2016,225],[26596486,"名侦探柯南：纯黑的恶梦",2016,226],[26683290,"你的名字。",2016,227],[1866473,"蚁人",2015,228],[10741834,"复仇者联盟2：奥创纪元",2015,229],[11540651,"许三观",2015,230],[11624706,"小黄人大眼萌",2015,231],[20645098,"小王子",2015,232],[24397586,"小羊肖恩",2015,233],[24753810,"战狼",2015,234],[25723907,"捉妖记",2015,235],[25858785,"澳门风云2",2015,236],[25864085,"火星救援",2015,237],[25881786,"前任2：备胎反击战",2015,238],[25895276,"煎饼侠",2015,239],[25919910,"师父",2015,240],[25964071,"夏洛特烦恼",2015,241],[26021055,"栀子花开",2015,242],[26094129,"名侦探柯南：业火的向日葵",2015,243],[26220731,"熊出没之雪岭熊风",2015,244],[26274910,"奔跑吧！兄弟",2015,245],[26277313,"西游记之大圣归来",2015,246],[26289144,"滚蛋吧！肿瘤君",2015,247],[26290365,"恶棍天使",2015,248],[26311973,"唐人街探案",2015,249],[26631582,"小马宝莉：友谊的魔力",2015,250],[3101548,"天才眼镜狗",2014,251],[3927734,"乐高大电影",2014,252],[4824512,"驯龙高手2",2014,253],[5317291,"西游记之大闹天宫",2014,254],[6390823,"美国队长2",2014,255],[7054604,"变形金刚4：绝迹重生",2014,256],[7065154,"银河护卫队",2014,257],[10485647,"X战警：逆转未来",2014,258],[10726941,"窃听风云3",2014,259],[10807909,"智取威虎山",2014,260],[11026735,"超能陆战队",2014,261],[11625097,"澳门风云",2014,262],[24723061,"魁拔Ⅲ战神崛起",2014,263],[24745500,"绣春刀",2014,264],[24751754,"前任攻略",2014,265],[24753811,"熊出没之夺宝熊兵",2014,266],[25769362,"哆啦A梦：伴我同行",2014,267],[25773932,"爆裂鼓手",2014,268],[25782633,"名侦探柯南：异次元的狙击手",2014,269],[25805054,"十万个冷笑话",2014,270],[25845586,"赛尔号大电影4：圣魔之战",2014,271],[25861610,"熊出没之年货",2014,272],[25884416,"麦兜·我和我妈妈",2014,273],[26045581,"彩虹小马：小马国女孩之彩虹摇滚",2014,274],[2049435,"超人：钢铁之躯",2013,275],[2133323,"白日梦想家",2013,276],[2997076,"华尔街之狼",2013,277],[3231742,"钢铁侠3",2013,278],[3364223,"了不起的盖茨比",2013,279],[3718424,"金刚狼2",2013,280],[4202982,"冰雪奇缘",2013,281],[4915857,"神偷奶爸2",2013,282],[5308265,"西游降魔篇",2013,283],[5323968,"环太平洋",2013,284],[6517421,"惊天魔盗团",2013,285],[6560058,"雷神2：黑暗世界",2013,286],[7051357,"魁拔之大战元泱界",2013,287],[10763164,"扫毒",2013,288],[10831445,"百鸟朝凤",2013,289],[11529526,"中国合伙人",2013,290],[20274039,"名侦探柯南：远海的侦探",2013,291],[20378811,"宫锁沉香",2013,292],[21359690,"熊出没之过年",2013,293],[23249761,"赛尔号大电影3之战神联盟",2013,294],[24284209,"开心超人",2013,295],[24735062,"青春派",2013,296],[1866479,"复仇者联盟",2012,297],[2994851,"血滴子",2012,298],[3158449,"希区柯克",2012,299],[3681613,"大闹天宫",2012,300],[3771562,"普罗米修斯",2012,301],[6011805,"一九四二",2012,302],[6890730,"寒战",2012,303],[10574622,"人再囧途之泰囧",2012,304],[1866471,"雷神",2011,305],[2138838,"美国队长",2011,306],[2364054,"绿灯侠",2011,307],[3011235,"哈利·波特与死亡圣器(下)",2011,308],[3168089,"X战警：第一战",2011,309],[3233635,"功夫熊猫2",2011,310],[3610047,"变形金刚3",2011,311],[3649049,"金陵十三钗",2011,312],[4812830,"魁拔之十万火急",2011,313],[5364978,"喜羊羊与灰太狼之兔年顶呱呱",2011,314],[5422105,"窃听风云2",2011,315],[6007281,"名侦探柯南：沉默的十五分钟",2011,316],[6786002,"触不可及",2011,317],[1858711,"玩具总动员3",2010,318],[2051007,"哈利·波特与死亡圣器(上)",2010,319],[2353023,"驯龙高手",2010,320],[3066739,"钢铁侠2",2010,321],[3287562,"神偷奶爸",2010,322],[3578981,"叶问2：宗师传奇",2010,323],[4082101,"喜羊羊与灰太狼之虎虎生威",2010,324],[4173583,"唐伯虎点秋香2之四大才子",2010,325],[4237879,"人在囧途",2010,326],[4848115,"你看起来好像很好吃",2010,327],[5153329,"名侦探柯南：天空的遇难船",2010,328],[1433330,"哈利·波特与混血王子",2009,329],[1792928,"金刚狼",2009,330],[2146991,"变形金刚2",2009,331],[2294568,"南京！南京！",2009,332],[3356338,"喜羊羊与灰太狼之牛气冲天",2009,333],[3387546,"名侦探柯南：漆黑的追踪者",2009,334],[3412882,"窃听风云",2009,335],[3532446,"淘气包马小跳",2009,336],[3734112,"风声",2009,337],[1432146,"钢铁侠",2008,338],[1783457,"功夫熊猫",2008,339],[2131459,"机器人总动员",2008,340],[2135981,"画皮",2008,341],[3041806,"叶问",2008,342],[3062897,"葫芦兄弟",2008,343],[1457217,"哈利·波特与凤凰社",2007,344],[1794171,"变形金刚",2007,345],[1828115,"色，戒",2007,346],[1867345,"遗愿清单",2007,347],[1907464,"集结号",2007,348],[1401524,"X战警3：背水一战",2006,349],[1827955,"名侦探柯南：侦探们的镇魂歌",2006,350],[1849031,"当幸福来敲门",2006,351],[1853176,"斯巴达300勇士",2006,352],[1309043,"金刚",2005,353],[1309055,"哈利·波特与火焰杯",2005,354],[1309101,"查理和巧克力工厂",2005,355],[1309103,"神奇四侠",2005,356],[2357713,"名侦探柯南：水平线上的阴谋",2005,357],[1291544,"哈利·波特与阿兹卡班的囚徒",2004,358],[1291549,"放牛班的春天",2004,359],[1308570,"蜘蛛侠2",2004,360],[1308776,"加菲猫",2004,361],[1395445,"花木兰2",2004,362],[2357711,"名侦探柯南：银翼的魔术师",2004,363],[1291552,"指环王3：王者无敌",2003,364],[1292347,"黑客帝国动画版",2003,365],[1298070,"加勒比海盗",2003,366],[1302467,"黑客帝国3：矩阵革命",2003,367],[1304141,"黑客帝国2：重装上阵",2003,368],[1305724,"X战警2",2003,369],[1307106,"无间道2",2003,370],[1433990,"风雨哈佛路",2003,371],[2357707,"名侦探柯南：迷宫的十字路口",2003,372],[1291572,"指环王2：双塔奇兵",2002,373],[1296736,"钢琴家",2002,374],[1296996,"哈利·波特与密室",2002,375],[1306612,"蜘蛛侠",2002,376],[1307914,"无间道",2002,377],[1463872,"星之声",2002,378],[2286642,"名侦探柯南：贝克街的亡灵",2002,379],[1291561,"千与千寻",2001,380],[1291571,"指环王1：护戒使者",2001,381],[1291579,"怪兽电力公司",2001,382],[1295038,"哈利·波特与魔法石",2001,383],[1297747,"少林足球",2001,384],[1302476,"麦兜故事",2001,385],[2357703,"名侦探柯南：通向天国的倒计时",2001,386],[1291557,"花样年华",2000,387],[1291858,"鬼子来了",2000,388],[1295250,"X战警",2000,389],[2357701,"名侦探柯南：瞳孔中的暗杀者",2000,390],[1291574,"玩具总动员2",1999,391],[1291843,"黑客帝国",1999,392],[1299643,"宝莲灯",1999,393],[1316511,"我的1919",1999,394],[2279152,"名侦探柯南：世纪末的魔术师",1999,395],[1292001,"海上钢琴师",1998,396],[1292064,"楚门的世界",1998,397],[1292849,"拯救大兵瑞恩",1998,398],[1294693,"荆轲刺秦王",1998,399],[1292722,"泰坦尼克号",1997,400],[1439579,"名侦探柯南：计时引爆摩天楼",1997,401],[1305164,"甜蜜蜜",1996,402],[1306154,"罗密欧与朱丽叶",1996,403],[1473074,"古惑仔2之猛龙过江",1996,404],[1292213,"大话西游之大圣娶亲",1995,405],[1299398,"大话西游之月光宝盒",1995,406],[1292052,"肖申克的救赎",1994,407],[1292506,"赌神2",1994,408],[1301753,"狮子王",1994,409],[1291546,"霸王别姬",1993,410],[1295124,"辛德勒的名单",1993,411],[1303394,"青蛇",1993,412],[1306249,"唐伯虎点秋香",1993,413],[2132220,"三毛从军记",1992,414],[1292230,"刺杀肯尼迪",1991,415],[1302090,"逃学威龙",1991,416],[1292370,"剪刀手爱德华",1990,417],[1294240,"教父3",1990,418],[1300883,"赌神",1989,419],[3147497,"开国大典",1989,420],[1291560,"龙猫",1988,421],[1293172,"末代皇帝",1987,422],[1297447,"倩女幽魂",1987,423],[1296109,"变形金刚大电影",1986,424],[1780256,"金猴降妖",1985,425],[1422283,"高山下的花环",1984,426],[1299578,"火烧圆明园",1983,427],[1303883,"包氏父子",1983,428],[1428581,"天书奇谭",1983,429],[1292225,"闪灵",1980,430],[1307315,"哪吒闹海",1979,431],[1299131,"教父2",1974,432],[1291841,"教父",1972,433],[1292226,"2001太空漫游",1968,434],[1306873,"石中剑",1963,435],[1418019,"大闹天宫",1961,436],[1304374,"百万英镑",1954,437],[1297756,"白雪公主和七个小矮人",1937,438],[4860078,"无间道(正序版)",0,439]],[[35517044,"低智商犯罪",2026,444],[36675848,"问心2",2026,445],[37471474,"星辰变 第七季",2026,446],[35441802,"人浮于爱",2025,447],[35651341,"长安的荔枝",2025,448],[36067147,"陷入我们的热恋",2025,449],[36406476,"画江湖之不良人7",2025,450],[36449461,"棋士",2025,451],[36467256,"灵笼 第二季",2025,452],[36515026,"星辰变  第六季",2025,453],[36516431,"沉默的荣耀",2025,454],[36721436,"扫毒风暴",2025,455],[37216321,"2024腾讯视频星光大赏",2025,456],[37415041,"斗破苍穹 年番4",2025,457],[34880015,"茶啊二中 第五季",2024,458],[35209732,"城中之城",2024,459],[35496807,"山花烂漫时",2024,460],[35587664,"江河日上",2024,461],[35626867,"唐人街探案2",2024,462],[35665988,"玫瑰的故事",2024,463],[35669844,"英雄联盟：双城之战 第二季",2024,464],[36085524,"影后",2024,465],[36597131,"沧元图2",2024,466],[36895532,"沧元图 东宁府番外篇",2024,467],[36985220,"吞噬星空 第5季",2024,468],[26647087,"三体",2023,469],[34874646,"繁花",2023,470],[35244032,"洛基 第二季",2023,471],[35465232,"狂飙",2023,472],[35517453,"大主宰 年番1",2023,473],[35567787,"斗罗大陆Ⅱ绝世唐门 年番1",2023,474],[35639782,"遮天 年番1",2023,475],[35662223,"去有风的地方",2023,476],[35671177,"回响",2023,477],[35801116,"画江湖之不良人6",2023,478],[36117912,"沧元图",2023,479],[36886931,"斗破苍穹 年番2",2023,480],[27190093,"指环王：力量之戒 第一季",2022,481],[35161592,"风吹半夏",2022,482],[35170003,"龙族 第一季",2022,483],[35196753,"点燃我，温暖你",2022,484],[35465009,"卿卿日常",2022,485],[35524406,"画江湖之不良人5",2022,486],[35560094,"斗破苍穹 年番1",2022,487],[35638264,"斗破苍穹 特别篇4",2022,488],[35713091,"星辰变 第四季",2022,489],[35737858,"麓山之歌",2022,490],[35755307,"神印王座",2022,491],[35805140,"功夫熊猫：神龙骑士 第一季",2022,492],[36053748,"星辰变 第五季",2022,493],[36205705,"吞噬星空 第3季",2022,494],[30228394,"觉醒年代",2021,495],[30313969,"斗罗大陆",2021,496],[30331432,"洛基 第一季",2021,497],[30331433,"旺达幻视",2021,498],[33433415,"魁拔之殊途",2021,499],[34851198,"斗破苍穹 第四季",2021,500],[34862797,"列奥纳多",2021,501],[34867871,"英雄联盟：双城之战 第一季",2021,502],[34896010,"画江湖之不良人4",2021,503],[34966169,"性爱自修室 第三季",2021,504],[35169998,"星辰变 第三季",2021,505],[35209733,"理想照耀中国",2021,506],[35312003,"完美世界 第一季",2021,507],[35558676,"斗破苍穹 特别篇3",2021,508],[35674156,"吞噬星空 第2季",2021,509],[25931446,"爱情公寓5",2020,510],[26915522,"三生三世枕上书",2020,511],[27068534,"风声",2020,512],[30354606,"唐人街探案",2020,513],[30423905,"大江大河2",2020,514],[30460598,"变形金刚：赛博坦之战 第一季",2020,515],[34861173,"向往的生活 第四季",2020,516],[35033065,"星辰变 第二季",2020,517],[35075960,"国家宝藏 第三季",2020,518],[35170001,"吞噬星空 第1季",2020,519],[35199045,"我的小马驹：小马日常 第一季",2020,520],[26794191,"亲爱的，热爱的",2019,521],[26811775,"暗恋橘生淮南",2019,522],[26849758,"长安十二时辰",2019,523],[27094895,"大明风华",2019,524],[27121260,"灵笼 第一季",2019,525],[30222889,"斗破苍穹 特别篇2",2019,526],[30464614,"精英律师",2019,527],[33413635,"我的小马驹：友谊大魔法 第九季",2019,528],[33413766,"斗破苍穹 第三季",2019,529],[34839342,"灵笼：研发记录",2019,530],[34927904,"斗罗大陆1 第三季",2019,531],[26756260,"武动乾坤",2018,532],[26797690,"大江大河",2018,533],[26882446,"斗破苍穹",2018,534],[26928226,"知否知否应是绿肥红瘦",2018,535],[27013587,"斗破苍穹 第二季",2018,536],[27040807,"斗罗大陆1 第一季",2018,537],[27191348,"画江湖之不良人3",2018,538],[27624689,"最强大脑之燃烧吧大脑 第一季",2018,539],[30183609,"我的小马驹：友谊大魔法 第八季",2018,540],[30337864,"星辰变 第一季",2018,541],[25752323,"风筝",2017,542],[25929766,"果宝特攻4",2017,543],[26665065,"琅琊榜之风起长林",2017,544],[26685864,"鸡毛飞上天",2017,545],[26727273,"人民的名义",2017,546],[26818263,"朗读者 第一季",2017,547],[26830085,"奔跑吧 第一季",2017,548],[26884429,"斗破苍穹 第一季",2017,549],[26915713,"我的小马驹：友谊大魔法 第七季",2017,550],[26933239,"高能少年团 第一季",2017,551],[26950044,"最强大脑 第四季",2017,552],[27160637,"斗破苍穹 特别篇1",2017,553],[27186619,"国家宝藏 第一季",2017,554],[26184588,"天行九歌",2016,555],[26339515,"最强大脑 第三季",2016,556],[26427831,"微微一笑很倾城",2016,557],[26746656,"我的小马驹：友谊大魔法 第六季",2016,558],[26803819,"爱情公寓番外篇：开心原力",2016,559],[26803835,"画江湖之不良人2",2016,560],[26818955,"熊出没之秋日团团转",2016,561],[25754848,"琅琊榜",2015,562],[25812420,"花千骨",2015,563],[25840401,"虎妈猫爸",2015,564],[25851665,"平凡的世界",2015,565],[25876705,"隋唐英雄之薛刚反唐",2015,566],[25984531,"爸爸去哪儿 第三季",2015,567],[25986654,"少帅",2015,568],[25994712,"伪装者",2015,569],[26261199,"最强大脑 第二季",2015,570],[26331162,"我的小马驹：友谊大魔法 第五季",2015,571],[26392438,"快乐酷宝2",2015,572],[26550173,"熊出没之冬日乐翻天",2015,573],[26609475,"全员加速中 第一季",2015,574],[10793510,"爱情公寓4",2014,575],[19965220,"父母爱情",2014,576],[20258941,"战长沙",2014,577],[25787994,"屌丝男士 第三季",2014,578],[25806500,"最强大脑 第一季",2014,579],[25826679,"爸爸去哪儿 第二季",2014,580],[25857295,"果宝特攻3",2014,581],[25884755,"空山鸟语",2014,582],[25928032,"魁拔妖侠传",2014,583],[25943173,"画江湖之不良人",2014,584],[4858790,"大秦帝国之纵横",2013,585],[7062604,"隋唐演义",2013,586],[24860346,"变形金刚：领袖之证 第三季",2013,587],[25722384,"武战道",2013,588],[25778369,"我的小马驹：友谊大魔法 第四季",2013,589],[25938006,"电击小子 第三部",2013,590],[26588854,"摩尔庄园 第三季",2013,591],[6312211,"爱情公寓3",2012,592],[10573506,"赛尔号",2012,593],[10573507,"果宝特攻2",2012,594],[10727045,"变形金刚：领袖之证 第二季",2012,595],[10777701,"钢铁飞龙",2012,596],[11598913,"铁甲威虫之骑刃王",2012,597],[21349384,"我的小马驹：友谊大魔法 第三季",2012,598],[24294851,"快乐酷宝",2012,599],[4707205,"爱情公寓2",2011,600],[5416070,"命运之夜前传 第一季",2011,601],[5993188,"黑狐",2011,602],[6126501,"超兽武装之仁者无敌",2011,603],[6724972,"我的小马驹：友谊大魔法 第二季",2011,604],[6968135,"摩尔庄园 第一季",2011,605],[7051370,"宇宙星神",2011,606],[10477598,"罗小黑战记",2011,607],[10728463,"超兽武装之勇者无惧",2011,608],[26087750,"魁拔",2011,609],[4246437,"秦时明月之诸子百家",2010,610],[4840353,"果宝特攻",2010,611],[4917908,"雪豹",2010,612],[5151730,"变形金刚：领袖之证 第一季",2010,613],[20391434,"我的小马驹：友谊大魔法 第一季",2010,614],[2997325,"我的团长我的团",2009,615],[3114220,"大秦帝国之裂变",2009,616],[3227335,"仙剑奇侠传三",2009,617],[3609075,"蜗居",2009,618],[3783963,"三国演义",2009,619],[3926132,"爱情公寓",2009,620],[4016559,"猪猪侠第四部：百变猪猪侠",2009,621],[4073919,"张艺谋的2008",2009,622],[4328475,"电击小子",2009,623],[25907638,"电击小子 第二季",2009,624],[3027099,"李小龙传奇",2008,625],[3314870,"潜伏",2008,626],[4117005,"洛洛历险记",2008,627],[4848106,"猪猪侠第三部：勇闯未来之城",2008,628],[2137616,"变形金刚08动画版 第一季",2007,629],[2148367,"恰同学少年",2007,630],[2210001,"大明王朝1566",2007,631],[3069154,"荣归",2007,632],[3542098,"哈皮父子",2007,633],[35050600,"果冻三剑客",2007,634],[2154096,"士兵突击",2006,635],[3882715,"武林外传",2006,636],[4848102,"猪猪侠第一部：魔幻环保",2006,637],[2160565,"家有儿女",2005,638],[2210031,"仙剑奇侠传",2005,639],[2411184,"汉武大帝",2005,640],[5318129,"家有儿女2",2005,641],[3042355,"小兵张嘎",2004,642],[2364060,"隋唐英雄传",2003,643],[1830590,"康熙王朝",2001,644],[25975293,"百家讲坛",2001,645],[3904560,"水浒传",1998,646],[3713659,"铁甲小宝",1997,647],[30465579,"变形金刚：超能勇士 第二季",1997,648],[1463371,"名侦探柯南",1996,649],[2264567,"迪迦奥特曼",1996,650],[1863947,"神雕侠侣",1995,651],[1830528,"三国演义",1994,652],[2153527,"新白娘子传奇",1992,653],[36742938,"金色的鱼钩",1991,654],[1864810,"红楼梦",1987,655],[6879306,"变形金刚 第四季",1987,656],[2156663,"西游记",1986,657],[10831562,"变形金刚 第三季",1986,658],[1440937,"变形金刚 第一季",1984,659],[3577107,"喜羊羊与灰太狼之羊羊运动会",0,660],[4848104,"猪猪侠第二部：武侠2008",0,661]]]</script>
@@ -381,6 +407,14 @@ $('.back').addEventListener('click',event=>{
  window.scrollTo({top:0,left:0,behavior:'instant'})
  if(location.hash)updateQuery({},'')
 })
+const jumpTop=$('.wall-top')
+jumpTop.onclick=e=>{e.preventDefault();$('.back').click()}
+function floatTop(){
+ const hide=scrollY<innerHeight*1.25||scrollY+innerHeight>=document.documentElement.scrollHeight-100
+ if(jumpTop.hidden!==hide)jumpTop.hidden=hide
+}
+addEventListener('scroll',floatTop,{passive:true})
+addEventListener('pageshow',floatTop)
 // Fetch the destination on intent, without downloading every section on entry.
 if(!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
  const hints=new Set()
@@ -395,8 +429,11 @@ if(!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveTy
   if(!url.endsWith('.html'))continue
   for(const type of ['pointerenter','focus','touchstart'])a.addEventListener(type,()=>warm(url),{once:true,passive:true})
  }
- if(document.body.classList.contains('index')&&document.visibilityState==='visible'){
-  (window.requestIdleCallback||window.setTimeout)(()=>warm('blog.html'))
+ if(document.body.classList.contains('index')&&document.visibilityState==='visible'&&matchMedia('(hover:hover)').matches){
+  window.addEventListener('load',()=>{
+   const idle=window.requestIdleCallback||window.setTimeout
+   idle(()=>warm('blog.html'))
+  },{once:true})
  }
 }
 function downloadError(target) {
@@ -461,59 +498,98 @@ const commands=[
  ['关于','关于我','./#about','about']
 ]
 const terminal=$('#terminal'),cmd=$('#command'),hits=$('#hits')
-let selectedHit=0,epoch=0
-function show(rows){
- hits.replaceChildren()
- rows.forEach(([kind,title,url],i)=>{
+const kinds=$$('#search-groups button'),moreHits=$('#more-hits'),cmdStatus=$('#cmd-status')
+let selectedHit=0,epoch=0,searchKind='',catalogRequest,resultsList=[]
+function searchCatalog(){
+ if(!catalogRequest)catalogRequest=fetch('content/search.json?v='+terminal.dataset.index)
+  .then(r=>{if(!r.ok)throw Error();return r.json()})
+  .then(({tech,games,cinema})=>{
+    const rows=[]
+    function add(group,[kind,title,url,terms='',year=''],alias=''){
+     rows.push({group,entry:[kind,title,url,year],name:normalize(title),
+      year:String(year),text:normalize([kind,title,terms].join('|')),alias:normalize(alias),words:alias.split(' ').map(normalize)})
+    }
+    tech.forEach(row=>add('tech',row))
+    games.forEach(([name,id,alias,terms,y])=>add('games',['游戏',name,'games.html?game='+id,terms,y],alias))
+    cinema.forEach((pool,k)=>pool.forEach(([id,name,y])=>{
+     add('cinema',[k?'剧集':'电影',name,'movies.html?subject='+id+'#collection','',y||''])
+    }))
+    return rows
+  }).catch(()=>{catalogRequest=null;return null})
+ return catalogRequest
+}
+function appendHits(){
+ const start=hits.childElementCount
+ for(const [kind,title,url,meta] of resultsList.slice(start,start+30)){
   const a=document.createElement('a')
   a.href=url
-  a.innerHTML='<small></small><span></span>↗'
+  a.innerHTML='<small></small><span></span><small></small>'
   a.firstChild.textContent=kind
   a.children[1].textContent=title
-  if(a.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer'}
+  a.lastChild.textContent=meta||'→'
+  if(a.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer';a.lastChild.textContent+=' ↗'}
   a.onclick=()=>terminal.close()
-  if(i===0)a.className='active'
   hits.append(a)
- })
+ }
+ moreHits.hidden=hits.childElementCount>=resultsList.length
+}
+function highlightHit(i){
+ hits.children[selectedHit]?.classList.remove('active')
+ selectedHit=i
+ const a=hits.children[i]
+ if(!a)return
+ a.classList.add('active')
+ a.scrollIntoView({block:'nearest'})
+ cmdStatus.textContent=(i+1)+' / '+resultsList.length+'　'+a.innerText.replace(/\n/g,' ')
+}
+moreHits.onclick=()=>{
+ const next=hits.childElementCount
+ appendHits()
+ cmd.focus({preventScroll:true})
+ highlightHit(next)
+}
+function show(rows,message=''){
+ resultsList=rows
+ hits.replaceChildren()
  selectedHit=0
+ appendHits()
+ hits.firstElementChild?.classList.add('active')
  hits.scrollTop=0
- $('#cmd-status').textContent=rows.length?'':'没有匹配的结果，试试 RAG、泰坦或沙丘。'
+ cmdStatus.textContent=message||(rows.length?'共 '+rows.length+' 项':'没有匹配的结果，试试 RAG、泰坦或沙丘。')
 }
 async function find(){
  const id=++epoch
  const raw=cmd.value.trim(),q=raw.toLowerCase()
- if(!q){show(commands);return}
+ kinds.forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===searchKind))
+ const quick=commands.map(r=>r.slice(0,3))
+ if(!q&&!searchKind){show(quick,'输入标题、关键词或年份，也可以选择分类浏览。');return}
  const route=commands.find(r=>q.startsWith(r[3]+' '))
- if(route&&['movies','games','blog'].includes(route[3])){
+ if(!searchKind&&route&&['movies','games','blog'].includes(route[3])){
   const arg=raw.slice(route[3].length+1)
   show([[route[0],'搜索 '+arg,route[2]+'?q='+encodeURIComponent(arg)]])
   return
  }
- const direct=commands.filter(r=>matches(r.join(' '),q))
- show(direct)
- $('#cmd-status').textContent='正在搜索…'
- const groups=await Promise.allSettled(['projects','articles','games','cinema','portfolio'].map(loadData))
+ const direct=searchKind?[]:quick.filter((r,i)=>matches(r.join(' ')+' '+commands[i][3],q))
+ show([],'正在搜索…')
+ const catalog=await searchCatalog()
  if(id!==epoch)return
- const [work,posts,games,cinema,portfolio]=groups.map(r=>r.value||[])
- const more=[]
- function add(kind,name,href,terms=''){
-   if(!matches(name+' '+terms,q))return
-   more.push([kind,name,href,normalize(name)===normalize(q)?0:normalize(name).includes(normalize(q))?1:2])
+ if(!catalog){show(direct.length?direct:quick,'目录加载失败，重新输入即可重试。');return}
+ const terms=q.split(/\s+/).map(w=>normalize(w).replace(/^(\d{4})年$/,'$1'))
+ const key=terms.join('')
+ const found=[]
+ for(const r of catalog){
+  if(searchKind&&searchKind!==r.group)continue
+  if(!terms.every(w=>r.text.includes(w)||(/^\d{4}$/.test(w)&&r.year.includes(w))||(/^[a-z0-9]{1,3}$/.test(w)?r.words.includes(w):r.alias.includes(w))))continue
+  const rank=!key?0:r.name===key||r.words.includes(key)?0:r.name.includes(key)||r.alias.includes(key)?1:2
+  found.push({rank,entry:r.entry})
  }
- work.forEach(p=>add('项目',p.title,p.id+'.html',p.short+p.tags.join(' ')+p.intro))
- portfolio.forEach(p=>add(p.kind,p.title,'projects.html#'+p.id,[p.subject,p.type,p.summary,...p.notes].join(' ')))
- posts.forEach(a=>add('文章',a.headline,a.local?a.id+'.html':'https://sihanli.blog.csdn.net/article/details/'+a.id,a.title+' '+a.series+' '+a.tag+' '+a.intro))
- games.forEach(g=>{
-   const alias=g.alias||''
-   // For short abbreviations prefer whole aliases over fragments of other titles.
-   const short=/^[a-z0-9]{1,3}$/i.test(q)
-   const aliases=short?alias.split(' ').filter(w=>normalize(w)===q).join(' '):alias
-   add('游戏',g.title,'games.html?game='+g.image,[g.category,aliases,...(g.tags||[])].join(' '))
- })
- cinema.forEach((rows,k)=>rows.forEach(([uid,title,y])=>add(k?'剧集':'电影',title+(y?' · '+y:''),'movies.html?q='+encodeURIComponent(title)+'&type='+(k?'tv':'movie')+'#collection')))
- show([...direct,...more.sort((a,b)=>a[3]-b[3])].slice(0,36))
- if(groups.some(g=>g.status==='rejected'))$('#cmd-status').textContent='部分目录暂未载入。'
+ show([...direct,...found.sort((a,b)=>a.rank-b.rank).map(r=>r.entry)])
 }
+kinds.forEach(b=>b.onclick=()=>{
+ searchKind=b.dataset.kind
+ find()
+ cmd.focus({preventScroll:true})
+})
 cmd.oninput=find
 cmd.onkeydown=e=>{
  if(e.isComposing)return
@@ -523,17 +599,13 @@ cmd.onkeydown=e=>{
   else hits.children[selectedHit]?.click()
  }else if(['ArrowUp','ArrowDown'].includes(e.key)&&hits.children.length){
   e.preventDefault()
-  hits.children[selectedHit].classList.remove('active')
-  selectedHit=(selectedHit+(e.key==='ArrowUp'?-1:1)+hits.children.length)%hits.children.length
-  const a=hits.children[selectedHit]
-  a.classList.add('active')
-  a.scrollIntoView({block:'nearest'})
-  $('#cmd-status').textContent=a.children[1].textContent
+  if(e.key==='ArrowDown'&&selectedHit===hits.childElementCount-1&&!moreHits.hidden)appendHits()
+  highlightHit((selectedHit+(e.key==='ArrowUp'?-1:1)+hits.childElementCount)%hits.childElementCount)
  }
 }
 function openSearch(){
  if($('dialog[open]'))return
- terminal.showModal();cmd.value='';find();cmd.focus()
+ terminal.showModal();cmd.value='';searchKind='';find();cmd.focus();searchCatalog()
 }
 $('#openTerminal').onclick=openSearch
 if($('#find'))$('#find').onclick=openSearch
@@ -698,16 +770,30 @@ const sheets=(()=>{
  const params=new URLSearchParams(location.search)
  let category=Number(location.hash==='#tv'||params.get('type')==='tv'),shown=0,results=[],last=null
  let saved=new Set(),temporary=false
- const key='sihan.seen.v1'
+ // IDs keep remakes and film / TV adaptations separate. Keep old ambiguous names as free text.
+ const byId=new Map(all.map(row=>[row[0],row]))
+ const films=new Set(library[0].map(row=>row[0]))
+ const counts=new Map()
+ for(const [,title] of all)counts.set(title,(counts.get(title)||0)+1)
+ function label(id){
+  if(!byId.has(id))return String(id)
+  const [,title,year]=byId.get(id)
+  return counts.get(title)>1?title+'（'+(year||'年份未知')+' · '+(films.has(id)?'电影':'剧集')+'）':title
+ }
+ const byName=new Map(all.map(([id])=>[label(id),id]))
+ const resolve=name=>byName.get(name)??name
+ const key='sihan.seen.v2'
  try{
-   const list=JSON.parse(localStorage.getItem(key)||'[]')
-   saved=new Set(list.filter(n=>typeof n==='string'))
+   const list=JSON.parse(localStorage.getItem(key)??localStorage.getItem('sihan.seen.v1')??'[]')
+   saved=new Set(list.filter(n=>typeof n==='string'||byId.has(n)).map(resolve))
  }catch{temporary=true}
+ let subject=byId.get(Number(params.get('subject')))
+ if(subject)category=Number(!films.has(subject[0]))
  const decades=[...new Set(all.map(row=>Math.floor(row[2]/10)*10))].sort((a,b)=>b-a)
  decades.forEach(y=>era.add(new Option(y?y+' 年代':'年份未收录',String(y))))
  era.value=params.get('era')||''
  if(era.selectedIndex<0)era.selectedIndex=0
- q.value=params.get('q')||''
+ q.value=subject?.[1]||params.get('q')||''
  order.value=params.get('sort')==='old'?'old':'new'
  function poster([id,title,year,slot]){
   const art=document.createElement('div')
@@ -725,7 +811,7 @@ const sheets=(()=>{
  }
  function pinState(btn,title){
   btn.setAttribute('aria-pressed',saved.has(title))
-  btn.setAttribute('aria-label',title+' · 本地片单')
+  btn.setAttribute('aria-label',label(title)+' · 本地片单')
   btn.title=saved.has(title)?'从本地片单移除':'加入本地片单'
  }
  const link=id=>'https://movie.douban.com/subject/'+id+'/'
@@ -737,10 +823,10 @@ const sheets=(()=>{
    const card=reuse?shelf.children[pos++]:document.createElement('div')
    const a=reuse?card.firstElementChild:document.createElement('a'),pin=document.createElement('button')
    card.className='movie'
-   pin.className='pin';pin.dataset.name=title
+   pin.className='pin';pin.dataset.id=id
    pin.append($('#open-list svg').cloneNode(true))
-   pinState(pin,title)
-   pin.onclick=()=>toggle(title)
+   pinState(pin,id)
+   pin.onclick=()=>toggle(id)
    if(reuse){card.append(pin);continue}
    a.href=link(id);a.target='_blank';a.rel='noopener noreferrer';a.title=title+' · 豆瓣详情'
    const name=document.createElement('b'),info=document.createElement('small')
@@ -756,7 +842,7 @@ const sheets=(()=>{
  let initial=true
  function render(){
   tabs.forEach((t,i)=>t.setAttribute('aria-pressed',category===i))
-  results=library[category].filter(([,name,year])=>
+  results=subject?[subject]:library[category].filter(([,name,year])=>
     matches(name+' '+(year||''),q.value)&&(!era.value||Number(era.value)===Math.floor(year/10)*10))
   if(order.value==='old')results.sort((a,b)=>(a[2]||9999)-(b[2]||9999))
   const reuse=initial&&!category&&!q.value&&!era.value&&order.value==='new'&&shelf.children.length===24
@@ -766,25 +852,32 @@ const sheets=(()=>{
   $('#reset').hidden=!q.value&&!era.value&&order.value==='new'
   $('#rewatch').disabled=!results.length
   const hash=location.hash==='#collection'?'collection':(category?'tv':location.hash?'movie':'')
-  updateQuery({q:q.value,era:era.value,sort:order.value==='old'?'old':'',type:category?'tv':''},hash)
+  updateQuery({subject:subject?.[0],q:subject?'':q.value,era:era.value,sort:order.value==='old'?'old':'',type:category?'tv':''},hash)
  }
- tabs.forEach((t,i)=>t.onclick=()=>{category=i;render()})
- q.oninput=order.onchange=era.onchange=render
- $('#reset').onclick=()=>{q.value='';era.value='';order.value='new';render();q.focus()}
+ tabs.forEach((t,i)=>t.onclick=()=>{category=i;subject=null;render()})
+ q.oninput=era.onchange=()=>{subject=null;render()}
+ order.onchange=render
+ $('#reset').onclick=()=>{subject=null;q.value='';era.value='';order.value='new';render();q.focus()}
  more.onclick=()=>{const start=shown;append();shelf.children[start]?.firstChild.focus({preventScroll:true})}
  function refreshList(){
   $('#savedCount').textContent=saved.size||''
   $('#mine').replaceChildren()
-  for(const title of saved){
+  for(const id of saved){
+   const title=label(id)
    const li=document.createElement('li'),b=document.createElement('button')
    b.textContent='移除';b.setAttribute('aria-label','移除 '+title)
-   b.onclick=()=>{toggle(title);$('#edit textarea').focus()}
-   li.append(title,b);$('#mine').append(li)
+   b.onclick=()=>{toggle(id);$('#edit textarea').focus()}
+   if(byId.has(id)){
+    const a=document.createElement('a')
+    a.href=link(id);a.target='_blank';a.rel='noopener noreferrer';a.textContent=title+' ↗'
+    li.append(a)
+   }else li.append(title)
+   li.append(b);$('#mine').append(li)
   }
-  $$('.pin,.quick-add button').forEach(btn=>pinState(btn,btn.dataset.name))
+  $$('.pin,.quick-add button').forEach(btn=>pinState(btn,Number(btn.dataset.id)||resolve(btn.dataset.name)))
   $('#pick').disabled=$('#copy').disabled=!saved.size
   $('#notice').textContent=temporary?'当前浏览器无法保存，请在离开前复制片单。':saved.size+' 部已收藏'
-  if(last)$('#savepick').textContent=saved.has(last[1])?'移出本地片单':'加入本地片单'
+  if(last)$('#savepick').textContent=saved.has(last[0]||last[1])?'移出本地片单':'加入本地片单'
  }
  function save(){
   try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{temporary=true}
@@ -797,22 +890,22 @@ const sheets=(()=>{
  for(const name of ['星际穿越','沙丘','盗梦空间','你的名字。','银翼杀手 2049','千与千寻']){
   const b=document.createElement('button')
   b.dataset.name=name;b.textContent=name
-  b.onclick=()=>toggle(name)
+  b.onclick=()=>toggle(resolve(name))
   $('.quick-add').append(b)
  }
  $('#open-list').onclick=()=>local.showModal()
  $('#edit').onsubmit=e=>{
   e.preventDefault()
   const t=$('#edit textarea')
-  t.value.split(/[、\n]/).map(s=>s.trim()).filter(Boolean).forEach(n=>saved.add(n))
+  t.value.split(/[、\n]/).map(s=>s.trim()).filter(Boolean).forEach(n=>saved.add(resolve(n)))
   t.value='';save()
  }
  $('#copy').onclick=async()=>{
-  const names=[...saved].join('、')
+  const names=[...saved].map(label).join('、')
   try{await navigator.clipboard.writeText(names);$('#notice').textContent='片单已复制。'}catch{prompt('复制片单',names)}
  }
  function pick(){
-  let pool=local.open?[...saved].map(title=>all.find(x=>x[1]===title)||[0,title,0]):results
+  let pool=local.open?[...saved].map(id=>byId.get(id)||[0,id,0]):results
   if(!pool.length){lucky.close();return}
   $('#roll').hidden=pool.length<2
   if(last&&pool.length>1)pool=pool.filter(x=>x[0]?x[0]!==last[0]:x[1]!==last[1])
@@ -821,12 +914,12 @@ const sheets=(()=>{
   $('#luckyTitle').textContent=title;$('#pick-year').textContent=year||''
   $('#pick-image').hidden=$('#lucky a').hidden=!id
   if(id){$('#lucky a').href=link(id);$('#pick-image').replaceChildren(poster(last))}
-  $('#savepick').textContent=saved.has(title)?'移出本地片单':'加入本地片单'
+  $('#savepick').textContent=saved.has(id||title)?'移出本地片单':'加入本地片单'
   if(!lucky.open)lucky.showModal()
   sheets.scan()
  }
  $('#pick').onclick=$('#rewatch').onclick=$('#roll').onclick=pick
- $('#savepick').onclick=()=>toggle(last[1])
+ $('#savepick').onclick=()=>toggle(last[0]||last[1])
  render();refreshList()
  if(q.value||location.hash==='#collection')$('#collection').scrollIntoView()
 }

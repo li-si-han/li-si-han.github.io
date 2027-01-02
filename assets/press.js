@@ -86,3 +86,15 @@ function printCover() {
  scrub();render()
 }
 printCover()
+
+// Don't compete with the cover or the first entries for network and CPU.
+const labURL=new URL('../lab/pad.mjs'+new URL(document.currentScript.src).search,document.currentScript.src)
+function loadLab(){
+ import(labURL.href).catch(()=>{$('#source').textContent='实验载入失败，请刷新重试。'})
+}
+if('IntersectionObserver' in window){
+ const approach=new IntersectionObserver(entries=>{
+  if(entries.some(e=>e.isIntersecting)){approach.disconnect();loadLab()}
+ },{rootMargin:'300px'})
+ approach.observe($('#experiment'))
+}else loadLab()

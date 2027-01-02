@@ -71,11 +71,11 @@ def directory(entries,patents,out):
 <summary><small>{n:02d}</small><b>{esc(p["title"])}</b><span>{esc(p["type"])}</span></summary>
 <div class="study">{sketch(p["id"])}<div class="study-text"><small>{esc(p["caption"])}</small>
 <h3>{esc(p["subject"])}</h3><p>{esc(p["summary"])}</p><ul>{notes}</ul>
-<div class="refs">{more}<a href="#{p["id"]}" class="permalink" aria-label="项目链接 · {esc(p["title"])}">项目链接 ↗</a></div></div></div></details>'''
+<div class="refs">{more}<a href="#{p["id"]}" class="permalink" aria-label="复制链接 · {esc(p["title"])}">复制链接</a></div></div></div></details>'''
     research=''
     for p in papers:
         research+=f'''<article id="{p['id']}">{sketch(p['id'])}
 <small>{esc(p['type'])} · 第二作者</small><h3>{esc(p['title'])}</h3>
 <p>{esc(p['summary'])}</p><a href="https://doi.org/{p['doi']}" target="_blank" rel="noopener noreferrer"><span lang="en">{esc(p['subject'])}</span>{out}</a></article>'''
-    ip=''.join(f'<li><span>{esc(title)}</span><small>{esc(role)}</small></li>' for title,role in patents)
+    ip=''.join(f'<li id="patent-{i}"><span>{esc(title)}</span><small>{esc(role)}</small></li>' for i,(title,role) in enumerate(patents,1))
     return dict(filters=filters,rows=rows,research=research,patents=ip,numrecords=len(archive),papers=len(papers),inventions=len(patents))

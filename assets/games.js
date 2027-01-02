@@ -104,19 +104,30 @@ async function gameWall(){
   // Short numbers still match game titles without matching part of every date.
   return new Set(terms.filter(r=>words.every((w,i)=>strict[i]?r.words.includes(w):r.years.includes(w)||r.text.includes(w))).map(r=>r.g))
  }
+ const releaseOrder=$('#release-order')
+ let ordered=tiles
  function filtersFromURL(){
   const params=new URLSearchParams(location.search)
   group=tabs.find(b=>b.dataset.group===params.get('group'))?.dataset.group||''
   list=params.get('view')==='list'
+  releaseOrder.value=['old','new'].includes(params.get('sort'))?params.get('sort'):''
   query.value=params.get('q')||''
   genre.value=params.get('genre')||''
   if(genre.selectedIndex<0)genre.selectedIndex=0
  }
  function render(sync=true){
   const found=matchingGames()
+  const sort=releaseOrder.value
+  if(sort!==(grid.dataset.sort||'')){
+   const direction=sort==='old'?1:-1
+   const rank=t=>entry(t).year==null?Infinity:entry(t).year*direction
+   ordered=sort?[...tiles].sort((a,b)=>rank(a)-rank(b)):tiles
+   grid.replaceChildren(...ordered)
+   grid.dataset.sort=sort
+  }
   tabs.forEach(t=>t.setAttribute('aria-pressed',group===t.dataset.group))
   filtered=[]
-  for(const t of tiles){
+  for(const t of ordered){
    const g=entry(t)
    const belongs=!group||(group==='神作'&&g.featured)||(group==='常玩'&&g.regular)||(group==='童年'&&g.category==='童年')
    t.hidden=!(belongs&&found.has(g)&&(!genre.value||genre.value===g.category))
@@ -129,9 +140,9 @@ async function gameWall(){
   const narrowed=!!(query.value||group||genre.value)
   $('#count').textContent=!filtered.length?'没有匹配的游戏':narrowed?'找到 '+filtered.length+' 款游戏':''
   $('#no-games').hidden=!!filtered.length
-  $('#reset').hidden=!narrowed
+  $('#reset').hidden=!narrowed&&!sort
   $('#shuffle').disabled=!filtered.length
-  if(sync)updateQuery({group,q:query.value,genre:genre.value,view:list?'list':'',game:''})
+  if(sync)updateQuery({sort,group,q:query.value,genre:genre.value,view:list?'list':'',game:''})
   sheets.scan()
  }
  function apply(){
@@ -140,22 +151,17 @@ async function gameWall(){
   if(deep)wall.scrollIntoView()
  }
  tabs.forEach(b=>b.onclick=()=>{group=b.dataset.group;apply()})
- query.oninput=genre.onchange=apply
+ query.oninput=genre.onchange=releaseOrder.onchange=apply
  view.onclick=()=>{list=!list;apply()}
  function filterTag(tag){
   group='';genre.value='';query.value=tag
   render()
   wall.scrollIntoView()
-  if(tag)tiles.find(t=>!t.hidden)?.focus({preventScroll:true})
+  if(tag)ordered.find(t=>!t.hidden)?.focus({preventScroll:true})
   else query.focus({preventScroll:true})
  }
- $('#reset').onclick=()=>filterTag('')
+ $('#reset').onclick=()=>{releaseOrder.value='';filterTag('')}
  $$('#no-games button').forEach(b=>b.onclick=()=>filterTag(b.textContent))
- const top=$('.wall-top')
- top.onclick=e=>{e.preventDefault();$('.back').click()}
- function floatTop(){top.hidden=scrollY<innerHeight*1.25}
- addEventListener('scroll',floatTop,{passive:true});floatTop()
-
  // Each game has a stable URL. Stepping through a selection creates only one Back stop.
  function permalink(g){
   const url=new URL(location.href)
@@ -277,6 +283,6 @@ async function gameWall(){
  filtersFromURL();render(false)
  const target=byId.get(new URLSearchParams(location.search).get('game'))
  if(target)open(target,filtered,false)
- else if(query.value||group||genre.value||location.hash==='#collection')wall.scrollIntoView()
+ else if(query.value||group||genre.value||releaseOrder.value||location.hash==='#collection')wall.scrollIntoView()
 }
 gameWall().catch(e=>{downloadError($('#count'));console.error(e)})

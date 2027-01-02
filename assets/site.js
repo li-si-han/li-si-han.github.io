@@ -29,6 +29,14 @@ $('.back').addEventListener('click',event=>{
  window.scrollTo({top:0,left:0,behavior:'instant'})
  if(location.hash)updateQuery({},'')
 })
+const jumpTop=$('.wall-top')
+jumpTop.onclick=e=>{e.preventDefault();$('.back').click()}
+function floatTop(){
+ const hide=scrollY<innerHeight*1.25||scrollY+innerHeight>=document.documentElement.scrollHeight-100
+ if(jumpTop.hidden!==hide)jumpTop.hidden=hide
+}
+addEventListener('scroll',floatTop,{passive:true})
+addEventListener('pageshow',floatTop)
 // Fetch the destination on intent, without downloading every section on entry.
 if(!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
  const hints=new Set()
@@ -43,8 +51,11 @@ if(!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveTy
   if(!url.endsWith('.html'))continue
   for(const type of ['pointerenter','focus','touchstart'])a.addEventListener(type,()=>warm(url),{once:true,passive:true})
  }
- if(document.body.classList.contains('index')&&document.visibilityState==='visible'){
-  (window.requestIdleCallback||window.setTimeout)(()=>warm('blog.html'))
+ if(document.body.classList.contains('index')&&document.visibilityState==='visible'&&matchMedia('(hover:hover)').matches){
+  window.addEventListener('load',()=>{
+   const idle=window.requestIdleCallback||window.setTimeout
+   idle(()=>warm('blog.html'))
+  },{once:true})
  }
 }
 function downloadError(target) {
@@ -109,59 +120,98 @@ const commands=[
  ['关于','关于我','./#about','about']
 ]
 const terminal=$('#terminal'),cmd=$('#command'),hits=$('#hits')
-let selectedHit=0,epoch=0
-function show(rows){
- hits.replaceChildren()
- rows.forEach(([kind,title,url],i)=>{
+const kinds=$$('#search-groups button'),moreHits=$('#more-hits'),cmdStatus=$('#cmd-status')
+let selectedHit=0,epoch=0,searchKind='',catalogRequest,resultsList=[]
+function searchCatalog(){
+ if(!catalogRequest)catalogRequest=fetch('content/search.json?v='+terminal.dataset.index)
+  .then(r=>{if(!r.ok)throw Error();return r.json()})
+  .then(({tech,games,cinema})=>{
+    const rows=[]
+    function add(group,[kind,title,url,terms='',year=''],alias=''){
+     rows.push({group,entry:[kind,title,url,year],name:normalize(title),
+      year:String(year),text:normalize([kind,title,terms].join('|')),alias:normalize(alias),words:alias.split(' ').map(normalize)})
+    }
+    tech.forEach(row=>add('tech',row))
+    games.forEach(([name,id,alias,terms,y])=>add('games',['游戏',name,'games.html?game='+id,terms,y],alias))
+    cinema.forEach((pool,k)=>pool.forEach(([id,name,y])=>{
+     add('cinema',[k?'剧集':'电影',name,'movies.html?subject='+id+'#collection','',y||''])
+    }))
+    return rows
+  }).catch(()=>{catalogRequest=null;return null})
+ return catalogRequest
+}
+function appendHits(){
+ const start=hits.childElementCount
+ for(const [kind,title,url,meta] of resultsList.slice(start,start+30)){
   const a=document.createElement('a')
   a.href=url
-  a.innerHTML='<small></small><span></span>↗'
+  a.innerHTML='<small></small><span></span><small></small>'
   a.firstChild.textContent=kind
   a.children[1].textContent=title
-  if(a.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer'}
+  a.lastChild.textContent=meta||'→'
+  if(a.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer';a.lastChild.textContent+=' ↗'}
   a.onclick=()=>terminal.close()
-  if(i===0)a.className='active'
   hits.append(a)
- })
+ }
+ moreHits.hidden=hits.childElementCount>=resultsList.length
+}
+function highlightHit(i){
+ hits.children[selectedHit]?.classList.remove('active')
+ selectedHit=i
+ const a=hits.children[i]
+ if(!a)return
+ a.classList.add('active')
+ a.scrollIntoView({block:'nearest'})
+ cmdStatus.textContent=(i+1)+' / '+resultsList.length+'　'+a.innerText.replace(/\n/g,' ')
+}
+moreHits.onclick=()=>{
+ const next=hits.childElementCount
+ appendHits()
+ cmd.focus({preventScroll:true})
+ highlightHit(next)
+}
+function show(rows,message=''){
+ resultsList=rows
+ hits.replaceChildren()
  selectedHit=0
+ appendHits()
+ hits.firstElementChild?.classList.add('active')
  hits.scrollTop=0
- $('#cmd-status').textContent=rows.length?'':'没有匹配的结果，试试 RAG、泰坦或沙丘。'
+ cmdStatus.textContent=message||(rows.length?'共 '+rows.length+' 项':'没有匹配的结果，试试 RAG、泰坦或沙丘。')
 }
 async function find(){
  const id=++epoch
  const raw=cmd.value.trim(),q=raw.toLowerCase()
- if(!q){show(commands);return}
+ kinds.forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===searchKind))
+ const quick=commands.map(r=>r.slice(0,3))
+ if(!q&&!searchKind){show(quick,'输入标题、关键词或年份，也可以选择分类浏览。');return}
  const route=commands.find(r=>q.startsWith(r[3]+' '))
- if(route&&['movies','games','blog'].includes(route[3])){
+ if(!searchKind&&route&&['movies','games','blog'].includes(route[3])){
   const arg=raw.slice(route[3].length+1)
   show([[route[0],'搜索 '+arg,route[2]+'?q='+encodeURIComponent(arg)]])
   return
  }
- const direct=commands.filter(r=>matches(r.join(' '),q))
- show(direct)
- $('#cmd-status').textContent='正在搜索…'
- const groups=await Promise.allSettled(['projects','articles','games','cinema','portfolio'].map(loadData))
+ const direct=searchKind?[]:quick.filter((r,i)=>matches(r.join(' ')+' '+commands[i][3],q))
+ show([],'正在搜索…')
+ const catalog=await searchCatalog()
  if(id!==epoch)return
- const [work,posts,games,cinema,portfolio]=groups.map(r=>r.value||[])
- const more=[]
- function add(kind,name,href,terms=''){
-   if(!matches(name+' '+terms,q))return
-   more.push([kind,name,href,normalize(name)===normalize(q)?0:normalize(name).includes(normalize(q))?1:2])
+ if(!catalog){show(direct.length?direct:quick,'目录加载失败，重新输入即可重试。');return}
+ const terms=q.split(/\s+/).map(w=>normalize(w).replace(/^(\d{4})年$/,'$1'))
+ const key=terms.join('')
+ const found=[]
+ for(const r of catalog){
+  if(searchKind&&searchKind!==r.group)continue
+  if(!terms.every(w=>r.text.includes(w)||(/^\d{4}$/.test(w)&&r.year.includes(w))||(/^[a-z0-9]{1,3}$/.test(w)?r.words.includes(w):r.alias.includes(w))))continue
+  const rank=!key?0:r.name===key||r.words.includes(key)?0:r.name.includes(key)||r.alias.includes(key)?1:2
+  found.push({rank,entry:r.entry})
  }
- work.forEach(p=>add('项目',p.title,p.id+'.html',p.short+p.tags.join(' ')+p.intro))
- portfolio.forEach(p=>add(p.kind,p.title,'projects.html#'+p.id,[p.subject,p.type,p.summary,...p.notes].join(' ')))
- posts.forEach(a=>add('文章',a.headline,a.local?a.id+'.html':'https://sihanli.blog.csdn.net/article/details/'+a.id,a.title+' '+a.series+' '+a.tag+' '+a.intro))
- games.forEach(g=>{
-   const alias=g.alias||''
-   // For short abbreviations prefer whole aliases over fragments of other titles.
-   const short=/^[a-z0-9]{1,3}$/i.test(q)
-   const aliases=short?alias.split(' ').filter(w=>normalize(w)===q).join(' '):alias
-   add('游戏',g.title,'games.html?game='+g.image,[g.category,aliases,...(g.tags||[])].join(' '))
- })
- cinema.forEach((rows,k)=>rows.forEach(([uid,title,y])=>add(k?'剧集':'电影',title+(y?' · '+y:''),'movies.html?q='+encodeURIComponent(title)+'&type='+(k?'tv':'movie')+'#collection')))
- show([...direct,...more.sort((a,b)=>a[3]-b[3])].slice(0,36))
- if(groups.some(g=>g.status==='rejected'))$('#cmd-status').textContent='部分目录暂未载入。'
+ show([...direct,...found.sort((a,b)=>a.rank-b.rank).map(r=>r.entry)])
 }
+kinds.forEach(b=>b.onclick=()=>{
+ searchKind=b.dataset.kind
+ find()
+ cmd.focus({preventScroll:true})
+})
 cmd.oninput=find
 cmd.onkeydown=e=>{
  if(e.isComposing)return
@@ -171,17 +221,13 @@ cmd.onkeydown=e=>{
   else hits.children[selectedHit]?.click()
  }else if(['ArrowUp','ArrowDown'].includes(e.key)&&hits.children.length){
   e.preventDefault()
-  hits.children[selectedHit].classList.remove('active')
-  selectedHit=(selectedHit+(e.key==='ArrowUp'?-1:1)+hits.children.length)%hits.children.length
-  const a=hits.children[selectedHit]
-  a.classList.add('active')
-  a.scrollIntoView({block:'nearest'})
-  $('#cmd-status').textContent=a.children[1].textContent
+  if(e.key==='ArrowDown'&&selectedHit===hits.childElementCount-1&&!moreHits.hidden)appendHits()
+  highlightHit((selectedHit+(e.key==='ArrowUp'?-1:1)+hits.childElementCount)%hits.childElementCount)
  }
 }
 function openSearch(){
  if($('dialog[open]'))return
- terminal.showModal();cmd.value='';find();cmd.focus()
+ terminal.showModal();cmd.value='';searchKind='';find();cmd.focus();searchCatalog()
 }
 $('#openTerminal').onclick=openSearch
 if($('#find'))$('#find').onclick=openSearch

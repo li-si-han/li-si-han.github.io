@@ -1,5 +1,6 @@
 """Render static GitHub Pages documents from the shared public catalog."""
 import argparse
+import zlib
 from base64 import b64encode
 from portfolio import directory, sketch, masthead, photo, credits
 import json
@@ -11,8 +12,8 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 DOMAIN = "https://li-si-han.github.io/"
-VERSION = "r12"
-FOLIO = "folio2"
+VERSION = "r13"
+FOLIO = "folio3"
 PAGES = {"index":"主页", "blog":"博客", "projects":"项目", "movies":"电影", "games":"游戏"}
 OUT = {}
 
@@ -84,7 +85,7 @@ def preload(key):
     return art+f'''<script>
 if(location.protocol!=='file:'&&window.fetch&&window.AbortController){{
  const params=new URLSearchParams(location.search)
- if(!params.has('q')&&!params.has('era')&&!params.has('sort')){{
+ if(!['q','era','sort','subject','game','group','genre'].some(key=>params.has(key))){{
   const packs={packs}
   window.firstSheets=new Map()
   for(const pack of packs){{
@@ -108,7 +109,7 @@ def page(key, title, description, body, *, active=None, script="", image="assets
     head = f'<script src="{script}?v={script_version}" defer></script>' if script else ''
     # A visit opens usable content immediately, without a fetch of each JSON file.
     inline=''
-    for bundle in {'blog':['topics','articles'],'movies':['cinema'],'games':['games'],'projects':['portfolio']}.get(key,[]):
+    for bundle in {'blog':['topics','articles'],'movies':['cinema'],'games':['games']}.get(key,[]):
         payload=json.dumps(data(bundle),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
         inline+=f'<script type="application/json" id="data-{bundle}">{payload}</script>'
     if key in ('movies','games'):
@@ -118,12 +119,14 @@ def page(key, title, description, body, *, active=None, script="", image="assets
     if key=='adapt':
         head+=f'<link rel="stylesheet" href="lab/run.css?v={VERSION}"><script type="module" src="lab/run.mjs?v={VERSION}"></script>'
     if key in ('index','digits'):
-        head+=f'<link rel="stylesheet" href="lab/lab.css?v={VERSION}"><script type="module" src="lab/pad.mjs?v={VERSION}"></script>'
+        head+=f'<link rel="stylesheet" href="lab/lab.css?v={VERSION}">'
+        if key=='digits':
+            head+=f'<script type="module" src="lab/pad.mjs?v={VERSION}"></script>'
     if key=='index':
         head+=f'<link rel="stylesheet" href="assets/press.css?v={VERSION}"><script defer src="assets/press.js?v={VERSION}"></script>'
     html = template("base",title=esc(title),description=esc(description),page=key,nav=''.join(nav),
                     canonical=DOMAIN+('' if key=='index' else key+'.html'),body=body,image=image,inline=inline,
-                    version=VERSION,css="archive.css" if key in ('movies','games') else 'writing.css',script=head)
+                    version=VERSION,index_key=INDEX_KEY,css="archive.css" if key in ('movies','games') else 'writing.css',script=head)
     if key in ('movies','games','projects'):
         html=html.replace('<link rel="preload"',preload(key)+'<link rel="preload"',1)
     if key in ('blog','movies','games'):
@@ -158,13 +161,39 @@ ART = {a["cover"]:a for a in POSTS}
 COUNTS = dict(movies=len(MOVIES),shows=len(TV),games=len(GAMES))
 
 
+def search_index():
+    # Shared index only carries searchable fields, never embeds artwork.
+    tech = []
+    for p in WORK:
+        tech.append(['项目',p['title'],p['id']+'.html',' '.join([p['short'],*p['tags'],p['intro']])])
+    for p in PORTFOLIO:
+        tech.append([p['kind'],p['title'],'projects.html#'+p['id'],
+                     ' '.join([p['subject'],p['type'],p['summary'],*p['notes']])])
+    for i,(title,role) in enumerate(PATENTS,1):
+        tech.append(['专利',title,f'projects.html#patent-{i}',role])
+    for a in POSTS:
+        url=a['id']+'.html' if a.get('local') else 'https://sihanli.blog.csdn.net/article/details/'+a['id']
+        tech.append(['文章',a['headline'],url,' '.join(a[k] for k in ('series','tag','title','intro')),a['date'][:4]])
+    games=[]
+    for g in GAMES:
+        dates=[g]+([g['otherRelease']] if 'otherRelease' in g else [])
+        terms=' '.join([g['category'],*g['tags'],*[r.get('edition','') for r in dates]])
+        games.append([g['title'],g['image'],g['alias'],terms,' / '.join(str(r['year']) for r in dates) if g['year'] else '传统棋类'])
+    cinema=[[row[:3] for row in group] for group in (MOVIES,TV)]
+    return json.dumps(dict(tech=tech,games=games,cinema=cinema),ensure_ascii=False,separators=(',',':'))+'\n'
+
+
+OUT['content/search.json']=search_index()
+INDEX_KEY=format(zlib.crc32(OUT['content/search.json'].encode()),'08x')
+
+
 def cover(a):
     if 'photo' in a:
         return photo(a['photo'])
     return f"covers/{a.get('art',a['cover'])}.svg?v={FOLIO}"
 
 
-def article(n, compact=False):
+def article(n, compact=False, preview=False):
     a=ART[n]
     url='https://sihanli.blog.csdn.net/article/details/'+a['id']
     attrs=f'href="{url}" rel="noopener noreferrer" target="_blank"'
@@ -172,7 +201,8 @@ def article(n, compact=False):
         attrs=f'href="{a["id"]}.html"'
     link_icon=icon('arrow' if a.get('local') else 'out')
     if compact:
-        return f'''<a class="pick" {attrs}><span><small>{esc(a["tag"])}　/　{a["date"].replace("-",".")}</small><b>{esc(a["headline"])}</b></span>{link_icon}</a>'''
+        thumb=f'<img width="720" height="400" loading="lazy" alt="" src="{cover(a)}">' if preview else ''
+        return f'''<a class="pick" {attrs}>{thumb}<span><small>{esc(a["tag"])}　/　{a["date"].replace("-",".")}</small><b>{esc(a["headline"])}</b></span>{link_icon}</a>'''
     archive_title = esc(a["title"])
     responsive=''
     if 'photo' in a:
@@ -265,7 +295,7 @@ def workpages():
         uid=entry['id']
         highlights.append(f'''<a class="mini-work" href="projects.html#{uid}">{sketch(uid,compact=True)}<div><small>{entry['type']}</small><h3>{entry['title']}</h3><span>{esc(entry['subject'])}</span></div>{icon('arrow')}</a>''')
     page('index','李思涵 Sihan Li · AI 应用开发与技术写作','李思涵的个人网站。项目案例、技术文章与 AI 应用开发实践，也收藏电影和游戏。',
-         template('home',bench=template('bench'),work=''.join(highlights)+previews[0],picks=''.join(article(n,True) for n in [19,11,12]),**COUNTS))
+         template('home',bench=template('bench'),work=''.join(highlights)+previews[0],picks=''.join(article(n,True,preview=True) for n in [19,11,12]),**COUNTS))
 
 
 def proof_sheet():
@@ -420,4 +450,4 @@ if __name__=='__main__':
             assert read(f)==html, f+' is stale; run python3 build.py'
         else:
             (ROOT/f).write_text(html,encoding="utf8")
-    print(len(OUT),'pages',len(POSTS),'articles',len(MOVIES)+len(TV),'screen titles',len(GAMES),'games')
+    print(sum(f.endswith('.html') for f in OUT),'pages',len(POSTS),'articles',len(MOVIES)+len(TV),'screen titles',len(GAMES),'games')

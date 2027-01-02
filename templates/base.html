@@ -37,6 +37,7 @@ document.documentElement.classList.add('js')
  </div>
 </header>
 <main id="content" tabindex="-1">{{body}}</main>
+ <a class="wall-top interactive" href="#top" aria-label="返回页面顶部" hidden>{{arrow}}</a>
 <footer>
  <div class="wrap foot">
   <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v={{version}}" alt="">Sihan Li</a>
@@ -44,10 +45,13 @@ document.documentElement.classList.add('js')
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>
 </footer>
-<dialog id="terminal" aria-labelledby="commandTitle">
+<dialog id="terminal" data-index="{{index_key}}" aria-labelledby="commandTitle">
  <div class="modal-top"><strong id="commandTitle">全站搜索</strong><button class="close icon-btn" aria-label="关闭搜索">{{close}}</button></div>
  <div class="cmd-field">{{search}}<input autocomplete="off" id="command" type="search" placeholder="搜项目、文章、影视或游戏" aria-label="搜索全站" aria-controls="hits"></div>
- <div id="hits"></div><div id="cmd-status" role="status"></div>
+ <div id="search-groups" role="group" aria-label="搜索范围">
+  <button data-kind="">全部</button><button data-kind="tech">技术</button><button data-kind="cinema">影视</button><button data-kind="games">游戏</button>
+ </div>
+ <div id="hits"></div><button id="more-hits" hidden>显示更多</button><div id="cmd-status" role="status"></div>
  <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
 </dialog>
 {{inline}}

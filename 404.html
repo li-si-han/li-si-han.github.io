@@ -7,7 +7,7 @@
 <meta name="description" content="返回个人主页。">
 <meta name="theme-color" content="#f6f6ef">
 <link rel="canonical" href="https://li-si-han.github.io/404.html">
-<link rel="icon" href="assets/mark.svg?v=r12">
+<link rel="icon" href="assets/mark.svg?v=r13">
 <meta property="og:title" content="找不到页面 · 李思涵">
 <meta property="og:description" content="返回个人主页。">
 <meta property="og:url" content="https://li-si-han.github.io/404.html">
@@ -17,17 +17,17 @@ try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.da
 document.documentElement.classList.add('js')
 </script>
 <link rel="preload" href="assets/space.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=r12">
-<link rel="stylesheet" href="writing.css?v=r12">
+<link rel="stylesheet" href="assets/site.css?v=r13">
+<link rel="stylesheet" href="writing.css?v=r13">
 <noscript><style>.interactive{display:none!important}</style></noscript>
-<script src="assets/site.js?v=r12" defer></script>
+<script src="assets/site.js?v=r13" defer></script>
 
 </head>
 <body class="404" id="top" tabindex="-1">
 <a class="skip" href="#content" onclick="event.preventDefault();document.getElementById(&quot;content&quot;).focus()">跳至正文</a>
 <header class="top">
  <div class="wrap bar">
-  <a class="brand" href="./" aria-label="返回主页"><img width="32" height="32" src="assets/mark.svg?v=r12" alt=""></a>
+  <a class="brand" href="./" aria-label="返回主页"><img width="32" height="32" src="assets/mark.svg?v=r13" alt=""></a>
   <nav aria-label="主导航"><a href="./">主页</a><a href="blog.html">博客</a><a href="projects.html">项目</a><a href="movies.html">电影</a><a href="games.html">游戏</a></nav>
   <div class="actions">
    <button id="openTerminal" class="search-key interactive" aria-label="全站搜索和命令" aria-haspopup="dialog"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
@@ -41,17 +41,21 @@ document.documentElement.classList.add('js')
 <div class="cta"><a class="solid" href="./">返回主页 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><button class="outline interactive" id="find"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg> 全站搜索</button></div>
 </section>
 </main>
+ <a class="wall-top interactive" href="#top" aria-label="返回页面顶部" hidden><svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 <footer>
  <div class="wrap foot">
-  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r12" alt="">Sihan Li</a>
+  <a class="brand" href="./"><img width="25" height="25" src="assets/mark.svg?v=r13" alt="">Sihan Li</a>
   <div><a href="./#about">关于</a><a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub ↗</a><a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener">CSDN ↗</a></div>
   <a href="#top" class="back" aria-label="回到顶部">回到顶部 ↑</a>
  </div>
 </footer>
-<dialog id="terminal" aria-labelledby="commandTitle">
+<dialog id="terminal" data-index="e69f2ceb" aria-labelledby="commandTitle">
  <div class="modal-top"><strong id="commandTitle">全站搜索</strong><button class="close icon-btn" aria-label="关闭搜索"><svg class="ico i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
  <div class="cmd-field"><svg class="ico i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input autocomplete="off" id="command" type="search" placeholder="搜项目、文章、影视或游戏" aria-label="搜索全站" aria-controls="hits"></div>
- <div id="hits"></div><div id="cmd-status" role="status"></div>
+ <div id="search-groups" role="group" aria-label="搜索范围">
+  <button data-kind="">全部</button><button data-kind="tech">技术</button><button data-kind="cinema">影视</button><button data-kind="games">游戏</button>
+ </div>
+ <div id="hits"></div><button id="more-hits" hidden>显示更多</button><div id="cmd-status" role="status"></div>
  <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
 </dialog>
 

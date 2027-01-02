@@ -96,9 +96,6 @@
 .game-grid:not(.list-view) .tile-note{display:none}
 #no-games{padding:35px 0;text-align:center}
 #no-games .tag-buttons{justify-content:center}
-.wall-top{position:fixed;bottom:24px;right:2vw;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;z-index:5;box-shadow:0 5px 20px #07102726;background:var(--ink);color:var(--bg)}
-.wall-top:hover{background:var(--brand);color:var(--bg)}
-.wall-top .ico{transform:rotate(-90deg)}
 /* Detail view keeps a local preview under the full cover. */
 .games #game-view{padding:0;width:min(94vw,652px);border:0;border-radius:14px;max-height:92dvh;overscroll-behavior:contain}
 .games #game-view::backdrop{background:#051020bf;backdrop-filter:blur(7px)}
@@ -205,7 +202,6 @@
  .list-view .tile-copy{width:auto}
  .list-view .tile-note{display:none}
  .filter-report{min-height:16px}
- .wall-top{right:14px;bottom:18px}
  .game-body{padding:10px 17px 7px}
  .game-meta,#share-game,.game-related small{font-size:13px}
  .game-body p{font-size:15px;min-height:0}
@@ -231,4 +227,15 @@
  .games #game-view{width:min(560px,92vw)}
  .game-shot{aspect-ratio:3.6/1}
  .game-shot img{object-position:50% 40%}
+}
+.release-tools{display:flex;align-items:center;gap:10px}
+#release-order{min-height:42px;font-size:14px;padding:6px 8px;border-radius:6px}
+@media(max-width:580px){
+ .release-tools{gap:6px}
+ #release-order{font-size:13px;padding:5px;min-height:38px}
+ .library-head h2{flex-direction:column;align-items:flex-start;gap:0}
+}
+@media(max-width:355px){
+ .library-head h2{font-size:20px}
+ .shuffle-game{padding-inline:6px}
 }

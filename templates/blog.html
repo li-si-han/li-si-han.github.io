@@ -17,7 +17,9 @@
    <section id="guide" aria-label="主题导读">
     <div><span class="eyebrow" id="guide-tag">推荐阅读　/　{{tag}}</span>
      <h2 id="guide-name">{{headline}}</h2><p id="guide-description">{{intro}}</p>
-     <a id="guide-action" href="forgetting.html">阅读实验手记 {{arrow}}</a>
+     <div class="guide-links"><a id="guide-action" href="forgetting.html">阅读实验手记 {{arrow}}</a>
+      <button class="save-story interactive" id="guide-save" hidden>{{bookmark}}<span>稍后读</span></button>
+     </div>
     </div>
     <figure id="proof" hidden>
      <figcaption>手写样本 <b>9</b><span>MNIST</span></figcaption>
@@ -32,7 +34,8 @@
      <select aria-label="文章排序" id="order"><option value="read">阅读顺序</option><option value="new">最新发布</option><option value="old">最早发布</option></select>
      <button id="layout" class="icon-btn" aria-label="切换图文视图" title="切换图文视图">{{grid}}{{list}}</button>
     </div>
-    <div class="result-line"><span role="status" id="result">全部文章 · {{count}} 篇</span><button class="reset" hidden>清除筛选</button></div>
+    <div class="result-line"><button class="interactive" id="read-later" aria-pressed="false" title="仅保存在当前浏览器">{{bookmark}} 稍后读 <b>0</b></button><span role="status" id="result">全部文章 · {{count}} 篇</span><button class="reset" hidden>清除筛选</button></div>
+    <div id="save-note" role="status"></div>
     <div id="stories">{{articles}}</div>
    </section>
   </div>
