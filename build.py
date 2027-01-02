@@ -318,24 +318,37 @@ def game_page():
     groups=[g['category'] for g in GAMES]
     short={'策略与棋类':'策略棋类','竞速与节奏':'竞速节奏','冒险与角色扮演':'冒险角色'}
     genres=''.join(f'<option value="{esc(s)}">{esc(short.get(s,s))}</option>' for s in dict.fromkeys(groups))
+    def release(g):
+        if g['year'] is None:
+            return '<span class="year">传统棋类</span>'
+        records=[g,g['otherRelease']] if 'otherRelease' in g else [g]
+        dates=[]
+        for record in records:
+            y=record['year']
+            label=esc(record.get('edition','首发'))
+            dates.append(f'<time datetime="{y}" title="{label} · {y} 年" aria-label="{label} {y} 年">{y}</time>')
+        return '<span class="year">'+' / '.join(dates)+'</span>'
+
     def card(g,rail=False):
         k=g['image']
         name=esc(g['title'])
         art=sheet('game',k,g['title'])
         if rail:
-            return f'<a class="frequent" data-id="{k}" href="public/{k}.jpg">{art}<b>{name}</b></a>'
+            return f'<a class="frequent" data-id="{k}" href="public/{k}.jpg">{art}<span class="rail-caption"><b>{name}</b>{release(g)}</span></a>'
         ribbon='个人最佳' if g.get('best') else '神作' if g.get('featured') else '常玩' if g.get('regular') else ''
         chip=f'<small class="rank">{ribbon}</small>' if ribbon else ''
+        tags=[esc(tag) for tag in g['tags'] if g['year'] is not None or tag!='棋类']
+        summary=(tags[0] if tags else '')+(f'<span class="more-tag"> · {tags[1]}</span>' if len(tags)>1 else '')
         return f'''<a class="tile" data-id="{k}" href="public/{k}.jpg">
-{art}<div class="tile-copy"><div><b>{name}</b>{chip}</div><small>{esc(" · ".join(g["tags"][:2]))}</small></div></a>'''
+{art}<div class="tile-copy"><div><b>{name}</b>{chip}</div><small class="tile-meta">{release(g)}<span>{summary}</span></small></div></a>'''
     choices=''.join(f'''<button class="featured-choice" aria-pressed="{'true' if i==0 else 'false'}" aria-label="精选游戏 {i+1}，{esc(g["title"])}">{sheet("game",g["image"],g["title"])}</button>''' for i,g in enumerate(features))
     # Do not immediately repeat all the covers in the two rows above.
     ordered=sorted(GAMES,key=lambda g:bool(g.get('regular') or g.get('featured')))
     heading=esc(first['title'])
     if first.get('best') and heading.endswith('2'):
         heading=heading[:-1]+'<em>2</em>'
-    page('games','游戏墙 · 李思涵','从泰坦陨落 2 到童年页游，按类型和玩法浏览游戏收藏，看看常玩的六款。',
-         template('games',game_img=first['featured'],edition=first['en'],note=esc(first['note']),game_name=heading,
+    page('games','游戏墙 · 李思涵','从泰坦陨落 2 到童年页游，按发行年份、类型和玩法浏览游戏收藏，看看常玩的六款。',
+         template('games',game_img=first['featured'],edition=first['en'],year=first.get('featuredYear',first['year']),note=esc(first['note']),game_name=heading,
                   banner=GAME_ART,sizes=GAME_SIZES,featured=choices,genres=genres,n_regular=len(regular),
                   n_best=len(features),n_classics=groups.count('童年'),regulars=''.join(card(g,True) for g in regular),
                   all_games='\n'.join(map(card,ordered)),**COUNTS),script='assets/games.js',image=first['featured'])
@@ -368,6 +381,16 @@ def check_data():
     assert all(g.get('featured') for g in GAMES if g.get('best'))
     for g in GAMES:
         assert g['note'] and g['tags'] and g['alias'] and isinstance(g['image'],int)
+        years=[g['year']]
+        if 'otherRelease' in g:
+            assert g.get('edition') and g['otherRelease']['edition'], g['title']
+            years.append(g['otherRelease']['year'])
+        if g['year'] is None:
+            assert g['category']=='策略与棋类' and len(years)==1 and not g.get('featured'), g['title']
+        else:
+            assert all(type(y)==int and 1900<=y<=date.today().year for y in years), g['title']
+        if 'featuredYear' in g:
+            assert g.get('featured') and g['featuredYear'] in years, g['title']
         assert len(g['tags'])==len(set(g['tags']))
         if g.get('featured'):
             assert g.get('en')

@@ -12,6 +12,8 @@
 .feature-kicker .ico{width:17px;height:17px}
 .feature-kicker strong{letter-spacing:.08em}
 .feature-kicker span{font:600 13px/1.1 var(--mono);letter-spacing:.16em;margin-left:7px;border-left:1px solid #fff8;padding-left:16px;color:#f4f5f7}
+#feature-year{font:600 13px/1.2 var(--mono);letter-spacing:.04em}
+#feature-year:before{content:'·';margin-right:8px}
 .feature-text{filter:drop-shadow(0 1px 2px #050f1d70)}
 .feature-text h1{font-size:clamp(59px,5.65vw,98px);line-height:1.18;letter-spacing:-.047em;font-weight:850;margin:12px 0 17px -.04em;white-space:nowrap}
 .feature-text h1 em{font:700 1.13em/.88 var(--font);color:var(--gold);display:inline-block;transform:skewX(-9deg);margin-left:.075em}
@@ -48,6 +50,9 @@
 .frequent,.games .tile{display:block;min-width:0;line-height:1.42}
 .frequent .sheet,.games .tile .sheet{border-radius:var(--edge);margin-bottom:10px}
 .frequent b{font-size:15px;font-weight:620}
+.rail-caption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px}
+.year{white-space:nowrap;color:var(--muted);font-size:13px}
+.year time{font:600 1em/1.4 var(--mono);font-variant-numeric:tabular-nums}
 .frequent .sheet,.games .tile .sheet{transition:transform .2s,box-shadow .2s}
 @media(hover:hover){
  .frequent:hover .sheet,.games .tile:hover .sheet{transform:translateY(-4px);box-shadow:0 9px 18px -8px #071f4050}
@@ -79,6 +84,9 @@
 .tile-copy>div{display:flex;gap:9px;align-items:center}
 .tile-copy b{font-size:16px;font-weight:640}
 .tile-copy small{display:block;margin-top:5px;font-size:13px}
+.tile-copy .tile-meta{display:flex;align-items:baseline;column-gap:9px;row-gap:2px;flex-wrap:wrap}
+.tile-meta .year{color:var(--ink);font-size:inherit}
+.tile-meta .year+span{border-left:1px solid var(--line);padding-left:9px;line-height:1.15}
 .tile-copy .rank{margin:0;flex:none;font-size:11px;background:var(--tint);color:var(--brand);padding:2px 6px;border-radius:3px}
 .game-grid.list-view{display:block}
 .list-view .tile{display:flex;align-items:center;gap:22px;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -104,7 +112,11 @@
 .game-body{padding:16px 26px 11px}
 .game-meta,#share-game,.game-related small{font-size:14px;color:var(--muted)}
 #share-game{gap:7px;min-height:38px;color:var(--brand)}
-.game-body h2{font-size:clamp(24px,3vw,32px);margin:2px 0 10px}
+.game-body h2{font-size:clamp(24px,3vw,32px);margin:2px 0 0}
+#game-releases{display:flex;align-items:center;flex-wrap:wrap;column-gap:16px;min-height:36px;font-size:14px;margin-bottom:6px;color:var(--muted)}
+#game-releases button{color:var(--brand);min-height:36px;font-weight:550;font-variant-numeric:tabular-nums}
+#game-releases button:after{content:' ↓'}
+#game-releases button:hover{text-decoration:underline;text-underline-offset:4px}
 .game-body p{font-size:16px;min-height:3.7em;color:var(--ink)}
 .game-related{margin:14px 0 23px}
 .tag-buttons{gap:8px;margin-top:8px;flex-wrap:wrap}
@@ -147,6 +159,7 @@
  .feature-kicker{font-size:12px;gap:6px}
  .feature-kicker .ico{width:15px}
  .feature-kicker span{font-size:11px;letter-spacing:.1em;margin-left:4px;padding-left:10px}
+ #feature-year,.year{font-size:12px}
  .feature-actions{margin-top:18px;gap:19px}
  .hero-detail{min-height:42px;font-size:14px;gap:9px;padding:8px 15px}
  .go-games{font-size:13px;min-height:42px}
@@ -184,6 +197,8 @@
  .arcade .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
  .tile-copy b,.frequent b{font-size:14px}
  .tile-copy small{margin-top:3px;font-size:12px}
+ .tile-copy .tile-meta{column-gap:6px}
+ .tile-meta .year+span{padding-left:6px}
  .tile-copy>div{gap:5px;flex-wrap:wrap}
  .games .list-view .tile .sheet{width:31%;margin-bottom:0}
  .list-view .tile{gap:13px;padding:10px 0}
@@ -197,6 +212,9 @@
  .game-related{margin:15px 0 18px}
  .tag-buttons{gap:6px}
  .tag-buttons button{font-size:13px;padding:7px 11px}
+}
+@media(max-width:450px){
+ .game-grid:not(.list-view) .more-tag{display:none}
 }
 @media(max-width:374px){
  .shelf-options #genre{width:90px;font-size:13px}

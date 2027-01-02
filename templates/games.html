@@ -8,7 +8,7 @@
   </div>
   <div class="wrap feature-wrap">
    <div class="feature-text" aria-live="polite" aria-atomic="true">
-    <div class="feature-kicker">{{star}}<strong id="honor">个人最佳</strong><span id="edition" lang="en">{{edition}}</span></div>
+    <div class="feature-kicker">{{star}}<strong id="honor">个人最佳</strong><span id="edition" lang="en">{{edition}}</span><time id="feature-year" datetime="{{year}}">{{year}}</time></div>
     <h1>{{game_name}}</h1>
     <p id="feature-note">{{note}}</p>
    </div>
@@ -47,7 +47,7 @@
      <button data-group="童年" aria-pressed="false">童年 <span>{{n_classics}}</span></button>
     </div>
     <div class="shelf-options">
-     <label class="field">{{search}}<input type="search" id="search" autocomplete="off" placeholder="搜名称、简称或玩法" aria-label="搜名称、简称或玩法"></label>
+     <label class="field">{{search}}<input type="search" id="search" autocomplete="off" placeholder="搜游戏、年份或玩法" aria-label="搜索游戏名称、简称、发行年份或玩法"></label>
      <select id="genre" aria-label="按类型筛选"><option value="">全部类型</option>{{genres}}</select>
      <button class="icon-btn" id="layout" aria-label="切换到列表视图" title="切换到列表视图" aria-pressed="false">{{list}}{{grid}}</button>
     </div>
@@ -69,6 +69,7 @@
  <div class="game-body">
   <div class="game-meta"><span id="game-type"></span><button id="share-game">{{chain}}<span>复制链接</span></button></div>
   <h2 id="game-title" aria-live="polite"></h2>
+  <div id="game-releases"></div>
   <p id="game-note"></p>
   <div class="game-related"><small>按玩法筛选</small><div class="tag-buttons" id="game-tags"></div></div>
   <div class="game-step">

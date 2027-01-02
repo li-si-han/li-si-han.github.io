@@ -37,6 +37,8 @@ async function gameWall(){
   $('#arcade').dataset.slide=index
   $('#honor').textContent=g.best?'个人最佳':g.regular?'常玩神作':'个人精选'
   $('#edition').textContent=g.en
+  const year=$('#feature-year')
+  year.dateTime=year.textContent=String(g.featuredYear||g.year)
   $('#feature-note').textContent=g.note
   $('.hero-detail').href=permalink(g)
   choices.forEach((b,j)=>b.setAttribute('aria-pressed',index===j))
@@ -86,14 +88,21 @@ async function gameWall(){
 
  // An exact short alias (OW, MC, FH5…) wins over substrings in other English names.
  const clean=s=>normalize(s).replace(/[-!！,.\u2013\u2014]/g,'')
+ function releases(g){
+  if(g.year==null)return []
+  return g.otherRelease?[g,g.otherRelease]:[g]
+ }
  const terms=games.map(g=>({
   g,words:[g.title,...g.alias.split(' '),...g.tags,g.category].map(clean),
-  text:clean([g.title,g.alias,g.category,...g.tags].join('|'))
+  years:releases(g).flatMap(r=>[String(r.year),r.year+'年']),
+  text:clean([g.title,g.alias,g.category,...g.tags,g.year==null?'传统棋类':'',
+    ...releases(g).map(r=>r.edition||'')].join('|'))
  }))
  function matchingGames(){
   const words=query.value.trim().split(/\s+/).map(clean).filter(Boolean)
   const strict=words.map(w=>/^[a-z0-9]{1,3}$/.test(w)&&terms.some(r=>r.words.includes(w)))
-  return new Set(terms.filter(r=>words.every((w,i)=>strict[i]?r.words.includes(w):r.text.includes(w))).map(r=>r.g))
+  // Short numbers still match game titles without matching part of every date.
+  return new Set(terms.filter(r=>words.every((w,i)=>strict[i]?r.words.includes(w):r.years.includes(w)||r.text.includes(w))).map(r=>r.g))
  }
  function filtersFromURL(){
   const params=new URLSearchParams(location.search)
@@ -175,6 +184,16 @@ async function gameWall(){
   active=wrap(i,pool.length)
   const g=pool[active]
   $('#game-title').textContent=g.title
+  const dates=$('#game-releases')
+  dates.replaceChildren(...releases(g).map(r=>{
+   const b=document.createElement('button')
+   b.textContent=(r.edition||'首发')+' · '+r.year+' 年'
+   b.title='查看 '+r.year+' 年的游戏'
+   b.setAttribute('aria-label',b.textContent+'，查看同年游戏')
+   b.onclick=()=>{modal.close();filterTag(String(r.year))}
+   return b
+  }))
+  if(g.year==null)dates.textContent='传统棋类 · 无统一发行年份'
   $('#game-note').textContent=g.note
   $('#game-type').textContent=[g.category,g.best?'个人最佳':g.featured?'神作':'',g.regular?'常玩':''].filter(Boolean).join('　/　')
   $('#game-tags').replaceChildren(...g.tags.map(tag=>{
