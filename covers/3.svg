@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400"><style>text{font-family:system-ui,sans-serif}.code{font-family:Consolas,monospace;white-space:pre}</style><rect x="0" y="0" width="720" height="400" rx="0" fill="#d9eee8"/><text x="34" y="48" text-anchor="start" font-size="21" font-weight="550" class="code" fill="#122339">if / else    ·    奇偶判断</text><path d="M34 70L686 70" stroke="#122339" stroke-width="1" opacity="0.35"/><path d="M360 151L360 215" stroke="#122339" stroke-width="3" opacity="1"/><path d="M170 215L550 215" stroke="#122339" stroke-width="3" opacity="1"/><path d="M170 215L170 305" stroke="#122339" stroke-width="3" opacity="1"/><text x="190" y="264" text-anchor="start" font-size="23" font-weight="550" class="code" fill="#087e70">True</text><rect x="75.0" y="293" width="190" height="58" rx="12" fill="#087e70"/><text x="170" y="330" text-anchor="middle" font-size="23" font-weight="550" class="" fill="white">偶数</text><path d="M550 215L550 305" stroke="#122339" stroke-width="3" opacity="1"/><text x="570" y="264" text-anchor="start" font-size="23" font-weight="550" class="code" fill="#b64124">False</text><rect x="455.0" y="293" width="190" height="58" rx="12" fill="#b64124"/><text x="550" y="330" text-anchor="middle" font-size="23" font-weight="550" class="" fill="white">奇数</text><rect x="233.0" y="109" width="254" height="58" rx="12" fill="#122339"/><text x="360" y="146" text-anchor="middle" font-size="30" font-weight="550" class="" fill="white">n % 2 == 0</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" fill="#202119">
+<title>用余数筛出 0 到 9 中的偶数</title>
+<style>text{font-family:Arial,"Noto Sans CJK SC",sans-serif}.code{font-family:Consolas,"Liberation Mono",monospace}.serif{font-family:Georgia,"Times New Roman",serif}</style>
+<rect width="720" height="400" fill="#edc15d"/>
+<text x="46" y="70" font-size="28" font-weight="bold" letter-spacing="2">PYTHON　 /　 03</text>
+<text x="46" y="195" class="code" font-weight="bold" font-size="80" letter-spacing="-4">if n % 2 == 0:</text>
+<path d="M45 235H675" stroke="#202119" stroke-width="3"/>
+<g transform="translate(76 301)"><circle r="30" fill="#202119"/><text class="code" font-size="43" fill="#ffda7c" y="15" text-anchor="middle">0</text></g>
+<g transform="translate(139 301)"><circle r="30" fill="none"/><text class="code" font-size="43" fill="#393526" y="15" text-anchor="middle">1</text></g>
+<g transform="translate(202 301)"><circle r="30" fill="#202119"/><text class="code" font-size="43" fill="#ffda7c" y="15" text-anchor="middle">2</text></g>
+<g transform="translate(265 301)"><circle r="30" fill="none"/><text class="code" font-size="43" fill="#393526" y="15" text-anchor="middle">3</text></g>
+<g transform="translate(328 301)"><circle r="30" fill="#202119"/><text class="code" font-size="43" fill="#ffda7c" y="15" text-anchor="middle">4</text></g>
+<g transform="translate(391 301)"><circle r="30" fill="none"/><text class="code" font-size="43" fill="#393526" y="15" text-anchor="middle">5</text></g>
+<g transform="translate(454 301)"><circle r="30" fill="#202119"/><text class="code" font-size="43" fill="#ffda7c" y="15" text-anchor="middle">6</text></g>
+<g transform="translate(517 301)"><circle r="30" fill="none"/><text class="code" font-size="43" fill="#393526" y="15" text-anchor="middle">7</text></g>
+<g transform="translate(580 301)"><circle r="30" fill="#202119"/><text class="code" font-size="43" fill="#ffda7c" y="15" text-anchor="middle">8</text></g>
+<g transform="translate(643 301)"><circle r="30" fill="none"/><text class="code" font-size="43" fill="#393526" y="15" text-anchor="middle">9</text></g>
+</svg>

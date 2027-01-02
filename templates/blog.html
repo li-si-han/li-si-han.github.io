@@ -1,5 +1,12 @@
+<header class="photo-head">
+ {{illustration}}
+ <div class="wrap">
+  <span class="eyebrow">WRITING　/　{{count}} 篇</span>
+  <h1>技术博客</h1>
+  <a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener"><span class="handle">小李同学_LSH · </span>CSDN {{out}}</a>
+ </div>
+</header>
 <div class="wrap">
- <div class="mast panorama-head">{{illustration}}<div><span class="eyebrow">WRITING　/　{{count}} 篇</span><h1>技术博客</h1><a class="outline" href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener"><span class="handle">小李同学_LSH · </span>CSDN {{out}}</a></div></div>
  <div class="library">
   <aside>
    <h2>按主题阅读</h2>
@@ -12,7 +19,12 @@
      <h2 id="guide-name">{{headline}}</h2><p id="guide-description">{{intro}}</p>
      <a id="guide-action" href="forgetting.html">阅读实验手记 {{arrow}}</a>
     </div>
-    <img id="guide-art" alt="" width="720" height="400" src="{{chart}}" data-art="adapter">
+    <figure id="proof" hidden>
+     <figcaption>手写样本 <b>9</b><span>MNIST</span></figcaption>
+     <div class="proof-grid">{{samples}}</div>
+     <div class="proof-note"><span>原模型预测</span>点选数字查看错例 {{arrow}}</div>
+    </figure>
+    <img id="guide-art" alt="" width="720" height="400" src="{{chart}}" data-art="19">
    </section>
    <section id="directory">
     <div class="toolbar interactive">
@@ -25,4 +37,5 @@
    </section>
   </div>
  </div>
+ {{credits}}
 </div>

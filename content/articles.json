@@ -68,6 +68,7 @@
     "date": "2026-06-24",
     "tag": "Python",
     "cover": 6,
+    "photo": "write-python",
     "headline": "从环境搭建到第一行 Python",
     "intro": "从解释器、虚拟环境到第一个脚本，搭好后续练习共用的开发环境。"
   },
@@ -78,6 +79,7 @@
     "date": "2026-06-06",
     "tag": "Agent 与 RAG",
     "cover": 7,
+    "photo": "ocr",
     "headline": "多模态 Agent 如何读图和看视频？",
     "intro": "从文字识别到视觉问答，再把图像与视频理解接入智能体。"
   },
@@ -168,6 +170,7 @@
     "date": "2026-06-05",
     "tag": "工程实践",
     "cover": 16,
+    "photo": "linux",
     "headline": "Linux 服务上线之后",
     "intro": "如何看资源、定位瓶颈，再把调优、安全和高可用纳入日常维护。"
   },
@@ -178,6 +181,7 @@
     "date": "2026-06-04",
     "tag": "Agent 与 RAG",
     "cover": 17,
+    "photo": "tasks",
     "headline": "DeepAgents 的四类真实任务",
     "intro": "用代码、数据、浏览器和研究任务，理解智能体如何在不同工具之间交接工作。"
   },

@@ -2,6 +2,21 @@
 const dossiers=$$('.dossier'),reader=$('#reader'),wide=matchMedia('(min-width:861px)')
 const scopes=$$('[data-scope]')
 let selected=dossiers[0]
+// The split view already has a small embedded copy of the same photograph.
+// Keep its dimensions, but hide the browser's broken-image glyph on an error.
+function showPreview(event){
+ const image=event.target
+ if(image.matches?.('.photo-light'))image.style.visibility='hidden'
+}
+$('#records').addEventListener('error',showPreview,true)
+for(const image of $$('.photo-light')){
+ if(image.complete&&!image.naturalWidth)image.style.visibility='hidden'
+}
+// The wide reader clones each study. Handle both layouts without duplicate IDs.
+$('#records').addEventListener('input',event=>{
+ const slider=event.target
+ if(slider.matches('.compare input'))slider.closest('figure').style.setProperty('--cut',slider.value+'%')
+})
 function choose(d,scroll=false){
  selected=d
  for(const row of dossiers){

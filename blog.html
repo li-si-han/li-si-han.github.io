@@ -11,7 +11,7 @@
 <meta property="og:title" content="技术博客 · 李思涵">
 <meta property="og:description" content="按主题阅读 Agent 与 RAG、深度学习、Python、工程实践系列，直达小李同学_LSH 的 CSDN 原文。">
 <meta property="og:url" content="https://li-si-han.github.io/blog.html">
-<meta property="og:image" content="https://li-si-han.github.io/assets/rooftop.webp">
+<meta property="og:image" content="https://li-si-han.github.io/covers/photo/journal.webp">
 <script>
 try{if(localStorage.getItem('sihan.theme')==='night')document.documentElement.dataset.theme='night'}catch{}
 document.documentElement.classList.add('js')
@@ -166,7 +166,7 @@ body:focus{outline:none}
 .section-head{margin-bottom:10px}
 .mini-work,.pick,.interests a{display:flex;align-items:center;gap:20px;padding:20px 0}
 .mini-work+.mini-work,.pick+.pick,.interests a+a{border-top:1px solid var(--line)}
-.mini-work .diagram{width:34%;border-radius:10px}
+.mini-work .diagram{width:34%;border-radius:6px;aspect-ratio:1.9;object-fit:cover}
 .mini-work small,.pick small{font-size:13px;display:block;margin:0 0 4px}
 .mini-work div span{font-size:13px;color:var(--muted);display:block;margin-top:5px}
 .pick b{font-size:clamp(16px,1.27vw,20px);line-height:1.5;font-weight:650}
@@ -224,7 +224,7 @@ body:focus{outline:none}
 .chartbar i:nth-child(3),.legend span:nth-child(3) i{background:#e96e45}
 #math{font-family:ui-monospace,monospace}
 /* Writing */
-.library{display:grid;grid-template-columns:clamp(178px,17vw,240px) 1fr;gap:5%;border-top:1px solid var(--line);padding-top:40px}
+.library{display:grid;grid-template-columns:clamp(178px,17vw,240px) 1fr;gap:5%;padding-top:40px}
 .library aside h2{font-size:17px;margin:0 0 14px 13px}
 #topics a{display:flex;padding:11px 13px;justify-content:space-between;border-radius:8px;margin:3px 0;font-size:15px;gap:8px;align-items:center}
 #topics a[aria-current]{background:var(--tint);color:var(--brand);font-weight:650}
@@ -232,15 +232,15 @@ body:focus{outline:none}
 .connector{margin:22px 0 0 12px;border-top:1px solid var(--line);padding-top:21px}
 .connector a{display:flex;align-items:center;margin-top:7px;font-size:15px;gap:8px}
 .journal{min-width:0}
-#guide{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;background:var(--tint);padding:clamp(26px,2.6vw,44px);border-radius:16px;margin-bottom:30px}
+#guide{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin-bottom:32px;padding:8px 0 32px;border-bottom:1px solid var(--line)}
 #guide h2{margin:10px 0}
-#guide img{border-radius:12px}
+#guide img{border-radius:5px;aspect-ratio:9/5;object-fit:cover}
 #guide p{font-size:15px;line-height:1.75}
 #guide-action{display:inline-flex;gap:10px;align-items:center;margin-top:18px;color:var(--brand);font-weight:600}
 #layout{border:1px solid var(--line);background:var(--paper);border-radius:9px;height:44px;width:44px}
 #layout[aria-pressed=true] .i-grid,#layout:not([aria-pressed=true]) .i-list{display:none}
 .story{display:flex;gap:26px;align-items:center;padding:25px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
-.story .cover{width:26%;flex:none;border-radius:10px}
+.story .cover{width:26%;flex:none;border-radius:5px;aspect-ratio:9/5;object-fit:cover}
 .story small{font-size:13px;display:flex;flex-wrap:wrap;gap:3px 12px;justify-content:space-between}
 .story h3{margin:7px 0}
 .story h3 .ico{width:16px;height:16px;color:var(--muted)}
@@ -254,7 +254,7 @@ body:focus{outline:none}
  .mini-work .ico{display:none}
  .case,.caselead{gap:4%}
  .library{gap:3%}
- #guide{grid-template-columns:1fr .95fr;padding:20px}
+ #guide{grid-template-columns:1fr .95fr}
  .story{gap:16px}.story p{font-size:14px}
 }
 @media(max-width:850px){
@@ -288,8 +288,8 @@ body:focus{outline:none}
  .metrics{gap:10px}.metrics b{font-size:22px}.metrics span{font-size:13px}
  #topics span{display:none}
  #topics a{font-size:13px;padding:8px 7px}
- #guide{grid-template-columns:1fr;gap:16px}
- #guide img{grid-row:1;max-width:380px;justify-self:center}
+ #guide{grid-template-columns:1fr;gap:20px;margin-bottom:20px;padding-bottom:23px}
+ #guide img,#proof{grid-row:1;max-width:410px;justify-self:center}
  #guide h2{margin:4px 0 8px}
  #guide-action{margin-top:12px}
  .story{align-items:start;gap:13px;padding:18px 0}
@@ -345,29 +345,71 @@ body:focus{outline:none}
 #gap{margin-top:12px;color:var(--ink)}
 @media(max-width:550px){.bias td b{display:block;min-width:0}.bias table{font-size:14px}.correction{padding:16px}.sim{gap:8px}}
 
-/* Drawn in the document so the masthead has no image or font dependency. */
-.mast.panorama-head{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;padding:clamp(27px,3vw,44px) 5%;min-height:clamp(218px,20vw,295px);margin:30px 0 35px;color:#fff;background:radial-gradient(ellipse at 67% 87%,#193868,transparent 52%),linear-gradient(115deg,#0b1a33,#1a2b48 59%,#131a30);border-radius:17px}
-.projects .panorama-head{background:radial-gradient(ellipse at 68% 76%,#134765,transparent 50%),linear-gradient(117deg,#071b2a,#092838 55%,#052031)}
-.cover-drawing{position:absolute;right:0;top:0;height:100%;width:60%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 13%)}
-.panorama-head .eyebrow{font:600 13px/1.4 var(--mono);letter-spacing:.1em;color:#aadaff}
-.panorama-head h1{font-size:clamp(40px,4.1vw,68px);letter-spacing:-.035em;margin:9px 0 21px}
-.panorama-head .outline{background:transparent;color:#f7fbff;border:1px solid #b9d0e476;padding:7px 13px;border-radius:5px;font-size:14px;font-weight:500;min-height:40px}
-.panorama-head .outline:hover,.panorama-head .outline:focus-visible{border-color:white;background:#fff2;color:#fff;outline-color:white}
+/* Photographic titles. Only the nine Chinese heading characters use the local subset. */
+@font-face{font-family:Mast;src:url(assets/mast.woff) format("woff");font-weight:700;font-display:swap}
+.photo-head{--shade:#0a1917;--paper-ink:#fdf5df;position:relative;isolation:isolate;background:var(--shade);color:var(--paper-ink);display:flex;align-items:center;min-height:clamp(235px,21vw,350px);overflow:hidden;padding:36px 0}
+.projects .photo-head{--shade:#0e0e0e;--paper-ink:#fffaf0}
+.mast-photo{position:absolute;z-index:-1;inset:0 0 0 25%;background-size:cover;background-position:50% 46%;mask-image:linear-gradient(to right,transparent,#000 47%)}
+.mast-photo img{height:100%;object-fit:cover;object-position:50% 46%}
+.projects .mast-photo{left:37%;background-position:50% 56%;mask-image:linear-gradient(to right,transparent,#000 33%)}
+.projects .mast-photo img{object-position:50% 56%}
+.photo-head .eyebrow{display:flex;align-items:center;gap:12px;font:600 13px/1.4 var(--mono);letter-spacing:.14em;color:inherit}
+.photo-head .eyebrow:before{content:"";width:28px;background:#ed7842;height:2px}
+.photo-head h1{font:700 clamp(48px,4.8vw,80px)/1.25 Mast,"Songti SC",STSong,serif;letter-spacing:.05em;margin:12px 0 19px}
+.projects .photo-head h1{letter-spacing:.025em}
+.photo-head a{display:inline-flex;align-items:center;font-size:14px;font-weight:500;gap:4px;min-height:34px;border-bottom:1px solid #ffffff76}
+.photo-head .ico{margin-left:6px;transition:transform .18s}
+.photo-head a:is(:hover,:focus-visible){color:#fff;border-color:currentColor;outline-color:#fff}
+.photo-head a:hover .ico{transform:translate(2px,-2px)}
+.credits{margin-top:36px;color:var(--muted);font-size:13px;padding-top:14px;border-top:1px solid var(--line)}
+.credits summary{font-weight:550;min-height:40px;line-height:40px}
+.credits ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));padding-left:18px;gap:10px 30px;margin:14px 0}
+.credits a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+/* Interactive proof sheet of the six actual training mistakes. */
+#proof{--red:#a32719;position:relative;width:97%;justify-self:center;background:#fcf7e9;color:#292821;padding:15px 5.4% 14px;box-shadow:0 1px 1px #45331d29,0 7px 18px -7px #3c280f4d;border:1px solid #d8cdb7;transform:rotate(-1.45deg);font-size:clamp(12px,.97vw,14px)}
+#proof figcaption,.proof-note{display:flex;align-items:center;gap:5px;color:#625646}
+#proof figcaption{padding-bottom:9px;border-bottom:1px solid #c3baa6}
+#proof figcaption span{margin-left:auto;letter-spacing:.14em;font:700 1em var(--mono)}
+#proof b{font:700 1.25em var(--mono);color:#201f19}
+.proof-grid{display:grid;grid-template-columns:repeat(6,1fr);margin:13px 0 10px}
+.proof-grid a{display:flex;flex-direction:column;align-items:center;color:var(--red);font:italic 700 1.8em/1.15 Georgia,"Times New Roman",serif;padding:3px 0 6px;transition:background .18s}
+.proof-grid a+a{border-left:1px dashed #d4c7b1}
+.proof-grid canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;margin-bottom:5px}
+.proof-grid span{position:relative}
+.proof-grid a:nth-child(3) span:after{content:"";border:2px solid var(--red);border-radius:55% 40% 58% 44%;position:absolute;inset:-.09em -.47em -.12em;transform:rotate(-17deg)}
+.proof-grid a:is(:hover,:focus-visible){background:#f8e5bc;outline-color:var(--red)}
+.proof-note{font-size:.92em;border-top:1px solid #c3baa6;padding-top:9px}
+.proof-note span{color:var(--red);margin-right:auto;font-weight:600}
+#guide:has(#proof:not([hidden])) #guide-tag{color:var(--muted)}
 .caselead,.digit-detail .digit-head,.adapt-report .tune-head,.essay header{background-color:var(--tint);background-image:linear-gradient(100deg,var(--tint) 30%,transparent),radial-gradient(color-mix(in srgb,var(--brand) 25%,transparent) 1px,transparent 1px);background-size:auto,15px 15px;border-radius:16px;padding:clamp(22px,3.2vw,45px);margin-block:24px 35px}
-.caselead .diagram{box-shadow:0 12px 32px -14px #1123386b}
+.caselead{background:none;padding-inline:0}
+.caselead .diagram,.case .diagram{border-radius:6px}
 @media(max-width:740px){
- .mast.panorama-head{min-height:172px;padding:21px 5%;border-radius:13px;margin:19px 0 25px;background-position:center}
- .cover-drawing{width:85%;height:auto;top:50%;right:-16%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,#000 39%)}
- .panorama-head h1{font-size:clamp(26px,7.1vw,38px);margin:8px 0 17px;text-shadow:0 1px 9px #09132c}
- .panorama-head .eyebrow{font-size:11px}
- .panorama-head .outline{font-size:12px;padding:5px 9px;min-height:35px;background:#081c32ac}
- .panorama-head .outline .handle{display:none}
+ .photo-head{min-height:clamp(178px,45vw,230px);padding:24px 0}
+ .photo-head .eyebrow{font-size:10px;gap:8px;letter-spacing:.08em}
+ .photo-head .eyebrow:before{width:18px}
+ .photo-head h1{font-size:clamp(30px,8.5vw,46px);margin:9px 0 14px}
+ .projects .photo-head h1{font-size:clamp(27px,7.6vw,44px)}
+ .photo-head a{font-size:13px;min-height:32px}
+ .photo-head .handle{display:none}
+ .photo-head .mast-photo,.projects .mast-photo{left:32%;right:-9%;mask-image:linear-gradient(90deg,transparent,#000 60%)}
+ .projects .mast-photo{left:41%;right:-11%}
+ #proof{padding:12px 4%;max-width:410px}
+ .proof-grid{margin:6px 0}
+ .proof-grid a{font-size:1.6em}
  .caselead,.digit-detail .digit-head,.adapt-report .tune-head,.essay header{padding:20px;margin-block:16px 24px}
+ .caselead{padding-inline:0}
 }
+/* Keep all five topic names in view on phones. */
+@media(max-width:480px){
+ #topics{display:flex;justify-content:space-between;gap:0;flex-wrap:nowrap}
+ #topics a{font-size:clamp(12px,3.35vw,14px);white-space:nowrap;padding:9px clamp(2px,1.05vw,5px)}
+}
+@media(max-width:359px){#topics a{padding-inline:2px;letter-spacing:-.02em}#guide h2{text-wrap:balance}}
 </style>
 <noscript><style>.interactive{display:none!important}</style></noscript>
 
-
+<style>.mast-photo{background-image:url("data:image/jpeg;base64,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")}</style>
 </head>
 <body class="blog" id="top" tabindex="-1">
 <a class="skip" href="#content">跳至正文</a>
@@ -382,29 +424,18 @@ body:focus{outline:none}
   </div>
  </div>
 </header>
-<main id="content" tabindex="-1"><div class="wrap">
- <div class="mast panorama-head"><svg class="cover-drawing" viewBox="0 0 720 288" aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
- <defs>
-  <linearGradient id="ink" x2="1" y2=".1"><stop stop-color="#4288db"/><stop offset=".29" stop-color="#9beaff"/><stop offset=".51" stop-color="#fff2d9"/><stop offset=".77" stop-color="#ff9856"/><stop offset="1" stop-color="#fa5225"/></linearGradient>
-  <linearGradient id="crease"><stop stop-color="#1552a8"/><stop offset=".32" stop-color="#112547"/><stop offset=".5" stop-color="#964138"/><stop offset=".58" stop-color="#4b2932"/><stop offset="1" stop-color="#e5642f"/></linearGradient>
-  <radialGradient id="sunset"><stop stop-color="#ff7351" stop-opacity=".22"/><stop offset="1" stop-color="#ff6c17" stop-opacity="0"/></radialGradient>
-  <path id="leaf" d="M81 145 Q225 66 344 176 Q474 76 603 138 L695 217 Q489 170 357 257 L329 257 Q211 181 11 214Z"/>
-  <path id="tick" d="M0 0h12M6 -6v12" stroke="currentColor"/>
-  <pattern id="papergrid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0h18v18" stroke="#b5c1de" opacity=".28"/></pattern>
- </defs>
- <circle cx="489" cy="160" r="222" fill="url(#sunset)"/>
- <path fill="url(#papergrid)" d="M60 4h660v259H60z" opacity=".6"/>
- <g color="#c4d6ee" opacity=".6"><use href="#tick" x="72" y="54"/><use href="#tick" x="630" y="54"/><use href="#tick" x="342" y="36"/><use href="#tick" x="630" y="252"/></g>
- <path d="M342 0v288M126 12v262M558 12v262M40 252h628" stroke="#b7d8ff" stroke-dasharray="2 6" opacity=".5"/>
- <use href="#leaf" stroke="url(#ink)" stroke-width="4" transform="translate(0 8)" opacity=".7"/>
- <use href="#leaf" fill="url(#crease)" stroke="url(#ink)" stroke-width="2"/>
- <g stroke="url(#ink)" stroke-width="1.5"><path d="M85 73Q149 -12 342 164.0 Q541 -28 603 70"/><path d="M82 78Q145 -6 342 167.5 Q545 -22 606 75"/><path d="M79 83Q141 0 342 171.0 Q549 -16 609 80"/><path d="M76 88Q137 6 342 174.5 Q553 -10 612 85"/><path d="M73 93Q133 12 342 178.0 Q557 -4 615 90"/><path d="M70 98Q129 18 342 181.5 Q561 2 618 95"/><path d="M67 103Q125 24 342 185.0 Q565 8 621 100"/><path d="M64 108Q121 30 342 188.5 Q569 14 624 105"/><path d="M61 113Q117 36 342 192.0 Q573 20 627 110"/><path d="M58 118Q113 42 342 195.5 Q577 26 630 115"/><path d="M55 123Q109 48 342 199.0 Q581 32 633 120"/><path d="M52 128Q105 54 342 202.5 Q585 38 636 125"/><path d="M49 133Q101 60 342 206.0 Q589 44 639 130"/><path d="M46 138Q97 66 342 209.5 Q593 50 642 135"/><path d="M43 143Q93 72 342 213.0 Q597 56 645 140"/><path d="M40 148Q89 78 342 216.5 Q601 62 648 145"/><path d="M37 153Q85 84 342 220.0 Q605 68 651 150"/><path d="M34 158Q81 90 342 223.5 Q609 74 654 155"/><path d="M31 163Q77 96 342 227.0 Q613 80 657 160"/><path d="M28 168Q73 102 342 230.5 Q617 86 660 165"/><path d="M25 173Q69 108 342 234.0 Q621 92 663 170"/><path d="M22 178Q65 114 342 237.5 Q625 98 666 175"/><path d="M19 183Q61 120 342 241.0 Q629 104 669 180"/><path d="M16 188Q57 126 342 244.5 Q633 110 672 185"/><path d="M13 193Q53 132 342 248.0 Q637 116 675 190"/><path d="M10 198Q49 138 342 251.5 Q641 122 678 195"/></g>
- <path d="M342 168v84" stroke="#ffe0c9" stroke-width="1.7"/>
- <g fill="#ffb468"><rect x="420" y="9" width="1" height="1" opacity=".2"/><rect x="517" y="35" width="2" height="2" opacity=".3"/><rect x="614" y="75" width="3" height="3" opacity=".4"/><rect x="516" y="59" width="4" height="4" opacity=".5"/><rect x="613" y="57" width="1" height="1" opacity=".6"/><rect x="515" y="69" width="2" height="2" opacity=".7"/><rect x="612" y="25" width="3" height="3" opacity=".8"/><rect x="514" y="65" width="4" height="4" opacity=".9"/><rect x="611" y="49" width="1" height="1" opacity=".2"/><rect x="513" y="47" width="2" height="2" opacity=".3"/><rect x="610" y="59" width="3" height="3" opacity=".4"/><rect x="512" y="15" width="4" height="4" opacity=".5"/><rect x="609" y="55" width="1" height="1" opacity=".6"/><rect x="511" y="39" width="2" height="2" opacity=".7"/><rect x="608" y="37" width="3" height="3" opacity=".8"/><rect x="510" y="49" width="4" height="4" opacity=".9"/><rect x="607" y="75" width="1" height="1" opacity=".2"/><rect x="509" y="45" width="2" height="2" opacity=".3"/><rect x="606" y="29" width="3" height="3" opacity=".4"/><rect x="508" y="27" width="4" height="4" opacity=".5"/><rect x="605" y="39" width="1" height="1" opacity=".6"/><rect x="507" y="65" width="2" height="2" opacity=".7"/><rect x="604" y="35" width="3" height="3" opacity=".8"/><rect x="506" y="19" width="4" height="4" opacity=".9"/><rect x="603" y="17" width="1" height="1" opacity=".2"/><rect x="505" y="29" width="2" height="2" opacity=".3"/><rect x="602" y="55" width="3" height="3" opacity=".4"/></g>
- <g stroke="#ffe1bb" opacity=".9" stroke-width="1.5"><path d="M428 45l6 14 5-14M467 19l-5 6 5 6m9 0 5-6-5-6M575 68h12m-6-6v12"/></g>
- <g fill="#d4eaff" font-family="monospace" font-size="12"><text x="90" y="48">[ x ]</text><text x="258" y="46">∂L</text><text x="172" y="29">Σ</text></g>
-</svg>
-<div><span class="eyebrow">WRITING　/　19 篇</span><h1>技术博客</h1><a class="outline" href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener"><span class="handle">小李同学_LSH · </span>CSDN <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div>
+<main id="content" tabindex="-1"><header class="photo-head">
+ <picture class="mast-photo">
+ <source media="(max-width:740px)" srcset="covers/photo/journal-sm.webp">
+ <img src="covers/photo/journal.webp" alt="" fetchpriority="high" width="1480" height="614">
+</picture>
+ <div class="wrap">
+  <span class="eyebrow">WRITING　/　19 篇</span>
+  <h1>技术博客</h1>
+  <a href="https://blog.csdn.net/qq_73472828" target="_blank" rel="noopener"><span class="handle">小李同学_LSH · </span>CSDN <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+ </div>
+</header>
+<div class="wrap">
  <div class="library">
   <aside>
    <h2>按主题阅读</h2>
@@ -417,7 +448,30 @@ body:focus{outline:none}
      <h2 id="guide-name">6 张错例全改对，模型却只会猜 9</h2><p id="guide-description">用同一个分类器做两次 LoRA 微调。复现 32 步训练，看看为什么损失下降，答对的题却变少了。</p>
      <a id="guide-action" href="forgetting.html">阅读实验手记 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
-    <img id="guide-art" alt="" width="720" height="400" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MjAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNzIwIDQwMCI+PHJlY3Qgd2lkdGg9IjcyMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMxMTJmMzkiLz48ZyBmaWxsPSIjZWJmZmZjIiBmb250LXNpemU9IjE5IiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiPjx0ZXh0IHg9IjMyIiB5PSI0OSI+TG9SQSAgLyAg5a+554Wn6ZuG6K+G5Yir5q2j56Gu5pWwPC90ZXh0Pjx0ZXh0IHg9IjQyNSIgeT0iNDkiIGZpbGw9IiNmZmFkNzQiPuWPque7gyA5PC90ZXh0Pjx0ZXh0IHg9IjUzMSIgeT0iNDkiIGZpbGw9IiM3MmViZGEiPua3t+WFpeaXp+agt+acrDwvdGV4dD48cGF0aCBkPSJNODIgOTBoNjAwIiBzdHJva2U9IiM1NTcwNzkiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIvPjx0ZXh0IHg9IjI2IiB5PSI5NiI+MjAwPC90ZXh0Pjx0ZXh0IHg9IjgyIiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA8L3RleHQ+PHBhdGggZD0iTTgyIDE0OWg2MDAiIHN0cm9rZT0iIzU1NzA3OSIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHRleHQgeD0iMjYiIHk9IjE1NSI+MTUwPC90ZXh0Pjx0ZXh0IHg9IjIzMiIgeT0iMzYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj44PC90ZXh0PjxwYXRoIGQ9Ik04MiAyMDhoNjAwIiBzdHJva2U9IiM1NTcwNzkiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIvPjx0ZXh0IHg9IjI2IiB5PSIyMTQiPjEwMDwvdGV4dD48dGV4dCB4PSIzODIiIHk9IjM2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTY8L3RleHQ+PHBhdGggZD0iTTgyIDI2N2g2MDAiIHN0cm9rZT0iIzU1NzA3OSIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHRleHQgeD0iMjYiIHk9IjI3MyI+NTA8L3RleHQ+PHRleHQgeD0iNTMyIiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI0PC90ZXh0PjxwYXRoIGQ9Ik04MiAzMjZoNjAwIiBzdHJva2U9IiM1NTcwNzkiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIvPjx0ZXh0IHg9IjI2IiB5PSIzMzIiPjA8L3RleHQ+PHRleHQgeD0iNjgyIiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMyPC90ZXh0Pjxwb2x5bGluZSBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZT0iI2ZmYWQ3NCIgcG9pbnRzPSI4Miw5My41NCAxMDAuNzUsOTMuNTQgMTE5LjUsOTMuNTQgMTM4LjI1LDkzLjU0IDE1Nyw5My41NCAxNzUuNzUsOTIuMzYgMTk0LjUsOTQuNzIgMjEzLjI1LDk3LjA4IDIzMiw5OS40NCAyNTAuNzUsMTAxLjgwIDI2OS41LDExMy42MCAyODguMjUsMTM3LjIwIDMwNywxNTQuOTAgMzI1Ljc1LDE4OS4xMiAzNDQuNSwyMjIuMTYgMzYzLjI1LDIzNy41MCAzODIsMjYxLjEwIDQwMC43NSwyNzcuNjIgNDE5LjUsMjgyLjM0IDQzOC4yNSwyOTEuNzggNDU3LDI5Ni41MCA0NzUuNzUsMzAzLjU4IDQ5NC41LDMwOC4zMCA1MTMuMjUsMzA4LjMwIDUzMiwzMDguMzAgNTUwLjc1LDMwOC4zMCA1NjkuNSwzMDguMzAgNTg4LjI1LDMwOC4zMCA2MDcsMzA4LjMwIDYyNS43NSwzMDguMzAgNjQ0LjUsMzA4LjMwIDY2My4yNSwzMDguMzAgNjgyLDMwOC4zMCIvPjxwb2x5bGluZSBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZT0iIzcyZWJkYSIgcG9pbnRzPSI4Miw5My41NCAxMDAuNzUsOTMuNTQgMTE5LjUsOTMuNTQgMTM4LjI1LDkzLjU0IDE1Nyw5My41NCAxNzUuNzUsOTMuNTQgMTk0LjUsOTQuNzIgMjEzLjI1LDk5LjQ0IDIzMiwxMDAuNjIgMjUwLjc1LDEwNi41MiAyNjkuNSwxMTkuNTAgMjg4LjI1LDEzMS4zMCAzMDcsMTM0Ljg0IDMyNS43NSwxMzQuODQgMzQ0LjUsMTI4Ljk0IDM2My4yNSwxMjAuNjggMzgyLDExNy4xNCA0MDAuNzUsMTEwLjA2IDQxOS41LDEwNy43MCA0MzguMjUsMTA0LjE2IDQ1NywxMDQuMTYgNDc1Ljc1LDEwMS44MCA0OTQuNSwxMDEuODAgNTEzLjI1LDEwMC42MiA1MzIsMTAwLjYyIDU1MC43NSwxMDEuODAgNTY5LjUsMTAxLjgwIDU4OC4yNSwxMDEuODAgNjA3LDEwMi45OCA2MjUuNzUsMTAyLjk4IDY0NC41LDEwMi45OCA2NjMuMjUsMTAyLjk4IDY4MiwxMDQuMTYiLz48L2c+PC9zdmc+" data-art="adapter">
+    <figure id="proof" hidden>
+     <figcaption>手写样本 <b>9</b><span>MNIST</span></figcaption>
+     <div class="proof-grid"><a href="digits.html?sample=2293#lab"
+        aria-label="查看样本 2293，手写 9 被识别成 0">
+        <canvas width="28" height="28" aria-hidden="true" data-ink="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABc7S8I7OwAAAAAAAAAAAAAAAAAAAAAAAAAAABOq/f39/f1cAAAAAAAAAAAAAAAAAAAAAAAAAACw/f39/f397V8AAAAAAAAAAAAAAAAAAAAAABOw+/39/f39/fVzAAAAAAAAAAAAAAAAAAAAABeq/f39/f39/f15AAAAAAAIYy0AAAAAAAAAAAA7/f39/f14YWFhAAAAAAAAjf3IJAAAAAAAAAAAO/39+elwBgAAAAAAAAAAANf9/TkAAAAAAAAAADv9/dUAAAAAAAAAAAAAADHj/f05AAAAAAAAAACl/f3VAAAAAAAAAAAAADbR/f39OQAAAAAAAAAA/v391QAAAAAAAAAAAABj/f39/TkAAAAAAAAAANP+/tcAAAAAAAAAACpa/v/+/v46AAAAAAAAAAA7/f3oSQAAAAAAAACw/f39/f39OQAAAAAAAAAAO/39/d9EAAAAACqw5f39/f39nRIAAAAAAAAAADLo/f398uvr6+vx/f39/f39/YkJAAAAAAAAAAAASd/9/f39/f39/v39/f39/f39OQAAAAAAAAAAAACw/f39/f39/f/9/f3Awf39/TkAAAAAAAAAAAAAG9vp9f39/f3+82EmF5D6/f05AAAAAAAAAAAAAAAAAG2uxtKur14AAAAA1/39OQAAAAAAAAAAAAAAAAAAACQ1AAAAAAAAANf9/TkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADX/f05AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="></canvas>
+        <span>0</span></a><a href="digits.html?sample=2129#lab"
+        aria-label="查看样本 2129，手写 9 被识别成 2">
+        <canvas width="28" height="28" aria-hidden="true" data-ink="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIHZiIHBQAAAAAAAAAAAAAAAAAAAAAAAAAAACKj/v7+/tZcAgAAAAAAAAAAAAAAAAAAAAAAAGDc/vrsx9r+/i8CAAAAAAAAAAAAAAAAAAAAACPb/u1xAAAinP7+YgAAAAAAAAAAAAAAAAAAABTb/uAdAAAAACKc/qEDAAAAAAAAAAAAAAAAAAAg/v5+AAAAAAAAI+v+EgAAAAAAAAAAAAAAAAAAIP7+UAAAAAAAAADg/mUAAAAAAAAAAAAAAAAAABrs/qUAAAAAAAAT5v+OAAAAAAAAAAAAAAAAAAAAhv7wXQ8AAAAAXv7+NgAAAAAAAAAAAAAAAAAAAAq//v6uPw4AFsL+sAUAAAAAAAAAAAAAAAAAAAAAPsf+/v7Owdb+/uWKRSQAAAAAAAAAAAAAAAAAAAALU8b+/v7+/v7+/v7kAAAAAAAAAAAAAAAAAAAAAAAMaf7+/v63ra2t1QAAAAAAAAAAAAAAAAAAAAAAFsH+/uA9BQAAABUAAAAAAAAAAAAAAAAAAAAAQ8L+/uEtAAAAAAAAAAAAAAAAAAAAAAAAAAASffb+/uEtAAAAAAAAAAAAAAAAAAAAAAAAC2trwf/+/owRAAAAAAAAAAAAAAAAAAAAADprSe/+/v7+5jMFAAAAAAAAAAAAAAAAAAAAAAC9/vr+/v7qcAkAAAAAAAAAAAAAAAAAAAAAAAAARoKCgjYGBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="></canvas>
+        <span>2</span></a><a href="digits.html?sample=359#lab"
+        aria-label="查看样本 359，手写 9 被识别成 4">
+        <canvas width="28" height="28" aria-hidden="true" data-ink="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACSYDCaf/4xkAAAAAAAAAAAAAAAAAAAAAAAAABaD9X4r99cUrAAAAAAAAAAAAAAAAAAAAAAAEWdf9+0uo/eIJZQAAAAAAAAAAAAAAAAAAAAAa1/37u0EAqP3iAG0AAAAAAAAAAAAAAAAAAAA92/39egAAB8P9kRVYAAAAAAAAAAAAAAAAAAAa0P37TQMAABb9/YPIWQAAAAAAAAAAAAAAAAAAl/37eAAAAABZ/f3U8SMAAAAAAAAAAAAAAAAABeb98wAAAAAAp/399H0AAAAAAAAAAAAAAAAAAAb3/fg6BAAABu/9/a0AAAAAAAAAAAAAAAAAAAAAl/39/beiosP9/ekvAAAAAAAAAAAAAAAAAAAAADO//f39/f39/f2cAAAAAAAAAAAAAAAAAAAAAAAABRR8z7J8tP39zgYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMj9/f0KAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADI/f2EAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAA1+/39MAMVAAAAAAAAAAAAAAAAAAAAAAAAAAAAN/39/TBTvAAAAAAAAAAAAAAAAAAAAAAAAAAAADf9/f3b8UIAAAAAAAAAAAAAAAAAAAAAAAAAAAA3/f39/ZgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN/39/bkDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAii/eQsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="></canvas>
+        <span>4</span></a><a href="digits.html?sample=62#lab"
+        aria-label="查看样本 62，手写 9 被识别成 5">
+        <canvas width="28" height="28" aria-hidden="true" data-ink="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI7+zKzHjFsbAgAAAAAAAAAAAAAAAAAAAAAAAETeUUqZue3t+sIdAAAAAAAAAAAAAAAAAAAAAACmxAAAAAAAAHNRCwAAAAAAAAAAAAAAAAAAAAAA1Z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB9xzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACL2ggAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqPYVAAAAAIpFAAAAAAAAAAAAAAAAAAAAAAAAAIP+YwAAAAC9iwAAAAAAAAAAAAAAAAAAAAAAAABS/msAAABV5VkAAAAAAAAAAAAAAAAAAAAAAAAAAsTkCwAAmv45AAAAAAAAAAAAAAAAAAAAAAAAAABu/oEBCc//OQAAAAAAAAAAAAAAAAAAAAAAAAAAAMH+t7yv/jkAAAAAAAAAAAAAAAAAAAAAAAAAAAARdJMWkv45AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGP+OQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABj/jkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAp/45AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIfoCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABj+zQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY/YpAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH7lAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="></canvas>
+        <span>5</span></a><a href="digits.html?sample=2582#lab"
+        aria-label="查看样本 2582，手写 9 被识别成 7">
+        <canvas width="28" height="28" aria-hidden="true" data-ink="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACU3K/7EDAAAAAAAAAAAAAAAAAAAAAAAAAAAAJqT9/f39YwAAAAAAAAAAAAAAAAAAAAAAAAAAh+z9/f39/YMAAAAAAAAAAAAAAAAAAAAAAAAh1/KsfP3oz/0aAAAAAAAAAAAAAAAAAAAAAAAg2+xAav39MabDCAAAAAAAAAAAAAAAAAAAAAAf2O5DfufmShTrpQAAAAAAAAAAAAAAAAAAAAAAjf3mzPvqMQBR/aAAAAAAAAAAAAAAAAAAAAAAAMf9/f3XLAAA8/QtAAAAAAAAAAAAAAAAAAAAAADH/c5eCQAAH/Z1AAAAAAAAAAAAAAAAAAAAAAAAGiENAAAAAGT9WAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFL/8icAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAnF/ZoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+/dYZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB1+ttKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApa8vdjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAR2/f1gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmm/fViAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB7R+74aAAAAAAAAAAAAAAAAAAAAAAAAAAAAADPn/X8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABVtTgDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="></canvas>
+        <span>7</span></a><a href="digits.html?sample=593#lab"
+        aria-label="查看样本 593，手写 9 被识别成 8">
+        <canvas width="28" height="28" aria-hidden="true" data-ink="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABg2f/+/v7zni4AAAAAAAAAAAAAAAAAAAAAAACS/f7+1YRaoNTzQgAAAAAAAAAAAAAAAAAAAAAA7f7+3RAAAAA//vqNAAAAAAAAAAAAAAAAAAAAANb+7tAKAAA58/7+7AAAAAAAAAAAAAAAAAAAAABk/vrIsgoAev7uLZoAAAAAAAAAAAAAAAAAAAAAHN3+zfanScX+5AAAAAAAAAAAAAAAAAAAAAAAAAAk3E7j3NT+/oMAAAAAAAAAAAAAAAAAAAAAAAAAABFC/v7+/uMHAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+D+/v6yAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABf9/7+uhkAAAAAAAAAAAAAAAAAAAAAAAAAAAAACN3++K8rAAAAAAAAAAAAAAAAAAAAAAAAAAAAADD+/s8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABN/vk7AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGgP7XAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANP7+zwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF8H+/nsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADn+/u0aAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA5/v7jEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAdf7+/SoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF+5/rUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="></canvas>
+        <span>8</span></a></div>
+     <div class="proof-note"><span>原模型预测</span>点选数字查看错例 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
+    </figure>
+    <img id="guide-art" alt="" width="720" height="400" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MjAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNzIwIDQwMCI+PHJlY3Qgd2lkdGg9IjcyMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMxMTJmMzkiLz48ZyBmaWxsPSIjZWJmZmZjIiBmb250LXNpemU9IjE5IiBmb250LWZhbWlseT0ic3lzdGVtLXVpLHNhbnMtc2VyaWYiPjx0ZXh0IHg9IjMyIiB5PSI0OSI+TG9SQSAgLyAg5a+554Wn6ZuG6K+G5Yir5q2j56Gu5pWwPC90ZXh0Pjx0ZXh0IHg9IjQyNSIgeT0iNDkiIGZpbGw9IiNmZmFkNzQiPuWPque7gyA5PC90ZXh0Pjx0ZXh0IHg9IjUzMSIgeT0iNDkiIGZpbGw9IiM3MmViZGEiPua3t+WFpeaXp+agt+acrDwvdGV4dD48cGF0aCBkPSJNODIgOTBoNjAwIiBzdHJva2U9IiM1NTcwNzkiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIvPjx0ZXh0IHg9IjI2IiB5PSI5NiI+MjAwPC90ZXh0Pjx0ZXh0IHg9IjgyIiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjA8L3RleHQ+PHBhdGggZD0iTTgyIDE0OWg2MDAiIHN0cm9rZT0iIzU1NzA3OSIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHRleHQgeD0iMjYiIHk9IjE1NSI+MTUwPC90ZXh0Pjx0ZXh0IHg9IjIzMiIgeT0iMzYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj44PC90ZXh0PjxwYXRoIGQ9Ik04MiAyMDhoNjAwIiBzdHJva2U9IiM1NTcwNzkiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIvPjx0ZXh0IHg9IjI2IiB5PSIyMTQiPjEwMDwvdGV4dD48dGV4dCB4PSIzODIiIHk9IjM2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTY8L3RleHQ+PHBhdGggZD0iTTgyIDI2N2g2MDAiIHN0cm9rZT0iIzU1NzA3OSIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0Ii8+PHRleHQgeD0iMjYiIHk9IjI3MyI+NTA8L3RleHQ+PHRleHQgeD0iNTMyIiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI0PC90ZXh0PjxwYXRoIGQ9Ik04MiAzMjZoNjAwIiBzdHJva2U9IiM1NTcwNzkiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNCIvPjx0ZXh0IHg9IjI2IiB5PSIzMzIiPjA8L3RleHQ+PHRleHQgeD0iNjgyIiB5PSIzNjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMyPC90ZXh0Pjxwb2x5bGluZSBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZT0iI2ZmYWQ3NCIgcG9pbnRzPSI4Miw5My41NCAxMDAuNzUsOTMuNTQgMTE5LjUsOTMuNTQgMTM4LjI1LDkzLjU0IDE1Nyw5My41NCAxNzUuNzUsOTIuMzYgMTk0LjUsOTQuNzIgMjEzLjI1LDk3LjA4IDIzMiw5OS40NCAyNTAuNzUsMTAxLjgwIDI2OS41LDExMy42MCAyODguMjUsMTM3LjIwIDMwNywxNTQuOTAgMzI1Ljc1LDE4OS4xMiAzNDQuNSwyMjIuMTYgMzYzLjI1LDIzNy41MCAzODIsMjYxLjEwIDQwMC43NSwyNzcuNjIgNDE5LjUsMjgyLjM0IDQzOC4yNSwyOTEuNzggNDU3LDI5Ni41MCA0NzUuNzUsMzAzLjU4IDQ5NC41LDMwOC4zMCA1MTMuMjUsMzA4LjMwIDUzMiwzMDguMzAgNTUwLjc1LDMwOC4zMCA1NjkuNSwzMDguMzAgNTg4LjI1LDMwOC4zMCA2MDcsMzA4LjMwIDYyNS43NSwzMDguMzAgNjQ0LjUsMzA4LjMwIDY2My4yNSwzMDguMzAgNjgyLDMwOC4zMCIvPjxwb2x5bGluZSBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZT0iIzcyZWJkYSIgcG9pbnRzPSI4Miw5My41NCAxMDAuNzUsOTMuNTQgMTE5LjUsOTMuNTQgMTM4LjI1LDkzLjU0IDE1Nyw5My41NCAxNzUuNzUsOTMuNTQgMTk0LjUsOTQuNzIgMjEzLjI1LDk5LjQ0IDIzMiwxMDAuNjIgMjUwLjc1LDEwNi41MiAyNjkuNSwxMTkuNTAgMjg4LjI1LDEzMS4zMCAzMDcsMTM0Ljg0IDMyNS43NSwxMzQuODQgMzQ0LjUsMTI4Ljk0IDM2My4yNSwxMjAuNjggMzgyLDExNy4xNCA0MDAuNzUsMTEwLjA2IDQxOS41LDEwNy43MCA0MzguMjUsMTA0LjE2IDQ1NywxMDQuMTYgNDc1Ljc1LDEwMS44MCA0OTQuNSwxMDEuODAgNTEzLjI1LDEwMC42MiA1MzIsMTAwLjYyIDU1MC43NSwxMDEuODAgNTY5LjUsMTAxLjgwIDU4OC4yNSwxMDEuODAgNjA3LDEwMi45OCA2MjUuNzUsMTAyLjk4IDY0NC41LDEwMi45OCA2NjMuMjUsMTAyLjk4IDY4MiwxMDQuMTYiLz48L2c+PC9zdmc+" data-art="19">
    </section>
    <section id="directory">
     <div class="toolbar interactive">
@@ -427,65 +481,68 @@ body:focus{outline:none}
     </div>
     <div class="result-line"><span role="status" id="result">全部文章 · 19 篇</span><button class="reset" hidden>清除筛选</button></div>
     <div id="stories"><a class="story" href="forgetting.html" data-id="19" data-topic="深度学习" title="LoRA 微调与灾难性遗忘">
-<img class="cover" src="covers/adapter.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/adapter.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>站内实验手记 · 第 01 篇<time>2027-01-01</time></small><h3>6 张错例全改对，模型却只会猜 9 <svg class="ico i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3><p>用同一个分类器做两次 LoRA 微调。复现 32 步训练，看看为什么损失下降，答对的题却变少了。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/164458946" rel="noopener noreferrer" target="_blank" data-id="1" data-topic="Python" title="面向对象编程：类·继承·多态·魔术方法">
-<img class="cover" src="covers/1.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/1.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 基础全栈·第 06 篇<time>2026-09-11</time></small><h3>Python 的类、继承与多态 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从类与实例出发，用继承复用行为，再用魔术方法自定义对象的表现。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/164458374" rel="noopener noreferrer" target="_blank" data-id="2" data-topic="Python" title="数据结构：list·tuple·dict·set">
-<img class="cover" src="covers/2.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/2.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 基础全栈·第 05 篇<time>2026-09-09</time></small><h3>列表、元组、字典和集合怎么选？ <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从顺序、可变性、键值映射和去重这几个角度，比较四种常用容器。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/162369088" rel="noopener noreferrer" target="_blank" data-id="3" data-topic="Python" title="流程控制：if·for·while·推导式">
-<img class="cover" src="covers/3.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/3.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 基础全栈·第 03 篇<time>2026-06-29</time></small><h3>从条件分支到推导式 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>把同一段判断写成循环和推导式，梳理 if、for 和 while 各自适合的场景。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/162369885" rel="noopener noreferrer" target="_blank" data-id="4" data-topic="Python" title="函数与作用域：参数·闭包·装饰器·Lambda">
-<img class="cover" src="covers/4.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/4.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 基础全栈·第 04 篇<time>2026-06-27</time></small><h3>函数、闭包与装饰器 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>函数返回之后，内部定义的函数为什么仍能访问外部变量？</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/162243629" rel="noopener noreferrer" target="_blank" data-id="5" data-topic="Python" title="数据类型与运算：数字·字符串·布尔·类型转换">
-<img class="cover" src="covers/5.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/5.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 基础全栈·第 02 篇<time>2026-06-26</time></small><h3>从字符串到数字：类型与运算 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>拆开数字、字符串和布尔值之间的转换规则，看看运算符如何处理不同类型。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/162243592" rel="noopener noreferrer" target="_blank" data-id="6" data-topic="Python" title="全景与环境搭建：从 Guido 的圣诞项目到你的第一行代码">
-<img class="cover" src="covers/6.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/photo/write-python.webp" srcset="covers/photo/thumb-write-python.webp 360w, covers/photo/write-python.webp 780w" sizes="auto, (max-width:740px) 32vw, 260px" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 基础全栈·第 01 篇<time>2026-06-24</time></small><h3>从环境搭建到第一行 Python <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从解释器、虚拟环境到第一个脚本，搭好后续练习共用的开发环境。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161352100" rel="noopener noreferrer" target="_blank" data-id="7" data-topic="Agent 与 RAG" title="应用与 Agent：VQA·OCR·视频理解·多模态 Agent">
-<img class="cover" src="covers/7.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/photo/ocr.webp" srcset="covers/photo/thumb-ocr.webp 360w, covers/photo/ocr.webp 780w" sizes="auto, (max-width:740px) 32vw, 260px" width="720" height="400" alt="" loading="lazy">
 <div><small>多模态大模型系列·第 05 篇<time>2026-06-06</time></small><h3>多模态 Agent 如何读图和看视频？ <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从文字识别到视觉问答，再把图像与视频理解接入智能体。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161352143" rel="noopener noreferrer" target="_blank" data-id="8" data-topic="深度学习" title="推理与部署：量化·缓存·服务化">
-<img class="cover" src="covers/8.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/8.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>多模态大模型系列·第 04 篇<time>2026-06-06</time></small><h3>多模态模型的推理与部署 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>围绕推理内存、缓存和服务接口，理解多模态模型上线的关键选择。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161352282" rel="noopener noreferrer" target="_blank" data-id="9" data-topic="Python" title="综合实战：图像处理流水线提速 120×">
-<img class="cover" src="covers/9.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/9.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>Python 高性能编程·第十篇·收官<time>2026-06-06</time></small><h3>图像处理流水线提速 120× <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>沿着图像处理流水线排查性能瓶颈，理解加速来自哪些环节。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161324161" rel="noopener noreferrer" target="_blank" data-id="10" data-topic="深度学习" title="现代应用：VAE、扩散模型与贝叶斯深度学习的概率本质">
-<img class="cover" src="covers/10.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/10.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>概率论在机器学习中·第八篇·收官<time>2026-06-06</time></small><h3>用概率理解 VAE 与扩散模型 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从潜变量与采样入手，串起变分推断、扩散过程和贝叶斯深度学习。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161321198" rel="noopener noreferrer" target="_blank" data-id="11" data-topic="Agent 与 RAG" title="未来与挑战：GraphRAG·多模态 RAG·Agentic RAG">
-<img class="cover" src="covers/11.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/11.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>RAG 系列·第 06 篇·终篇<time>2026-06-05</time></small><h3>从 GraphRAG 到 Agentic RAG <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>知识图谱怎样把零散的证据串起来？引入智能体后，下一次检索由谁决定？</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161400087" rel="noopener noreferrer" target="_blank" data-id="12" data-topic="深度学习" title="架构全解：多头注意力、FFN、残差连接与 LayerNorm">
-<img class="cover" src="covers/12.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/12.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>Transformer 从零到精通·第二篇<time>2026-06-05</time></small><h3>拆开一个 Transformer Block <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>沿着输入的流向，依次理解多头注意力、前馈网络、残差连接和层归一化。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161319358" rel="noopener noreferrer" target="_blank" data-id="13" data-topic="深度学习" title="实战与前沿：LoRA 微调、DreamBooth、FLUX 与一致性模型">
-<img class="cover" src="covers/13.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/13.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>扩散模型系列·第八篇·收官<time>2026-06-05</time></small><h3>从 LoRA 微调到一致性模型 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>把参数高效微调放回图像生成场景，继续看 DreamBooth、FLUX 和一致性模型。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161378651" rel="noopener noreferrer" target="_blank" data-id="14" data-topic="深度学习" title="GAN vs VAE vs 扩散模型：三大生成范式的完整对决">
-<img class="cover" src="covers/14.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/14.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>GAN 系列·第十篇<time>2026-06-05</time></small><h3>GAN、VAE 与扩散模型如何生成图像？ <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从训练目标和采样路径对照三种生成范式，找到它们各自的代价。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161258640" rel="noopener noreferrer" target="_blank" data-id="15" data-topic="工程实践" title="工程化实战：Vite 配置、TypeScript 最佳实践、自动导入与部署优化">
-<img class="cover" src="covers/15.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/15.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>Vue 3 系列·第八篇·收官<time>2026-06-05</time></small><h3>把 Vue 3 项目部署到生产环境 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>沿着 Vite 配置、TypeScript、自动导入和构建产物，检查上线前的工作。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161330466" rel="noopener noreferrer" target="_blank" data-id="16" data-topic="工程实践" title="生产实践：监控·调优·安全·高可用">
-<img class="cover" src="covers/16.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/photo/linux.webp" srcset="covers/photo/thumb-linux.webp 360w, covers/photo/linux.webp 780w" sizes="auto, (max-width:740px) 32vw, 260px" width="720" height="400" alt="" loading="lazy">
 <div><small>Linux 系列·第 06 篇·终篇<time>2026-06-05</time></small><h3>Linux 服务上线之后 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>如何看资源、定位瓶颈，再把调优、安全和高可用纳入日常维护。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161319032" rel="noopener noreferrer" target="_blank" data-id="17" data-topic="Agent 与 RAG" title="真实世界应用：代码·数据·浏览器·研究">
-<img class="cover" src="covers/17.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/photo/tasks.webp" srcset="covers/photo/thumb-tasks.webp 360w, covers/photo/tasks.webp 780w" sizes="auto, (max-width:740px) 32vw, 260px" width="720" height="400" alt="" loading="lazy">
 <div><small>DeepAgents 系列·第 05 篇<time>2026-06-04</time></small><h3>DeepAgents 的四类真实任务 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>用代码、数据、浏览器和研究任务，理解智能体如何在不同工具之间交接工作。</p></div></a>
 <a class="story" href="https://sihanli.blog.csdn.net/article/details/161319063" rel="noopener noreferrer" target="_blank" data-id="18" data-topic="Agent 与 RAG" title="未来与挑战：Agent 基础模型·安全对齐·Agent 经济">
-<img class="cover" src="covers/18.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="covers/18.svg?v=folio1" width="720" height="400" alt="" loading="lazy">
 <div><small>DeepAgents 系列·第 06 篇·终篇<time>2026-06-04</time></small><h3>智能体的安全边界 <svg class="ico i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>从基础模型和权限控制出发，讨论安全对齐和智能体经济。</p></div></a></div>
    </section>
   </div>
  </div>
+ <details class="credits"><summary>封面与配图来源</summary><p>手写数字来自站内 MNIST 实验，曲线来自两次微调的训练记录。代码与图解按各篇主题编排。摄影作品采用
+<a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash 许可</a>。</p>
+<ul><li><a href="https://unsplash.com/photos/a-close-up-of-an-old-fashioned-typewriter-vMOkOXgKH9E" target="_blank" rel="noopener noreferrer">老式打字机的按键 · Johnny Briggs ↗</a></li><li><a href="https://unsplash.com/photos/a-close-up-of-a-keyboard-with-a-red-button-k50QmAXR9f8" target="_blank" rel="noopener noreferrer">机械键盘上的回车键 · Devang Saklani ↗</a></li><li><a href="https://unsplash.com/photos/mathematical-equations-are-shown-on-a-printed-page-gAMIz0WKLgI" target="_blank" rel="noopener noreferrer">书页中待识别的数学公式 · Bozhin Karaivanov ↗</a></li><li><a href="https://unsplash.com/photos/a-close-up-of-a-rack-of-computer-equipment-eqd0f78u9nI" target="_blank" rel="noopener noreferrer">机柜内的网络设备 · Tyler ↗</a></li><li><a href="https://unsplash.com/photos/an-open-notebook-and-pens-on-a-desk-hBdaqrr5Z3k" target="_blank" rel="noopener noreferrer">摊开的笔记本与文具 · Kelly Sikkema ↗</a></li></ul></details>
 </div>
 </main>
 <footer>
@@ -501,7 +558,7 @@ body:focus{outline:none}
  <div id="hits"></div><div id="cmd-status" role="status"></div>
  <div class="hint">↑ ↓ 选择　 Enter 打开　 Esc 退出</div>
 </dialog>
-<script type="application/json" id="data-topics">[{"name":"Agent 与 RAG","title":"从检索到工具调用","lead":"先看检索如何串起证据，再看智能体如何调用工具、读图和处理权限。","steps":[11,17,7,18]},{"name":"深度学习","title":"从微调实验到模型部署","lead":"从六张手写错例出发，再读注意力、生成模型和部署时的取舍。","steps":[19,12,10,14,13,8]},{"name":"Python","title":"从第一行代码到性能优化","lead":"按基础全栈系列的章节顺序阅读，最后用一条图像处理流水线练习性能优化。","steps":[6,5,3,4,2,1,9]},{"name":"工程实践","title":"从打包上线到服务维护","lead":"先把前端构建成可部署的产物，再了解 Linux 服务的监控与调优。","steps":[15,16]}]</script><script type="application/json" id="data-articles">[{"id":"forgetting","local":true,"title":"LoRA 微调与灾难性遗忘","series":"站内实验手记 · 第 01 篇","date":"2027-01-01","tag":"深度学习","cover":19,"art":"adapter","headline":"6 张错例全改对，模型却只会猜 9","intro":"用同一个分类器做两次 LoRA 微调。复现 32 步训练，看看为什么损失下降，答对的题却变少了。"},{"id":"164458946","title":"面向对象编程：类·继承·多态·魔术方法","series":"Python 基础全栈·第 06 篇","date":"2026-09-11","tag":"Python","cover":1,"headline":"Python 的类、继承与多态","intro":"从类与实例出发，用继承复用行为，再用魔术方法自定义对象的表现。"},{"id":"164458374","title":"数据结构：list·tuple·dict·set","series":"Python 基础全栈·第 05 篇","date":"2026-09-09","tag":"Python","cover":2,"headline":"列表、元组、字典和集合怎么选？","intro":"从顺序、可变性、键值映射和去重这几个角度，比较四种常用容器。"},{"id":"162369088","title":"流程控制：if·for·while·推导式","series":"Python 基础全栈·第 03 篇","date":"2026-06-29","tag":"Python","cover":3,"headline":"从条件分支到推导式","intro":"把同一段判断写成循环和推导式，梳理 if、for 和 while 各自适合的场景。"},{"id":"162369885","title":"函数与作用域：参数·闭包·装饰器·Lambda","series":"Python 基础全栈·第 04 篇","date":"2026-06-27","tag":"Python","cover":4,"headline":"函数、闭包与装饰器","intro":"函数返回之后，内部定义的函数为什么仍能访问外部变量？"},{"id":"162243629","title":"数据类型与运算：数字·字符串·布尔·类型转换","series":"Python 基础全栈·第 02 篇","date":"2026-06-26","tag":"Python","cover":5,"headline":"从字符串到数字：类型与运算","intro":"拆开数字、字符串和布尔值之间的转换规则，看看运算符如何处理不同类型。"},{"id":"162243592","title":"全景与环境搭建：从 Guido 的圣诞项目到你的第一行代码","series":"Python 基础全栈·第 01 篇","date":"2026-06-24","tag":"Python","cover":6,"headline":"从环境搭建到第一行 Python","intro":"从解释器、虚拟环境到第一个脚本，搭好后续练习共用的开发环境。"},{"id":"161352100","title":"应用与 Agent：VQA·OCR·视频理解·多模态 Agent","series":"多模态大模型系列·第 05 篇","date":"2026-06-06","tag":"Agent 与 RAG","cover":7,"headline":"多模态 Agent 如何读图和看视频？","intro":"从文字识别到视觉问答，再把图像与视频理解接入智能体。"},{"id":"161352143","title":"推理与部署：量化·缓存·服务化","series":"多模态大模型系列·第 04 篇","date":"2026-06-06","tag":"深度学习","cover":8,"headline":"多模态模型的推理与部署","intro":"围绕推理内存、缓存和服务接口，理解多模态模型上线的关键选择。"},{"id":"161352282","title":"综合实战：图像处理流水线提速 120×","series":"Python 高性能编程·第十篇·收官","date":"2026-06-06","tag":"Python","cover":9,"headline":"图像处理流水线提速 120×","intro":"沿着图像处理流水线排查性能瓶颈，理解加速来自哪些环节。"},{"id":"161324161","title":"现代应用：VAE、扩散模型与贝叶斯深度学习的概率本质","series":"概率论在机器学习中·第八篇·收官","date":"2026-06-06","tag":"深度学习","cover":10,"headline":"用概率理解 VAE 与扩散模型","intro":"从潜变量与采样入手，串起变分推断、扩散过程和贝叶斯深度学习。"},{"id":"161321198","title":"未来与挑战：GraphRAG·多模态 RAG·Agentic RAG","series":"RAG 系列·第 06 篇·终篇","date":"2026-06-05","tag":"Agent 与 RAG","cover":11,"headline":"从 GraphRAG 到 Agentic RAG","intro":"知识图谱怎样把零散的证据串起来？引入智能体后，下一次检索由谁决定？"},{"id":"161400087","title":"架构全解：多头注意力、FFN、残差连接与 LayerNorm","series":"Transformer 从零到精通·第二篇","date":"2026-06-05","tag":"深度学习","cover":12,"headline":"拆开一个 Transformer Block","intro":"沿着输入的流向，依次理解多头注意力、前馈网络、残差连接和层归一化。"},{"id":"161319358","title":"实战与前沿：LoRA 微调、DreamBooth、FLUX 与一致性模型","series":"扩散模型系列·第八篇·收官","date":"2026-06-05","tag":"深度学习","cover":13,"headline":"从 LoRA 微调到一致性模型","intro":"把参数高效微调放回图像生成场景，继续看 DreamBooth、FLUX 和一致性模型。"},{"id":"161378651","title":"GAN vs VAE vs 扩散模型：三大生成范式的完整对决","series":"GAN 系列·第十篇","date":"2026-06-05","tag":"深度学习","cover":14,"headline":"GAN、VAE 与扩散模型如何生成图像？","intro":"从训练目标和采样路径对照三种生成范式，找到它们各自的代价。"},{"id":"161258640","title":"工程化实战：Vite 配置、TypeScript 最佳实践、自动导入与部署优化","series":"Vue 3 系列·第八篇·收官","date":"2026-06-05","tag":"工程实践","cover":15,"headline":"把 Vue 3 项目部署到生产环境","intro":"沿着 Vite 配置、TypeScript、自动导入和构建产物，检查上线前的工作。"},{"id":"161330466","title":"生产实践：监控·调优·安全·高可用","series":"Linux 系列·第 06 篇·终篇","date":"2026-06-05","tag":"工程实践","cover":16,"headline":"Linux 服务上线之后","intro":"如何看资源、定位瓶颈，再把调优、安全和高可用纳入日常维护。"},{"id":"161319032","title":"真实世界应用：代码·数据·浏览器·研究","series":"DeepAgents 系列·第 05 篇","date":"2026-06-04","tag":"Agent 与 RAG","cover":17,"headline":"DeepAgents 的四类真实任务","intro":"用代码、数据、浏览器和研究任务，理解智能体如何在不同工具之间交接工作。"},{"id":"161319063","title":"未来与挑战：Agent 基础模型·安全对齐·Agent 经济","series":"DeepAgents 系列·第 06 篇·终篇","date":"2026-06-04","tag":"Agent 与 RAG","cover":18,"headline":"智能体的安全边界","intro":"从基础模型和权限控制出发，讨论安全对齐和智能体经济。"}]</script>
+<script type="application/json" id="data-topics">[{"name":"Agent 与 RAG","title":"从检索到工具调用","lead":"先看检索如何串起证据，再看智能体如何调用工具、读图和处理权限。","steps":[11,17,7,18]},{"name":"深度学习","title":"从微调实验到模型部署","lead":"从六张手写错例出发，再读注意力、生成模型和部署时的取舍。","steps":[19,12,10,14,13,8]},{"name":"Python","title":"从第一行代码到性能优化","lead":"按基础全栈系列的章节顺序阅读，最后用一条图像处理流水线练习性能优化。","steps":[6,5,3,4,2,1,9]},{"name":"工程实践","title":"从打包上线到服务维护","lead":"先把前端构建成可部署的产物，再了解 Linux 服务的监控与调优。","steps":[15,16]}]</script><script type="application/json" id="data-articles">[{"id":"forgetting","local":true,"title":"LoRA 微调与灾难性遗忘","series":"站内实验手记 · 第 01 篇","date":"2027-01-01","tag":"深度学习","cover":19,"art":"adapter","headline":"6 张错例全改对，模型却只会猜 9","intro":"用同一个分类器做两次 LoRA 微调。复现 32 步训练，看看为什么损失下降，答对的题却变少了。"},{"id":"164458946","title":"面向对象编程：类·继承·多态·魔术方法","series":"Python 基础全栈·第 06 篇","date":"2026-09-11","tag":"Python","cover":1,"headline":"Python 的类、继承与多态","intro":"从类与实例出发，用继承复用行为，再用魔术方法自定义对象的表现。"},{"id":"164458374","title":"数据结构：list·tuple·dict·set","series":"Python 基础全栈·第 05 篇","date":"2026-09-09","tag":"Python","cover":2,"headline":"列表、元组、字典和集合怎么选？","intro":"从顺序、可变性、键值映射和去重这几个角度，比较四种常用容器。"},{"id":"162369088","title":"流程控制：if·for·while·推导式","series":"Python 基础全栈·第 03 篇","date":"2026-06-29","tag":"Python","cover":3,"headline":"从条件分支到推导式","intro":"把同一段判断写成循环和推导式，梳理 if、for 和 while 各自适合的场景。"},{"id":"162369885","title":"函数与作用域：参数·闭包·装饰器·Lambda","series":"Python 基础全栈·第 04 篇","date":"2026-06-27","tag":"Python","cover":4,"headline":"函数、闭包与装饰器","intro":"函数返回之后，内部定义的函数为什么仍能访问外部变量？"},{"id":"162243629","title":"数据类型与运算：数字·字符串·布尔·类型转换","series":"Python 基础全栈·第 02 篇","date":"2026-06-26","tag":"Python","cover":5,"headline":"从字符串到数字：类型与运算","intro":"拆开数字、字符串和布尔值之间的转换规则，看看运算符如何处理不同类型。"},{"id":"162243592","title":"全景与环境搭建：从 Guido 的圣诞项目到你的第一行代码","series":"Python 基础全栈·第 01 篇","date":"2026-06-24","tag":"Python","cover":6,"photo":"write-python","headline":"从环境搭建到第一行 Python","intro":"从解释器、虚拟环境到第一个脚本，搭好后续练习共用的开发环境。"},{"id":"161352100","title":"应用与 Agent：VQA·OCR·视频理解·多模态 Agent","series":"多模态大模型系列·第 05 篇","date":"2026-06-06","tag":"Agent 与 RAG","cover":7,"photo":"ocr","headline":"多模态 Agent 如何读图和看视频？","intro":"从文字识别到视觉问答，再把图像与视频理解接入智能体。"},{"id":"161352143","title":"推理与部署：量化·缓存·服务化","series":"多模态大模型系列·第 04 篇","date":"2026-06-06","tag":"深度学习","cover":8,"headline":"多模态模型的推理与部署","intro":"围绕推理内存、缓存和服务接口，理解多模态模型上线的关键选择。"},{"id":"161352282","title":"综合实战：图像处理流水线提速 120×","series":"Python 高性能编程·第十篇·收官","date":"2026-06-06","tag":"Python","cover":9,"headline":"图像处理流水线提速 120×","intro":"沿着图像处理流水线排查性能瓶颈，理解加速来自哪些环节。"},{"id":"161324161","title":"现代应用：VAE、扩散模型与贝叶斯深度学习的概率本质","series":"概率论在机器学习中·第八篇·收官","date":"2026-06-06","tag":"深度学习","cover":10,"headline":"用概率理解 VAE 与扩散模型","intro":"从潜变量与采样入手，串起变分推断、扩散过程和贝叶斯深度学习。"},{"id":"161321198","title":"未来与挑战：GraphRAG·多模态 RAG·Agentic RAG","series":"RAG 系列·第 06 篇·终篇","date":"2026-06-05","tag":"Agent 与 RAG","cover":11,"headline":"从 GraphRAG 到 Agentic RAG","intro":"知识图谱怎样把零散的证据串起来？引入智能体后，下一次检索由谁决定？"},{"id":"161400087","title":"架构全解：多头注意力、FFN、残差连接与 LayerNorm","series":"Transformer 从零到精通·第二篇","date":"2026-06-05","tag":"深度学习","cover":12,"headline":"拆开一个 Transformer Block","intro":"沿着输入的流向，依次理解多头注意力、前馈网络、残差连接和层归一化。"},{"id":"161319358","title":"实战与前沿：LoRA 微调、DreamBooth、FLUX 与一致性模型","series":"扩散模型系列·第八篇·收官","date":"2026-06-05","tag":"深度学习","cover":13,"headline":"从 LoRA 微调到一致性模型","intro":"把参数高效微调放回图像生成场景，继续看 DreamBooth、FLUX 和一致性模型。"},{"id":"161378651","title":"GAN vs VAE vs 扩散模型：三大生成范式的完整对决","series":"GAN 系列·第十篇","date":"2026-06-05","tag":"深度学习","cover":14,"headline":"GAN、VAE 与扩散模型如何生成图像？","intro":"从训练目标和采样路径对照三种生成范式，找到它们各自的代价。"},{"id":"161258640","title":"工程化实战：Vite 配置、TypeScript 最佳实践、自动导入与部署优化","series":"Vue 3 系列·第八篇·收官","date":"2026-06-05","tag":"工程实践","cover":15,"headline":"把 Vue 3 项目部署到生产环境","intro":"沿着 Vite 配置、TypeScript、自动导入和构建产物，检查上线前的工作。"},{"id":"161330466","title":"生产实践：监控·调优·安全·高可用","series":"Linux 系列·第 06 篇·终篇","date":"2026-06-05","tag":"工程实践","cover":16,"photo":"linux","headline":"Linux 服务上线之后","intro":"如何看资源、定位瓶颈，再把调优、安全和高可用纳入日常维护。"},{"id":"161319032","title":"真实世界应用：代码·数据·浏览器·研究","series":"DeepAgents 系列·第 05 篇","date":"2026-06-04","tag":"Agent 与 RAG","cover":17,"photo":"tasks","headline":"DeepAgents 的四类真实任务","intro":"用代码、数据、浏览器和研究任务，理解智能体如何在不同工具之间交接工作。"},{"id":"161319063","title":"未来与挑战：Agent 基础模型·安全对齐·Agent 经济","series":"DeepAgents 系列·第 06 篇·终篇","date":"2026-06-04","tag":"Agent 与 RAG","cover":18,"headline":"智能体的安全边界","intro":"从基础模型和权限控制出发，讨论安全对齐和智能体经济。"}]</script>
 <script>const $ = s => document.querySelector(s)
 const $$ = s => [...document.querySelectorAll(s)]
 const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[\s：:/·，。]/g,'')
@@ -677,12 +734,29 @@ document.addEventListener('keydown',e=>{
  }
 })
 </script>
-<script>async function initBlog(){
+<script>// Plot the six misclassified inputs straight from the published MNIST test samples.
+function plotMistakes(){
+ try{
+  for(const canvas of $$('#proof canvas')){
+   const ctx=canvas.getContext('2d'),raw=atob(canvas.dataset.ink)
+   if(!ctx||raw.length!==784)return false
+   const frame=ctx.createImageData(28,28)
+   for(let i=0;i<raw.length;i++){
+    frame.data.set([34,32,25,raw.charCodeAt(i)],i*4)
+   }
+   ctx.putImageData(frame,0,0)
+  }
+  return true
+ }catch{return false}
+}
+
+async function initBlog(){
  const [topics,articles]=await Promise.all(['topics','articles'].map(loadData))
  const stories=$('#stories'),input=$('#query'),order=$('#order'),layout=$('#layout')
  const params=new URLSearchParams(location.search)
  const index=new Map($$('.story').map(el=>[Number(el.dataset.id),el]))
  const records=new Map(articles.map(a=>[a.cover,a]))
+ const sheet=plotMistakes()
  let selected=topics.find(t=>t.name===params.get('topic'))
  let cards=params.get('view')==='grid'
  input.value=params.get('q')||''
@@ -712,8 +786,13 @@ document.addEventListener('keydown',e=>{
   $('#guide-name').textContent=selected?.title||first.headline
   $('#guide-tag').textContent=selected?'主题导读　/　'+selected.steps.length+' 篇':'推荐阅读　/　'+first.tag
   $('#guide-description').textContent=selected?.lead||first.intro
-  const img=$('#guide-art'),art=String(first.art||first.cover)
-  if(img.dataset.art!==art){img.dataset.art=art;img.src='covers/'+art+'.svg'}
+  const img=$('#guide-art'),art=String(first.cover)
+  img.hidden=sheet&&first.local===true
+  $('#proof').hidden=!img.hidden
+  if(!img.hidden&&img.dataset.art!==art){
+   img.dataset.art=art
+   img.src=index.get(first.cover).querySelector('.cover').src
+  }
   const link=$('#guide-action')
   link.firstChild.textContent=first.local?'阅读实验手记 ':selected?'读第一篇原文 ':'阅读原文 '
   link.href=index.get(first.cover).href;link.target=first.local?'_self':'_blank';link.rel='noopener'

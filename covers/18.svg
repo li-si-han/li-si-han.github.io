@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400"><style>text{font-family:system-ui,sans-serif}.code{font-family:Consolas,monospace;white-space:pre}</style><rect x="0" y="0" width="720" height="400" rx="0" fill="#f6e7d9"/><text x="34" y="48" text-anchor="start" font-size="21" font-weight="550" class="code" fill="#122339">Agent   /   操作边界示意</text><path d="M34 70L686 70" stroke="#122339" stroke-width="1" opacity="0.35"/><path d="M360 150L360 213" stroke="#122339" stroke-width="3" opacity="1"/><path d="M135 213L585 213" stroke="#122339" stroke-width="3" opacity="1"/><path d="M135 213L135 305" stroke="#122339" stroke-width="3" opacity="1"/><rect x="44.5" y="277" width="181" height="58" rx="12" fill="#087e70"/><text x="135" y="314" text-anchor="middle" font-size="23" font-weight="550" class="" fill="white">允许执行</text><path d="M360 213L360 305" stroke="#122339" stroke-width="3" opacity="1"/><rect x="269.5" y="277" width="181" height="58" rx="12" fill="#244cc9"/><text x="360" y="314" text-anchor="middle" font-size="23" font-weight="550" class="" fill="white">人工确认</text><path d="M585 213L585 305" stroke="#122339" stroke-width="3" opacity="1"/><rect x="494.5" y="277" width="181" height="58" rx="12" fill="#b64124"/><text x="585" y="314" text-anchor="middle" font-size="23" font-weight="550" class="" fill="white">拒绝执行</text><rect x="250.0" y="104" width="220" height="58" rx="12" fill="#122339"/><text x="360" y="141" text-anchor="middle" font-size="27" font-weight="550" class="" fill="white">权限检查</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" fill="#253d30">
+<title>权限策略示意，允许读取，写入操作需要确认</title>
+<style>text{font-family:Arial,"Noto Sans CJK SC",sans-serif}.code{font-family:Consolas,"Liberation Mono",monospace}.serif{font-family:Georgia,"Times New Roman",serif}</style>
+<rect width="720" height="400" fill="#f3dfb4"/>
+<g font-size="75" font-weight="bold"><text x="47" y="140" class="code">read</text><text x="47" y="313" class="code">write</text></g>
+<path stroke="#77684c" stroke-width="2" d="M45 194H675"/>
+<circle cx="608" cy="113" r="55" fill="#38543c"/>
+<path d="M581 114L601 132L636 91" stroke="#fff4dc" stroke-width="11" fill="none"/>
+<circle cx="608" cy="287" r="55" fill="#a2321c"/>
+<text x="608" y="317" fill="#fff4dc" text-anchor="middle" font-size="83" font-weight="bold">?</text>
+</svg>

@@ -1,9 +1,26 @@
+// Plot the six misclassified inputs straight from the published MNIST test samples.
+function plotMistakes(){
+ try{
+  for(const canvas of $$('#proof canvas')){
+   const ctx=canvas.getContext('2d'),raw=atob(canvas.dataset.ink)
+   if(!ctx||raw.length!==784)return false
+   const frame=ctx.createImageData(28,28)
+   for(let i=0;i<raw.length;i++){
+    frame.data.set([34,32,25,raw.charCodeAt(i)],i*4)
+   }
+   ctx.putImageData(frame,0,0)
+  }
+  return true
+ }catch{return false}
+}
+
 async function initBlog(){
  const [topics,articles]=await Promise.all(['topics','articles'].map(loadData))
  const stories=$('#stories'),input=$('#query'),order=$('#order'),layout=$('#layout')
  const params=new URLSearchParams(location.search)
  const index=new Map($$('.story').map(el=>[Number(el.dataset.id),el]))
  const records=new Map(articles.map(a=>[a.cover,a]))
+ const sheet=plotMistakes()
  let selected=topics.find(t=>t.name===params.get('topic'))
  let cards=params.get('view')==='grid'
  input.value=params.get('q')||''
@@ -33,8 +50,13 @@ async function initBlog(){
   $('#guide-name').textContent=selected?.title||first.headline
   $('#guide-tag').textContent=selected?'主题导读　/　'+selected.steps.length+' 篇':'推荐阅读　/　'+first.tag
   $('#guide-description').textContent=selected?.lead||first.intro
-  const img=$('#guide-art'),art=String(first.art||first.cover)
-  if(img.dataset.art!==art){img.dataset.art=art;img.src='covers/'+art+'.svg'}
+  const img=$('#guide-art'),art=String(first.cover)
+  img.hidden=sheet&&first.local===true
+  $('#proof').hidden=!img.hidden
+  if(!img.hidden&&img.dataset.art!==art){
+   img.dataset.art=art
+   img.src=index.get(first.cover).querySelector('.cover').src
+  }
   const link=$('#guide-action')
   link.firstChild.textContent=first.local?'阅读实验手记 ':selected?'读第一篇原文 ':'阅读原文 '
   link.href=index.get(first.cover).href;link.target=first.local?'_self':'_blank';link.rel='noopener'

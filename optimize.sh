@@ -35,3 +35,12 @@ for ((i=0; i<=last; i+=8)); do
     encode "thumbs/game-$n.jpg" 320x 41 "thumbs/game-$n-sm.jpg"
   fi
 done
+
+# Real photographs for the journal and portfolio are local. Only the two title
+# photos and the first comparison need an embedded preview on slow connections.
+for frame in journal optics light; do
+  encode "covers/photo/$frame.webp" 192x 44 "thumbs/$frame-sm.jpg"
+done
+for frame in write-python ocr tasks linux; do
+  magick "covers/photo/$frame.webp" -resize 360x -strip -quality 70 "covers/photo/thumb-$frame.webp"
+done

@@ -1,7 +1,7 @@
 """Render static GitHub Pages documents from the shared public catalog."""
 import argparse
 from base64 import b64encode
-from portfolio import directory, sketch, masthead
+from portfolio import directory, sketch, masthead, photo, credits
 import json
 import re
 from datetime import date
@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parent
 DOMAIN = "https://li-si-han.github.io/"
 VERSION = "r11"
+FOLIO = "folio1"
 PAGES = {"index":"主页", "blog":"博客", "projects":"项目", "movies":"电影", "games":"游戏"}
 OUT = {}
 
@@ -59,6 +60,12 @@ def embedded(path,mime="image/jpeg"):
 
 
 def preload(key):
+    if key in ('blog','projects'):
+        banner = 'journal' if key=='blog' else 'optics'
+        rules = f'.mast-photo{{background-image:url("{embedded(f"thumbs/{banner}-sm.jpg")}")}}'
+        if key=='projects':
+            rules += f'.compare{{background-image:url("{embedded("thumbs/light-sm.jpg")}")}}'
+        return f'<style>{rules}</style>'
     if key not in ('games','movies'):
         return ''
     ids=['film-0','film-1','film-37'] if key=='movies' else ['game-0','game-1']
@@ -72,7 +79,8 @@ def page(key, title, description, body, *, active=None, script="", image="assets
         link = './' if slug=='index' else slug+'.html'
         here = ' aria-current="page"' if slug==(active or key) else ''
         nav.append(f'<a href="{link}"{here}>{label}</a>')
-    head = f'<script src="{script}?v={VERSION}" defer></script>' if script else ''
+    script_version = FOLIO if key=='projects' else VERSION
+    head = f'<script src="{script}?v={script_version}" defer></script>' if script else ''
     # A visit opens usable content immediately, without a fetch of each JSON file.
     inline=''
     for bundle in {'blog':['topics','articles'],'movies':['cinema'],'games':['games'],'projects':['portfolio']}.get(key,[]):
@@ -81,7 +89,9 @@ def page(key, title, description, body, *, active=None, script="", image="assets
     if key in ('movies','games'):
         head=preload(key)+f'<script src="assets/media.js?v={VERSION}" defer></script>'+head
     if key=='projects':
-        head=f'<link rel="stylesheet" href="assets/projects.css?v={VERSION}">'+head
+        head=f'<link rel="stylesheet" href="assets/projects.css?v={FOLIO}">'+head
+    if key in ('projects','blog'):
+        head=preload(key)+head
     if key=='adapt':
         head+=f'<link rel="stylesheet" href="lab/run.css?v={VERSION}"><script type="module" src="lab/run.mjs?v={VERSION}"></script>'
     if key in ('index','digits'):
@@ -107,6 +117,8 @@ def page(key, title, description, body, *, active=None, script="", image="assets
     if key=='404':
         html=html.replace('<head>','<head><base href="/"><meta name="robots" content="noindex">')
         html=html.replace('href="#content"','href="#content" onclick="event.preventDefault();document.getElementById(&quot;content&quot;).focus()"')
+    if key in ('index','projects','weibo','nemotron'):
+        html=html.replace(f'writing.css?v={VERSION}', f'writing.css?v={FOLIO}')
     OUT[key+'.html']=html
 
 
@@ -121,6 +133,12 @@ ART = {a["cover"]:a for a in POSTS}
 COUNTS = dict(movies=len(MOVIES),shows=len(TV),games=len(GAMES))
 
 
+def cover(a):
+    if 'photo' in a:
+        return photo(a['photo'])
+    return f"covers/{a.get('art',a['cover'])}.svg?v={FOLIO}"
+
+
 def article(n, compact=False):
     a=ART[n]
     url='https://sihanli.blog.csdn.net/article/details/'+a['id']
@@ -131,14 +149,17 @@ def article(n, compact=False):
     if compact:
         return f'''<a class="pick" {attrs}><span><small>{esc(a["tag"])}　/　{a["date"].replace("-",".")}</small><b>{esc(a["headline"])}</b></span>{link_icon}</a>'''
     archive_title = esc(a["title"])
+    responsive=''
+    if 'photo' in a:
+        responsive=f' srcset="{photo(a["photo"],True)} 360w, {cover(a)} 780w" sizes="auto, (max-width:740px) 32vw, 260px"'
     return f'''<a class="story" {attrs} data-id="{n}" data-topic="{esc(a['tag'])}" title="{archive_title}">
-<img class="cover" src="covers/{a.get('art',n)}.svg" width="720" height="400" alt="" loading="lazy">
+<img class="cover" src="{cover(a)}"{responsive} width="720" height="400" alt="" loading="lazy">
 <div><small>{esc(a["series"])}<time>{a["date"]}</time></small><h3>{esc(a["headline"])} {link_icon}</h3><p>{esc(a["intro"])}</p></div></a>'''
 
 
 def figure(w):
-    alt='舆情系统数据流程' if w['id']=='weibo' else 'LoRA 低秩更新原理'
-    return f'<img class="diagram" src="covers/{w["id"]}.svg" alt="{alt}" width="720" height="400">'
+    alt='教学样本 A 和 B 的正向评论占比分别为 30% 和 70%' if w['id']=='weibo' else 'LoRA 算例：秩为 8 时，新增参数量为原矩阵的 0.39%'
+    return f'<img class="diagram" src="covers/{w["id"]}.svg?v={FOLIO}" alt="{alt}" width="720" height="400" loading="lazy">'
 
 
 def digit_page():
@@ -209,14 +230,27 @@ def workpages():
                       other=other['short'],other_id=other['id'])
         page(name,w['title']+' · 李思涵',w['intro'],desc,active='projects',script='assets/labs.js')
     items=directory(PORTFOLIO,PATENTS,icon('out'))
+    sources=credits(['optics']+[entry['id'] for entry in PORTFOLIO],
+        '档案和论文配图用于说明研究场景。夜景上的条纹为模拟叠加，敦煌风格纹样使用 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a> 素材。')
     page('projects','项目与竞赛 · 李思涵','光通信、计算机视觉、智能问答与机器人的项目档案，会议论文、发明专利及在线模型实验。',
-         template('projects',accuracy=accuracy,cards=''.join(cases),illustration=masthead('projects'),**items),script='assets/projects.js')
+         template('projects',accuracy=accuracy,cards=''.join(cases),illustration=masthead('optics'),credits=sources,**items),
+         script='assets/projects.js',image=photo('optics'))
     highlights=[]
     for entry in PORTFOLIO[:2]:
         uid=entry['id']
-        highlights.append(f'''<a class="mini-work" href="projects.html#{uid}">{sketch(uid)}<div><small>{entry['type']}</small><h3>{entry['title']}</h3><span>{esc(entry['subject'])}</span></div>{icon('arrow')}</a>''')
+        highlights.append(f'''<a class="mini-work" href="projects.html#{uid}">{sketch(uid,compact=True)}<div><small>{entry['type']}</small><h3>{entry['title']}</h3><span>{esc(entry['subject'])}</span></div>{icon('arrow')}</a>''')
     page('index','李思涵 Sihan Li · AI 应用开发与技术写作','李思涵的个人网站。项目案例、技术文章与 AI 应用开发实践，也收藏电影和游戏。',
          template('home',bench=template('bench'),work=''.join(highlights)+previews[0],picks=''.join(article(n,True) for n in [19,11,12]),**COUNTS))
+
+
+def proof_sheet():
+    # Preserve the same intensities and test IDs as the interactive digit viewer.
+    digits=[s for s in json.loads(read('lab/samples.json')) if s['label']==9 and s['pred']!=9]
+    assert len(digits)==6
+    return ''.join(f'''<a href="digits.html?sample={s["id"]}#lab"
+        aria-label="查看样本 {s["id"]}，手写 9 被识别成 {s["pred"]}">
+        <canvas width="28" height="28" aria-hidden="true" data-ink="{s["pixels"]}"></canvas>
+        <span>{s["pred"]}</span></a>''' for s in digits)
 
 
 def blog():
@@ -233,9 +267,12 @@ def blog():
     tabs=[('全部文章',len(POSTS))]+[(t['name'],len(t['steps'])) for t in PATHS]
     topics=''.join(f'<a href="blog.html{"?topic="+esc(k) if i else ""}" data-topic="{esc(k) if i else ""}">{esc(k)} <span>{v}</span></a>' for i,(k,v) in enumerate(tabs))
     entries='\n'.join(article(p['cover']) for p in sorted(POSTS,key=lambda p:p['date'],reverse=True))
+    sources=credits(['journal']+[a['photo'] for a in POSTS if 'photo' in a],
+        '手写数字来自站内 MNIST 实验，曲线来自两次微调的训练记录。代码与图解按各篇主题编排。')
     page('blog','技术博客 · 李思涵','按主题阅读 Agent 与 RAG、深度学习、Python、工程实践系列，直达小李同学_LSH 的 CSDN 原文。',
-         template('blog',articles=entries,topics=topics,count=len(POSTS),illustration=masthead('blog'),
-                  chart=embedded('covers/adapter.svg','image/svg+xml'),headline=esc(local['headline']),tag=local['tag'],intro=esc(local['intro'])),script='writing.js')
+         template('blog',articles=entries,topics=topics,count=len(POSTS),illustration=masthead('journal'),
+                  credits=sources,samples=proof_sheet(),chart=embedded('covers/adapter.svg','image/svg+xml'),
+                  headline=esc(local['headline']),tag=local['tag'],intro=esc(local['intro'])),script='writing.js',image=photo('journal'))
 
 
 def sheet(kind,k,title):
@@ -299,7 +336,10 @@ def check_data():
     for a in POSTS:
         assert (a.get('local') and a['id']=='forgetting') or a['id'].isdigit()
         date.fromisoformat(a['date'])
-        ET.parse(ROOT/f"covers/{a.get('art',a['cover'])}.svg")
+        if 'photo' in a:
+            photo(a['photo'])
+        else:
+            ET.parse(ROOT/f"covers/{a.get('art',a['cover'])}.svg")
     assert len({g['image'] for g in GAMES})==len(GAMES)
     assert sum(bool(g.get('best')) for g in GAMES)==1
     assert all(g.get('featured') for g in GAMES if g.get('best'))

@@ -1,9 +1,12 @@
-<div class="wrap">
- <div class="mast panorama-head">
-  {{illustration}}
-  <div><span class="eyebrow">SELECTED WORK　/　项目档案</span><h1>项目与竞赛</h1>
-  <a href="https://github.com/li-si-han" class="outline" target="_blank" rel="noopener">GitHub 主页 {{out}}</a></div>
+<header class="photo-head">
+ {{illustration}}
+ <div class="wrap">
+  <span class="eyebrow">SELECTED WORK</span>
+  <h1>项目与竞赛</h1>
+  <a href="https://github.com/li-si-han" target="_blank" rel="noopener">GitHub 主页 {{out}}</a>
  </div>
+</header>
+<div class="wrap">
  <nav class="project-nav" aria-label="项目页目录">
   <a href="#records">项目档案 <small>{{numrecords}}</small></a><a href="#papers">论文 <small>{{papers}}</small></a><a href="#patents">专利 <small>{{inventions}}</small></a><a href="#cases">项目详解</a><a href="#experiments">在线实验</a>
  </nav>
@@ -34,4 +37,5 @@
  </article>
  </section>
  <div class="next-route"><strong>继续阅读</strong><a href="blog.html">浏览技术博客 {{arrow}}</a></div>
+ {{credits}}
 </div>

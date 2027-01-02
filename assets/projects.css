@@ -1,4 +1,4 @@
-.projects .mast{margin-bottom:12px}
+.projects .project-nav{padding-top:15px}
 .project-nav,.record-header,.project-filters,.dossier summary,.study .refs,#patents summary,#patents li{display:flex;align-items:center}
 .project-nav{gap:clamp(22px,3.5vw,58px);border-bottom:1px solid var(--line);flex-wrap:wrap;padding:5px 0 16px;row-gap:4px}
 .project-nav a{font-size:15px;padding:8px 0;font-weight:600}
@@ -18,11 +18,11 @@
 .dossier[open] summary:after,#patents[open] summary:after{content:'−'}
 .dossier summary:hover,.dossier.selected summary{background:var(--tint);color:var(--brand)}
 .dossier.selected summary{box-shadow:inset 3px 0 var(--signal)}
-.study{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.sketch{display:block;width:100%;height:auto}
+.study{background:var(--paper);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.sketch{display:block;width:100%;height:auto;aspect-ratio:2.375;object-fit:cover}
 .study .sketch{border-radius:0}
 .study-text{padding:clamp(18px,2vw,31px)}
-.study-text>small,.research small{font:600 13px var(--mono);color:var(--brand)}
+.study-text>small,.research small{font:600 13px/1.6 var(--mono);color:var(--brand)}
 .study h3{font-size:clamp(20px,1.8vw,28px);margin:7px 0 12px}
 .study ul{margin-top:12px;padding-left:19px;font-size:14px;line-height:1.8}
 .study li+li{margin-top:4px}
@@ -34,7 +34,7 @@
 #papers h2,#cases>h2,#experiments>h2{margin-bottom:24px}
 .research{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(21px,2.3vw,42px)}
 .research h3{margin:10px 0 12px;font-size:clamp(18px,1.5vw,23px)}
-.research .sketch{margin-bottom:18px}
+.research .sketch{margin-bottom:18px;aspect-ratio:2.1;border-radius:5px}
 .research article{display:flex;flex-direction:column}
 .research p{font-size:15px;margin-bottom:18px}
 .research a{display:flex;align-items:start;gap:9px;margin-top:auto;border-top:1px solid var(--line);padding:13px 0;color:var(--brand);font-size:14px;line-height:1.5}
@@ -78,4 +78,20 @@
  .dossier summary b{font-size:14px}
  .project-nav a{font-size:12px}
  .project-filters button{font-size:12px;padding:5px}
+}
+/* One photograph, two views. The varying widths are illustrative, not measured. */
+.compare{position:relative;isolation:isolate;overflow:hidden;background-color:#121419;background-size:cover;background-position:center}
+.compare .photo-light{background:none}
+.compare .bands{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0);background:repeating-linear-gradient(180deg,#090b12c7 0 5px,#fff3cf38 5px 9px,#120d0cba 9px 11px,#fff6d42b 11px 18px,#0b0803c4 18px 23px,#fff3cf30 23px 25px)}
+.compare figcaption{position:absolute;inset:0;display:flex;align-items:end;justify-content:space-between;padding:12px;color:white;font-size:12px}
+.compare figcaption span{padding:3px 8px;background:#080809c9;border-radius:3px}
+.divider{position:absolute;top:0;left:var(--cut);height:100%;width:2px;transform:translateX(-50%);background:#fff}
+.divider span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:38px;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 2px 12px #08040166;color:#171814;font:600 22px/1 Arial,sans-serif;white-space:nowrap}
+.compare input{position:absolute;inset:0;cursor:ew-resize;width:100%;height:100%;margin:0;opacity:0;touch-action:pan-y}
+.compare:has(input:focus-visible){outline:3px solid var(--brand);outline-offset:-3px}
+.compare:has(input:focus-visible) .divider span{outline:4px solid #2365b8}
+html:not(.js) .divider span{display:none}
+@media(max-width:360px){
+ .project-filters{width:100%;justify-content:space-between;gap:1px}
+ .project-filters button{padding-inline:3px}
 }

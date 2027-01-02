@@ -2,7 +2,7 @@
 .section-head{margin-bottom:10px}
 .mini-work,.pick,.interests a{display:flex;align-items:center;gap:20px;padding:20px 0}
 .mini-work+.mini-work,.pick+.pick,.interests a+a{border-top:1px solid var(--line)}
-.mini-work .diagram{width:34%;border-radius:10px}
+.mini-work .diagram{width:34%;border-radius:6px;aspect-ratio:1.9;object-fit:cover}
 .mini-work small,.pick small{font-size:13px;display:block;margin:0 0 4px}
 .mini-work div span{font-size:13px;color:var(--muted);display:block;margin-top:5px}
 .pick b{font-size:clamp(16px,1.27vw,20px);line-height:1.5;font-weight:650}
@@ -60,7 +60,7 @@
 .chartbar i:nth-child(3),.legend span:nth-child(3) i{background:#e96e45}
 #math{font-family:ui-monospace,monospace}
 /* Writing */
-.library{display:grid;grid-template-columns:clamp(178px,17vw,240px) 1fr;gap:5%;border-top:1px solid var(--line);padding-top:40px}
+.library{display:grid;grid-template-columns:clamp(178px,17vw,240px) 1fr;gap:5%;padding-top:40px}
 .library aside h2{font-size:17px;margin:0 0 14px 13px}
 #topics a{display:flex;padding:11px 13px;justify-content:space-between;border-radius:8px;margin:3px 0;font-size:15px;gap:8px;align-items:center}
 #topics a[aria-current]{background:var(--tint);color:var(--brand);font-weight:650}
@@ -68,15 +68,15 @@
 .connector{margin:22px 0 0 12px;border-top:1px solid var(--line);padding-top:21px}
 .connector a{display:flex;align-items:center;margin-top:7px;font-size:15px;gap:8px}
 .journal{min-width:0}
-#guide{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;background:var(--tint);padding:clamp(26px,2.6vw,44px);border-radius:16px;margin-bottom:30px}
+#guide{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin-bottom:32px;padding:8px 0 32px;border-bottom:1px solid var(--line)}
 #guide h2{margin:10px 0}
-#guide img{border-radius:12px}
+#guide img{border-radius:5px;aspect-ratio:9/5;object-fit:cover}
 #guide p{font-size:15px;line-height:1.75}
 #guide-action{display:inline-flex;gap:10px;align-items:center;margin-top:18px;color:var(--brand);font-weight:600}
 #layout{border:1px solid var(--line);background:var(--paper);border-radius:9px;height:44px;width:44px}
 #layout[aria-pressed=true] .i-grid,#layout:not([aria-pressed=true]) .i-list{display:none}
 .story{display:flex;gap:26px;align-items:center;padding:25px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
-.story .cover{width:26%;flex:none;border-radius:10px}
+.story .cover{width:26%;flex:none;border-radius:5px;aspect-ratio:9/5;object-fit:cover}
 .story small{font-size:13px;display:flex;flex-wrap:wrap;gap:3px 12px;justify-content:space-between}
 .story h3{margin:7px 0}
 .story h3 .ico{width:16px;height:16px;color:var(--muted)}
@@ -90,7 +90,7 @@
  .mini-work .ico{display:none}
  .case,.caselead{gap:4%}
  .library{gap:3%}
- #guide{grid-template-columns:1fr .95fr;padding:20px}
+ #guide{grid-template-columns:1fr .95fr}
  .story{gap:16px}.story p{font-size:14px}
 }
 @media(max-width:850px){
@@ -124,8 +124,8 @@
  .metrics{gap:10px}.metrics b{font-size:22px}.metrics span{font-size:13px}
  #topics span{display:none}
  #topics a{font-size:13px;padding:8px 7px}
- #guide{grid-template-columns:1fr;gap:16px}
- #guide img{grid-row:1;max-width:380px;justify-self:center}
+ #guide{grid-template-columns:1fr;gap:20px;margin-bottom:20px;padding-bottom:23px}
+ #guide img,#proof{grid-row:1;max-width:410px;justify-self:center}
  #guide h2{margin:4px 0 8px}
  #guide-action{margin-top:12px}
  .story{align-items:start;gap:13px;padding:18px 0}
@@ -181,22 +181,64 @@
 #gap{margin-top:12px;color:var(--ink)}
 @media(max-width:550px){.bias td b{display:block;min-width:0}.bias table{font-size:14px}.correction{padding:16px}.sim{gap:8px}}
 
-/* Drawn in the document so the masthead has no image or font dependency. */
-.mast.panorama-head{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;padding:clamp(27px,3vw,44px) 5%;min-height:clamp(218px,20vw,295px);margin:30px 0 35px;color:#fff;background:radial-gradient(ellipse at 67% 87%,#193868,transparent 52%),linear-gradient(115deg,#0b1a33,#1a2b48 59%,#131a30);border-radius:17px}
-.projects .panorama-head{background:radial-gradient(ellipse at 68% 76%,#134765,transparent 50%),linear-gradient(117deg,#071b2a,#092838 55%,#052031)}
-.cover-drawing{position:absolute;right:0;top:0;height:100%;width:60%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 13%)}
-.panorama-head .eyebrow{font:600 13px/1.4 var(--mono);letter-spacing:.1em;color:#aadaff}
-.panorama-head h1{font-size:clamp(40px,4.1vw,68px);letter-spacing:-.035em;margin:9px 0 21px}
-.panorama-head .outline{background:transparent;color:#f7fbff;border:1px solid #b9d0e476;padding:7px 13px;border-radius:5px;font-size:14px;font-weight:500;min-height:40px}
-.panorama-head .outline:hover,.panorama-head .outline:focus-visible{border-color:white;background:#fff2;color:#fff;outline-color:white}
+/* Photographic titles. Only the nine Chinese heading characters use the local subset. */
+@font-face{font-family:Mast;src:url(assets/mast.woff) format("woff");font-weight:700;font-display:swap}
+.photo-head{--shade:#0a1917;--paper-ink:#fdf5df;position:relative;isolation:isolate;background:var(--shade);color:var(--paper-ink);display:flex;align-items:center;min-height:clamp(235px,21vw,350px);overflow:hidden;padding:36px 0}
+.projects .photo-head{--shade:#0e0e0e;--paper-ink:#fffaf0}
+.mast-photo{position:absolute;z-index:-1;inset:0 0 0 25%;background-size:cover;background-position:50% 46%;mask-image:linear-gradient(to right,transparent,#000 47%)}
+.mast-photo img{height:100%;object-fit:cover;object-position:50% 46%}
+.projects .mast-photo{left:37%;background-position:50% 56%;mask-image:linear-gradient(to right,transparent,#000 33%)}
+.projects .mast-photo img{object-position:50% 56%}
+.photo-head .eyebrow{display:flex;align-items:center;gap:12px;font:600 13px/1.4 var(--mono);letter-spacing:.14em;color:inherit}
+.photo-head .eyebrow:before{content:"";width:28px;background:#ed7842;height:2px}
+.photo-head h1{font:700 clamp(48px,4.8vw,80px)/1.25 Mast,"Songti SC",STSong,serif;letter-spacing:.05em;margin:12px 0 19px}
+.projects .photo-head h1{letter-spacing:.025em}
+.photo-head a{display:inline-flex;align-items:center;font-size:14px;font-weight:500;gap:4px;min-height:34px;border-bottom:1px solid #ffffff76}
+.photo-head .ico{margin-left:6px;transition:transform .18s}
+.photo-head a:is(:hover,:focus-visible){color:#fff;border-color:currentColor;outline-color:#fff}
+.photo-head a:hover .ico{transform:translate(2px,-2px)}
+.credits{margin-top:36px;color:var(--muted);font-size:13px;padding-top:14px;border-top:1px solid var(--line)}
+.credits summary{font-weight:550;min-height:40px;line-height:40px}
+.credits ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));padding-left:18px;gap:10px 30px;margin:14px 0}
+.credits a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+/* Interactive proof sheet of the six actual training mistakes. */
+#proof{--red:#a32719;position:relative;width:97%;justify-self:center;background:#fcf7e9;color:#292821;padding:15px 5.4% 14px;box-shadow:0 1px 1px #45331d29,0 7px 18px -7px #3c280f4d;border:1px solid #d8cdb7;transform:rotate(-1.45deg);font-size:clamp(12px,.97vw,14px)}
+#proof figcaption,.proof-note{display:flex;align-items:center;gap:5px;color:#625646}
+#proof figcaption{padding-bottom:9px;border-bottom:1px solid #c3baa6}
+#proof figcaption span{margin-left:auto;letter-spacing:.14em;font:700 1em var(--mono)}
+#proof b{font:700 1.25em var(--mono);color:#201f19}
+.proof-grid{display:grid;grid-template-columns:repeat(6,1fr);margin:13px 0 10px}
+.proof-grid a{display:flex;flex-direction:column;align-items:center;color:var(--red);font:italic 700 1.8em/1.15 Georgia,"Times New Roman",serif;padding:3px 0 6px;transition:background .18s}
+.proof-grid a+a{border-left:1px dashed #d4c7b1}
+.proof-grid canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;margin-bottom:5px}
+.proof-grid span{position:relative}
+.proof-grid a:nth-child(3) span:after{content:"";border:2px solid var(--red);border-radius:55% 40% 58% 44%;position:absolute;inset:-.09em -.47em -.12em;transform:rotate(-17deg)}
+.proof-grid a:is(:hover,:focus-visible){background:#f8e5bc;outline-color:var(--red)}
+.proof-note{font-size:.92em;border-top:1px solid #c3baa6;padding-top:9px}
+.proof-note span{color:var(--red);margin-right:auto;font-weight:600}
+#guide:has(#proof:not([hidden])) #guide-tag{color:var(--muted)}
 .caselead,.digit-detail .digit-head,.adapt-report .tune-head,.essay header{background-color:var(--tint);background-image:linear-gradient(100deg,var(--tint) 30%,transparent),radial-gradient(color-mix(in srgb,var(--brand) 25%,transparent) 1px,transparent 1px);background-size:auto,15px 15px;border-radius:16px;padding:clamp(22px,3.2vw,45px);margin-block:24px 35px}
-.caselead .diagram{box-shadow:0 12px 32px -14px #1123386b}
+.caselead{background:none;padding-inline:0}
+.caselead .diagram,.case .diagram{border-radius:6px}
 @media(max-width:740px){
- .mast.panorama-head{min-height:172px;padding:21px 5%;border-radius:13px;margin:19px 0 25px;background-position:center}
- .cover-drawing{width:85%;height:auto;top:50%;right:-16%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,#000 39%)}
- .panorama-head h1{font-size:clamp(26px,7.1vw,38px);margin:8px 0 17px;text-shadow:0 1px 9px #09132c}
- .panorama-head .eyebrow{font-size:11px}
- .panorama-head .outline{font-size:12px;padding:5px 9px;min-height:35px;background:#081c32ac}
- .panorama-head .outline .handle{display:none}
+ .photo-head{min-height:clamp(178px,45vw,230px);padding:24px 0}
+ .photo-head .eyebrow{font-size:10px;gap:8px;letter-spacing:.08em}
+ .photo-head .eyebrow:before{width:18px}
+ .photo-head h1{font-size:clamp(30px,8.5vw,46px);margin:9px 0 14px}
+ .projects .photo-head h1{font-size:clamp(27px,7.6vw,44px)}
+ .photo-head a{font-size:13px;min-height:32px}
+ .photo-head .handle{display:none}
+ .photo-head .mast-photo,.projects .mast-photo{left:32%;right:-9%;mask-image:linear-gradient(90deg,transparent,#000 60%)}
+ .projects .mast-photo{left:41%;right:-11%}
+ #proof{padding:12px 4%;max-width:410px}
+ .proof-grid{margin:6px 0}
+ .proof-grid a{font-size:1.6em}
  .caselead,.digit-detail .digit-head,.adapt-report .tune-head,.essay header{padding:20px;margin-block:16px 24px}
+ .caselead{padding-inline:0}
 }
+/* Keep all five topic names in view on phones. */
+@media(max-width:480px){
+ #topics{display:flex;justify-content:space-between;gap:0;flex-wrap:nowrap}
+ #topics a{font-size:clamp(12px,3.35vw,14px);white-space:nowrap;padding:9px clamp(2px,1.05vw,5px)}
+}
+@media(max-width:359px){#topics a{padding-inline:2px;letter-spacing:-.02em}#guide h2{text-wrap:balance}}
