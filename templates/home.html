@@ -1,7 +1,10 @@
 <section id="hero" class="hero" aria-label="李思涵的主页">
   <div class="poster-stage">
     <figure class="panorama" id="art">
-      <picture><source srcset="assets/rooftop-sm.webp" media="(max-width: 740px)"><img src="assets/rooftop.webp" width="1480" height="833" alt="江边天台上，戴眼镜的青年和橘猫坐在电脑旁" fetchpriority="high"></picture>
+      <picture>
+        <source type="image/avif" media="(max-width: 740px)" srcset="assets/rooftop-sm.avif">
+        <source type="image/avif" srcset="assets/rooftop.avif">
+        <source srcset="assets/rooftop-sm.webp" media="(max-width: 740px)"><img src="assets/rooftop.webp" width="1480" height="833" alt="江边天台上，戴眼镜的青年和橘猫坐在电脑旁" fetchpriority="high"></picture>
       <div class="print"><canvas aria-hidden="true"></canvas></div>
       <div class="wipe interactive">
         <input type="range" min="0" max="100" value="20" id="split" aria-label="左右拖动，对比滤镜和原画">
@@ -50,7 +53,7 @@
   {{work}}
  </section>
  <section id="writing">
-  <div class="overline">03 / WRITING</div>
+  <div class="overline">03 / BLOG</div>
   <div class="section-head"><h2>文章精选</h2><a href="blog.html">进入博客 {{arrow}}</a></div>
   {{picks}}
  </section>

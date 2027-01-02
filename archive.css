@@ -31,13 +31,12 @@
 .tile:hover .game-art,.movie a:hover .poster{transform:translateY(-3px);box-shadow:0 5px 16px #0002}
 .sheet{position:relative;background:linear-gradient(140deg,#192d47,#324664);isolation:isolate}
 .poster{aspect-ratio:2/3}
-.sheet:after{content:'';position:absolute;inset:0;background-image:var(--full,none),var(--preview,none);background-position:var(--x) var(--y);background-size:400% 300%;background-repeat:no-repeat}
+.sheet:after{content:'';position:absolute;inset:0;background-image:var(--full,none);background-position:var(--x) var(--y);background-size:400% 300%;background-repeat:no-repeat}
 html:not(.js) .sheet:after{--full:var(--source)}
 .game-art:after{background-size:400% 200%}
 .single:after{background-size:cover;background-position:center}
 .image-warning{font-size:14px;padding:10px 0;color:var(--muted)}
 .image-warning button{margin-left:12px;font-weight:650}
-.soft-art{filter:blur(2px)}
 #game-view .sheet{width:100%}
 .sheet span{line-height:1.4;font-size:14px;overflow-wrap:anywhere}
 

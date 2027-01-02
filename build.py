@@ -11,8 +11,8 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 DOMAIN = "https://li-si-han.github.io/"
-VERSION = "r11"
-FOLIO = "folio1"
+VERSION = "r12"
+FOLIO = "folio2"
 PAGES = {"index":"主页", "blog":"博客", "projects":"项目", "movies":"电影", "games":"游戏"}
 OUT = {}
 
@@ -59,18 +59,43 @@ def embedded(path,mime="image/jpeg"):
     return 'data:'+mime+';base64,'+b64encode((ROOT/path).read_bytes()).decode('ascii')
 
 
+def banner_image(name):
+    return embedded(name + '.avif', 'image/avif')
+
+
+GAME_ART = 'thumbs/arcade-mobile.avif 1440w, thumbs/arcade.avif 1920w'
+GAME_SIZES = '(max-width:740px) 480px, 1920px'
+
+
 def preload(key):
-    if key in ('blog','projects'):
-        banner = 'journal' if key=='blog' else 'optics'
-        rules = f'.mast-photo{{background-image:url("{embedded(f"thumbs/{banner}-sm.jpg")}")}}'
-        if key=='projects':
-            rules += f'.compare{{background-image:url("{embedded("thumbs/light-sm.jpg")}")}}'
-        return f'<style>{rules}</style>'
+    if key=='projects':
+        # Keep the small backup only for a failed request, never under a loading image.
+        return f'<style>.compare.offline{{background-image:url("{embedded("thumbs/light-sm.jpg")}")}}</style>'
     if key not in ('games','movies'):
         return ''
-    ids=['film-0','film-1','film-37'] if key=='movies' else ['game-0','game-1']
-    rules=''.join(f'[data-pack="{i}"]{{--preview:url("{embedded("thumbs/"+i+"-sm.jpg")}")}}' for i in ids)
-    return f'<style>{rules}</style>'
+    # Start visible sheets before the catalog has finished parsing. Filtered
+    # views request only the sheets chosen by their own observer.
+    art = ''
+    if key=='games':
+        art = f'<link rel="preload" as="image" type="image/avif" imagesrcset="{GAME_ART}" imagesizes="{GAME_SIZES}" fetchpriority="high">'
+        packs = "innerHeight>770&&!navigator.connection?.saveData?['game-0','game-1']:['game-0']"
+    else:
+        packs = "[location.hash==='#tv'||params.get('type')==='tv'?'film-37':'film-0']"
+    return art+f'''<script>
+if(location.protocol!=='file:'&&window.fetch&&window.AbortController){{
+ const params=new URLSearchParams(location.search)
+ if(!params.has('q')&&!params.has('era')&&!params.has('sort')){{
+  const packs={packs}
+  window.firstSheets=new Map()
+  for(const pack of packs){{
+   const url='thumbs/'+pack+'.avif', control=new AbortController()
+   const timer=setTimeout(()=>control.abort(),15000)
+   window.firstSheets.set(url,fetch(url,{{priority:'high',signal:control.signal}})
+    .then(r=>r.ok?r.blob():null).catch(()=>null).finally(()=>clearTimeout(timer)))
+  }}
+ }}
+}}
+</script>'''
 
 
 def page(key, title, description, body, *, active=None, script="", image="assets/rooftop.webp"):
@@ -87,11 +112,9 @@ def page(key, title, description, body, *, active=None, script="", image="assets
         payload=json.dumps(data(bundle),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
         inline+=f'<script type="application/json" id="data-{bundle}">{payload}</script>'
     if key in ('movies','games'):
-        head=preload(key)+f'<script src="assets/media.js?v={VERSION}" defer></script>'+head
+        head=f'<script src="assets/media.js?v={VERSION}" defer></script>'+head
     if key=='projects':
         head=f'<link rel="stylesheet" href="assets/projects.css?v={FOLIO}">'+head
-    if key in ('projects','blog'):
-        head=preload(key)+head
     if key=='adapt':
         head+=f'<link rel="stylesheet" href="lab/run.css?v={VERSION}"><script type="module" src="lab/run.mjs?v={VERSION}"></script>'
     if key in ('index','digits'):
@@ -101,6 +124,8 @@ def page(key, title, description, body, *, active=None, script="", image="assets
     html = template("base",title=esc(title),description=esc(description),page=key,nav=''.join(nav),
                     canonical=DOMAIN+('' if key=='index' else key+'.html'),body=body,image=image,inline=inline,
                     version=VERSION,css="archive.css" if key in ('movies','games') else 'writing.css',script=head)
+    if key in ('movies','games','projects'):
+        html=html.replace('<link rel="preload"',preload(key)+'<link rel="preload"',1)
     if key in ('blog','movies','games'):
         # Serve the first screen and its filters offline from a single document.
         sections=['assets/site.js']
@@ -230,11 +255,11 @@ def workpages():
                       other=other['short'],other_id=other['id'])
         page(name,w['title']+' · 李思涵',w['intro'],desc,active='projects',script='assets/labs.js')
     items=directory(PORTFOLIO,PATENTS,icon('out'))
-    sources=credits(['optics']+[entry['id'] for entry in PORTFOLIO],
+    sources=credits('firefly',[entry['id'] for entry in PORTFOLIO],
         '档案和论文配图用于说明研究场景。夜景上的条纹为模拟叠加，敦煌风格纹样使用 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a> 素材。')
     page('projects','项目与竞赛 · 李思涵','光通信、计算机视觉、智能问答与机器人的项目档案，会议论文、发明专利及在线模型实验。',
-         template('projects',accuracy=accuracy,cards=''.join(cases),illustration=masthead('optics'),credits=sources,**items),
-         script='assets/projects.js',image=photo('optics'))
+         template('projects',accuracy=accuracy,cards=''.join(cases),illustration=masthead('firefly',banner_image('covers/banners/firefly')),credits=sources,**items),
+         script='assets/projects.js',image='covers/banners/firefly.webp')
     highlights=[]
     for entry in PORTFOLIO[:2]:
         uid=entry['id']
@@ -267,12 +292,12 @@ def blog():
     tabs=[('全部文章',len(POSTS))]+[(t['name'],len(t['steps'])) for t in PATHS]
     topics=''.join(f'<a href="blog.html{"?topic="+esc(k) if i else ""}" data-topic="{esc(k) if i else ""}">{esc(k)} <span>{v}</span></a>' for i,(k,v) in enumerate(tabs))
     entries='\n'.join(article(p['cover']) for p in sorted(POSTS,key=lambda p:p['date'],reverse=True))
-    sources=credits(['journal']+[a['photo'] for a in POSTS if 'photo' in a],
+    sources=credits('yoimiya',[a['photo'] for a in POSTS if 'photo' in a],
         '手写数字来自站内 MNIST 实验，曲线来自两次微调的训练记录。代码与图解按各篇主题编排。')
     page('blog','技术博客 · 李思涵','按主题阅读 Agent 与 RAG、深度学习、Python、工程实践系列，直达小李同学_LSH 的 CSDN 原文。',
-         template('blog',articles=entries,topics=topics,count=len(POSTS),illustration=masthead('journal'),
+         template('blog',articles=entries,topics=topics,count=len(POSTS),illustration=masthead('yoimiya',banner_image('covers/banners/yoimiya')),
                   credits=sources,samples=proof_sheet(),chart=embedded('covers/adapter.svg','image/svg+xml'),
-                  headline=esc(local['headline']),tag=local['tag'],intro=esc(local['intro'])),script='writing.js',image=photo('journal'))
+                  headline=esc(local['headline']),tag=local['tag'],intro=esc(local['intro'])),script='writing.js',image='covers/banners/yoimiya.webp')
 
 
 def sheet(kind,k,title):
@@ -303,9 +328,7 @@ def game_page():
         chip=f'<small class="rank">{ribbon}</small>' if ribbon else ''
         return f'''<a class="tile" data-id="{k}" href="public/{k}.jpg">
 {art}<div class="tile-copy"><div><b>{name}</b>{chip}</div><small>{esc(" · ".join(g["tags"][:2]))}</small></div></a>'''
-    def peek(g):
-        return embedded(f"thumbs/arcade-{g['image']}-sm.jpg") if g!=first else ''
-    choices=''.join(f'''<button class="featured-choice" data-preview="{peek(g)}" aria-pressed="{'true' if i==0 else 'false'}" aria-label="精选游戏 {i+1}，{esc(g["title"])}">{sheet("game",g["image"],g["title"])}</button>''' for i,g in enumerate(features))
+    choices=''.join(f'''<button class="featured-choice" aria-pressed="{'true' if i==0 else 'false'}" aria-label="精选游戏 {i+1}，{esc(g["title"])}">{sheet("game",g["image"],g["title"])}</button>''' for i,g in enumerate(features))
     # Do not immediately repeat all the covers in the two rows above.
     ordered=sorted(GAMES,key=lambda g:bool(g.get('regular') or g.get('featured')))
     heading=esc(first['title'])
@@ -313,7 +336,7 @@ def game_page():
         heading=heading[:-1]+'<em>2</em>'
     page('games','游戏墙 · 李思涵','从泰坦陨落 2 到童年页游，按类型和玩法浏览游戏收藏，看看常玩的六款。',
          template('games',game_img=first['featured'],edition=first['en'],note=esc(first['note']),game_name=heading,
-                  preview=embedded('thumbs/arcade-sm.jpg'),featured=choices,genres=genres,n_regular=len(regular),
+                  banner=GAME_ART,sizes=GAME_SIZES,featured=choices,genres=genres,n_regular=len(regular),
                   n_best=len(features),n_classics=groups.count('童年'),regulars=''.join(card(g,True) for g in regular),
                   all_games='\n'.join(map(card,ordered)),**COUNTS),script='assets/games.js',image=first['featured'])
 
@@ -322,7 +345,7 @@ def archives():
     game_page()
     first=''.join(f'''<div class="movie"><a href="https://movie.douban.com/subject/{uid}/" target="_blank" rel="noopener noreferrer" title="{esc(t)} · 豆瓣详情">{sheet("film",k,t)}<b>{esc(t)}</b><small>{y or "年份未收录"}　↗</small></a></div>''' for uid,t,y,k in MOVIES[:24])
     page('movies','电影放映室 · 李思涵','按片名与年代浏览电影和剧集，随机重温或收藏到浏览器的本地片单。',
-         template('movies',first=first,preview=embedded('thumbs/cinema-sm.jpg'),**COUNTS),script='catalog.js',image='posters/shawshank.jpg')
+         template('movies',first=first,banner=banner_image('thumbs/cinema'),**COUNTS),script='catalog.js',image='posters/shawshank.jpg')
 
 
 def check_data():
@@ -349,12 +372,14 @@ def check_data():
         if g.get('featured'):
             assert g.get('en')
         assert (ROOT/f"public/{g['image']}.jpg").is_file(), g["title"]
-        assert (ROOT/f"thumbs/game-{g['image']//8}.jpg").is_file()
+        for fmt in ('jpg','avif'):
+            assert (ROOT/f"thumbs/game-{g['image']//8}.{fmt}").is_file()
         if g.get("featured"):
             assert (ROOT/g["featured"]).is_file(), g["title"]
     assert len(MOVIES)+len(TV)==len({x[0] for x in MOVIES+TV})
     for uid,t,y,k in MOVIES+TV:
-        assert (ROOT/f"thumbs/film-{k//12}.jpg").is_file()
+        for fmt in ('jpg','avif'):
+            assert (ROOT/f"thumbs/film-{k//12}.{fmt}").is_file()
         assert type(uid)==int and type(y)==int and t and (ROOT/f"posters/{k//12}.webp").exists(), t
 
 

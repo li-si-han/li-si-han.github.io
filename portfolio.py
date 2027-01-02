@@ -14,22 +14,30 @@ def photo(key, small=False):
     return path
 
 
-def masthead(key):
-    mobile = f'covers/photo/{key}-sm.webp'
-    assert (HERE/mobile).is_file(), mobile
+BANNERS = {
+    'yoimiya': ('《原神》宵宫与稻妻的夏夜烟花', 'https://uploadstatic-sea.mihoyo.com/contentweb/20210817/2021081710584568719.jpg'),
+    'firefly': ('《崩坏：星穹铁道》流萤与仙女棒', 'https://thenerdstash.com/all-firefly-ascension-and-trace-materials-in-honkai-star-rail/')
+}
+
+
+def masthead(key, src):
+    fallback = f'covers/banners/{key}.webp'
+    assert (HERE/fallback).is_file()
+    width, height = (1600, 900) if key=='yoimiya' else (1200, 675)
     return f'''<picture class="mast-photo">
- <source media="(max-width:740px)" srcset="{mobile}">
- <img src="{photo(key)}" alt="" fetchpriority="high" width="1480" height="614">
+ <source type="image/avif" srcset="{src}">
+ <img src="{fallback}" alt="{BANNERS[key][0]}" fetchpriority="high" width="{width}" height="{height}">
 </picture>'''
 
 
-def credits(keys, intro):
-    items = []
+def credits(banner, keys, intro):
+    name, source = BANNERS[banner]
+    items = [f'<li><a href="{source}" target="_blank" rel="noopener noreferrer">页头 · {name} © HoYoverse ↗</a></li>']
     for k in keys:
         meta = PHOTOS[k]
         name = esc(meta['by'])
         items.append(f'<li><a href="{esc(meta["url"])}" target="_blank" rel="noopener noreferrer">{esc(meta["alt"])} · {name} ↗</a></li>')
-    return f'''<details class="credits"><summary>封面与配图来源</summary><p>{intro}摄影作品采用
+    return f'''<details class="credits"><summary>封面与配图来源</summary><p>{intro}页头为游戏画面。下方摄影作品采用
 <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash 许可</a>。</p>
 <ul>{''.join(items)}</ul></details>'''
 
@@ -40,8 +48,9 @@ def sketch(key, compact=False):
     img = f'<img class="sketch diagram photo-{key}" src="{photo(key, compact)}" width="960" height="404" loading="lazy" alt="{alt}">'
     if key!='light' or compact:
         return img
+    img = img.replace('loading="lazy"', 'fetchpriority="high"')
     return f'''<figure class="compare" style="--cut:48%" aria-label="江边城市夜景的条纹模拟与原图对比">
- {img}
+ <picture><source type="image/avif" srcset="thumbs/light.avif">{img}</picture>
  <div class="bands" aria-hidden="true"></div>
  <figcaption><span>条纹模拟</span><span>原图</span></figcaption>
  <div class="divider" aria-hidden="true"><span>‹ ›</span></div>

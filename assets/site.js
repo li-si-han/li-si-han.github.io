@@ -29,29 +29,50 @@ $('.back').addEventListener('click',event=>{
  window.scrollTo({top:0,left:0,behavior:'instant'})
  if(location.hash)updateQuery({},'')
 })
-// Prefetch only a small, self-contained document on an unmetered, fast connection.
-if(document.body.classList.contains('index')&&!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
+// Fetch the destination on intent, without downloading every section on entry.
+if(!navigator.connection?.saveData&&!/2g/.test(navigator.connection?.effectiveType)){
  const hints=new Set()
- function warm(){
-  if(hints.has('blog'))return
+ function warm(url){
+  if(hints.has(url)||url===location.pathname.split('/').pop())return
   const hint=document.createElement('link')
-  hint.rel='prefetch';hint.as='document';hint.href='blog.html'
-  document.head.append(hint);hints.add('blog')
+  hint.rel='prefetch';hint.as='document';hint.href=url
+  document.head.append(hint);hints.add(url)
  }
- $$('a[href="blog.html"]').forEach(a=>['pointerenter','focus','touchstart'].forEach(type=>a.addEventListener(type,warm,{once:true,passive:true})))
- if(document.visibilityState==='visible') (window.requestIdleCallback||window.setTimeout)(warm)
+ for(const a of $$('.bar nav a,.launch a')){
+  const url=a.getAttribute('href')
+  if(!url.endsWith('.html'))continue
+  for(const type of ['pointerenter','focus','touchstart'])a.addEventListener(type,()=>warm(url),{once:true,passive:true})
+ }
+ if(document.body.classList.contains('index')&&document.visibilityState==='visible'){
+  (window.requestIdleCallback||window.setTimeout)(()=>warm('blog.html'))
+ }
 }
 function downloadError(target) {
  target.textContent='暂时无法载入，请刷新重试。'
+}
+// A supported format can still fail over a bad connection. Let the picture
+// select its WebP fallback, even when the failure preceded the deferred script.
+for(const img of $$('.panorama img,.mast-photo img')){
+ function useBackup(){
+  for(const source of img.closest('picture').querySelectorAll('source[type="image/avif"]'))source.remove()
+ }
+ img.addEventListener('error',useBackup,{once:true})
+ if(img.complete&&!img.naturalWidth)useBackup()
 }
 function theme(night) {
  document.documentElement.dataset.theme=night?'night':'day'
  document.querySelector('meta[name=theme-color]').content=night?'#0b1523':'#f6f6ef'
  $('.theme').setAttribute('aria-label',night?'切换到日间模式':'切换到夜间模式')
  if($('.panorama')){
-   const img=$('.panorama img'),source=$('.panorama source')
-   source.srcset=night?'public/skyline.webp':'assets/rooftop-sm.webp'
-   img.src=night?'public/skyline.webp':'assets/rooftop.webp'
+   const img=$('.panorama img')
+   for(const source of $$('.panorama source')){
+    // The night scene is available in WebP only.
+    if(!source.dataset.day)source.dataset.day=source.srcset
+    if(night)source.removeAttribute('srcset')
+    else if(!source.hasAttribute('srcset'))source.srcset=source.dataset.day
+   }
+   const url=night?'public/skyline.webp':'assets/rooftop.webp'
+   if(img.getAttribute('src')!==url)img.src=url
    img.alt=night?'城市夜景插画':'江边天台上，戴眼镜的青年和橘猫坐在电脑旁'
    $('.scene-switch span').textContent=night?'切换日景':'切换夜景'
    $('.scene-switch').setAttribute('aria-label',night?'切换日景':'切换夜景')

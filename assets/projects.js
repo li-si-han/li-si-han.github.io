@@ -6,11 +6,18 @@ let selected=dossiers[0]
 // Keep its dimensions, but hide the browser's broken-image glyph on an error.
 function showPreview(event){
  const image=event.target
- if(image.matches?.('.photo-light'))image.style.visibility='hidden'
+ if(!image.matches?.('.photo-light'))return
+ const source=image.closest('picture').querySelector('source')
+ if(source?.hasAttribute('srcset')){
+  source.removeAttribute('srcset')
+  return
+ }
+ image.closest('.compare').classList.add('offline')
+ image.style.visibility='hidden'
 }
 $('#records').addEventListener('error',showPreview,true)
 for(const image of $$('.photo-light')){
- if(image.complete&&!image.naturalWidth)image.style.visibility='hidden'
+ if(image.complete&&!image.naturalWidth)showPreview({target:image})
 }
 // The wide reader clones each study. Handle both layouts without duplicate IDs.
 $('#records').addEventListener('input',event=>{

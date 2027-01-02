@@ -19,8 +19,10 @@ python3 -m http.server 8000
 - 照片的说明、作者及原始链接登记在 `content/photos.json`。博客和项目页底部会列出对应来源。摄影作品用于表示研究主题，光通信的条纹为 CSS 模拟。博客错例来自 `lab/samples.json`，与实验页共用同一批样本。两页标题使用 Noto Serif CJK SC 的九字子集，许可见 `assets/mast-OFL.txt`。
 - 详解项目用 `content/projects.json` 存放简介、演示入口和延伸阅读编号。案例正文在 `templates/weibo.html` 和 `templates/nemotron.html`，互动脚本在 `assets/labs.js`。
 - 电影和剧集分别放在 `content/cinema.json` 的两个数组中。每行依次是豆瓣条目号、片名、年份、海报位置。每张 `posters/N.webp` 从左到右、从上到下放置 4 × 3 张海报，位置从 12 × N 开始。排序时保留每条记录的原始位置。访客本地片单只存在浏览器里。
-- 游戏用 `content/games.json` 保存。为新游戏选一个未占用的 image 编号，加入对应的 `public/编号.jpg`。image 也是详情链接的固定编号，请勿复用。填写 alias（英文名和常用简称）、tags（玩法标签）、note（简短的玩法说明）。regular 标识常玩，featured 指向横幅大图，en 是精选页的英文标题，best 用于标识个人最佳。新增横幅时请同步更新 optimize.sh 中的小图生成规则。
-- 增删或替换封面后，先运行 `bash optimize.sh`（需要 ImageMagick 7），再运行 `python3 build.py`。保留原图和生成的 `thumbs/`，以便慢速网络先显示小图，缩略图失败时切换回原图。
+- 游戏用 `content/games.json` 保存。为新游戏选一个未占用的 image 编号，加入对应的 `public/编号.jpg`。image 也是详情链接的固定编号，请勿复用。填写 alias（英文名和常用简称）、tags（玩法标签）、note（简短的玩法说明）。regular 标识常玩，featured 指向横幅大图，en 是精选页的英文标题，best 用于标识个人最佳。精选图只在切换或明确指向时才下载。
+- 博客与项目页的页头分别使用宵宫与流萤，图片来源见各页底部与 `portfolio.py`。保持 `covers/banners/` 中同名的 AVIF 和 WebP 文件对应。构建时直接嵌入清晰的 AVIF，WebP 用于分享和兼容。
+- 换游戏或影视封面后，用 ImageMagick 7 和已安装 sharp 的 Node.js 运行 `bash optimize.sh`，再执行 `python3 build.py`。仅需生成 AVIF 时运行 `node optimize.cjs`。普通内容更新无需重编码图片。
+- 相册按可见区域调度，每张拼图只请求一次。电影海报按原图每张 216 × 324 像素编码，游戏拼图按本组可用分辨率编码。若 AVIF 不可用则回退到 JPEG，再尝试原图。首页按屏幕宽度选择 AVIF 或 WebP。
 - 共享导航和页脚在 `templates/base.html`。修改公共样式或脚本后，可更新 `build.py` 的 VERSION，专用于图文封面的资源版本为 FOLIO。
 
 ## 可复现的实验

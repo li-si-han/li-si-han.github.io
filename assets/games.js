@@ -22,7 +22,7 @@ async function gameWall(){
   },{passive:true})
   area.addEventListener('touchcancel',()=>{start=null})
  }
- const choices=$$('.featured-choice'),blur=$('.soft-art'),firstPreview=blur.src
+ const choices=$$('.featured-choice')
  function selectFeature(i){
   const index=wrap(i,picks.length)
   if(index===current)return
@@ -40,10 +40,27 @@ async function gameWall(){
   $('#feature-note').textContent=g.note
   $('.hero-detail').href=permalink(g)
   choices.forEach((b,j)=>b.setAttribute('aria-pressed',index===j))
-  blur.src=choices[index].dataset.preview||firstPreview
-  sheets.banner(index?g.featured:'thumbs/arcade.jpg',index?'public/'+g.image+'.jpg':g.featured,true)
+  if(index)sheets.banner(g.featured,'public/'+g.image+'.jpg')
+  else sheets.banner()
  }
- choices.forEach((b,i)=>b.onclick=()=>selectFeature(i))
+ const warmed=new Set()
+ function onIntent(element,src){
+  if(navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType))return
+  function warm(){
+   const url=src()
+   if(!url||warmed.has(url))return
+   warmed.add(url)
+   const img=new Image()
+   img.fetchPriority='low'
+   img.onerror=()=>warmed.delete(url)
+   img.src=url
+  }
+  for(const type of ['pointerenter','focus','touchstart'])element.addEventListener(type,warm,{passive:true})
+ }
+ choices.forEach((b,i)=>{
+  b.onclick=()=>selectFeature(i)
+  if(i)onIntent(b,()=>picks[i].featured)
+ })
  $$('.turn').forEach((b,i)=>b.onclick=()=>selectFeature(current+(i?1:-1)))
  $('.carousel').onkeydown=e=>{
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return
@@ -150,6 +167,7 @@ async function gameWall(){
   img.hidden=true
   img.onload=()=>{img.hidden=false}
   img.onerror=()=>{img.hidden=true}
+  img.fetchPriority='high'
   img.src='public/'+g.image+'.jpg'
   sheets.scan()
  }
@@ -214,6 +232,7 @@ async function gameWall(){
   }catch{if(pool[active]===g)$('#share-status').textContent=url}
  }
  function link(a,game,source){
+  onIntent(a,()=> 'public/'+game().image+'.jpg')
   a.href=permalink(game())
   a.setAttribute('aria-haspopup','dialog')
   a.onclick=e=>{
